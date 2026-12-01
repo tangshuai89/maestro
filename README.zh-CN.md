@@ -229,7 +229,7 @@ scripts/           test.sh · lint.sh · figma-aether-v4-{foundations,components
 ## 安装
 
 ```bash
-# 需要 Node 18+（推荐 Node 22）。使用 npm workspaces。
+# 需要 Node 18+（推荐 Node 24）。使用 npm workspaces。
 npm install
 
 cp .env.example .env    # 可选 —— 每个变量都有合理的开发默认值

@@ -248,7 +248,7 @@ scripts/           test.sh · lint.sh · figma-aether-v4-{foundations,components
 ## Setup
 
 ```bash
-# Requires Node 18+ (Node 22 recommended). Uses npm workspaces.
+# Requires Node 18+ (Node 24 recommended). Uses npm workspaces.
 npm install
 
 cp .env.example .env    # optional — every var has a sane dev default
