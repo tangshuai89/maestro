@@ -12,20 +12,22 @@
 
 **Electron + React + NestJS** によるデスクトップファーストのクライアント。
 
-> 🟢 **ステータス：Phase 0–6 完了、Phase 7（AETHER シアター + 本番パッケージング）
-> を出荷中。** 4 つのプラットフォームアダプター、統合検索、クロスプラット
-> フォーム照合エンジン、インポート可能な統合ライブラリ、DeepSeek レコメンド、
-> ♥ ファンアウト、**AETHER シアタービュー**（酸性サイバーユバース風 —
-> 1440×900 ホログラムオービットカバー + 歌詞ストリーム + エナジーコア +
-> ネビュラ背景、公式 `figma-remote` MCP 経由の Figma 駆動）、Spotify OAuth
-> PKCE + ♥ 書き戻し、Premium フル尺再生（Web Playback SDK + Widevine、
-> castLabs Electron fork で動作）が dev でエンドツーエンドに通っています。
-> **Premium フル尺は現状 `POST /v1/widevine-license/v1/audio/license 500`
-> でブロックされています** —— castLabs fork は dev VMP 署名であり、Spotify
-> の本番 license サーバーがこれを拒否します。修正 = **Apple Developer Account
-> （$99/年）+ castLabs EVS（無料）VMP 署名**（[next-iteration plan](./NEXT-ITERATION.md)
-> 第 0 セクション「Apple Dev + EVS」参照）。残作業（本番パッケージング、
-> Settings / Lite モード UX、デスクトップ細部）も同プランに記載。
+> 🟢 **ステータス：日常利用の機能は揃い、残るブロッカーは外部要因のみ。**
+> 4 つのプラットフォームアダプター、統合検索、クロスプラットフォーム照合
+> エンジン、インポート可能な統合ライブラリ、DeepSeek レコメンド、**自然言語
+> プレイリスト**（意図駆動の検索 + オフライン評価ゲート）、♥ ファンアウト
+> （トラック + アルバム）、**AETHER シアタービュー**と Mini / Lite の 3 つの
+> 再生ビュー、デスクトップ歌詞オーバーレイ、プレイリストツール（管理 /
+> 検索から追加 / エクスポート / リンクからインポート）、再生キューパネル、
+> 再生履歴と検索履歴、グローバルホットキー + システムメディアコントロール
+> （macOS「再生中」）、**自動アップデート**、暗号化バックアップ、初回起動
+> ガイド —— すべて master にマージ済みです。**唯一の既知ブロッカー：
+> Spotify Premium フル尺再生が `POST /v1/widevine-license/v1/audio/license 500`
+> で止まっています** —— castLabs Electron fork は dev VMP 署名であり、
+> Spotify の本番 license サーバーがこれを拒否します。修正 = **Apple Developer
+> Account（$99/年）+ castLabs EVS（無料）VMP 署名** ——
+> [NEXT-ITERATION.md](./NEXT-ITERATION.md) 第 0 セクション「Apple Dev + EVS」
+> を参照。
 
 ---
 
@@ -96,28 +98,42 @@ Maestro は、この 4 つのプラットフォームを**あなた自身が所�
 
 ### 横断的なプロダクト機能
 
-| 機能                                                                                                                                       |                     状態                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------: |
-| マルチソースプレーヤー基盤（Electron / React / Nest）                                                                                      |                      ✅                       |
-| プラットフォーム別ログインとセッション永続化                                                                                               |                      ✅                       |
-| サーバーサイド音声プロキシ（実 URL は UI に出さない）                                                                                      |                      ✅                       |
-| **AETHER シアタービュー**（1440×900 ホログラムオービットカバー + 歌詞ストリーム + エナジーコア + ネビュラ背景、Figma 駆動）                |                  ✅ (PR #56)                  |
-| ライト / ダーク / システムテーマ                                                                                                           |                      ✅                       |
-| **統合マルチソース検索と再生フォールバック**                                                                                               |                      ✅                       |
-| **クロスプラットフォーム曲照合**（ISRC + タイトル/アーティスト/尺 あいまい；アーティスト別名は `@maestro/common` 経由でブリッジ）          |                      ✅                       |
-| **統合いいね曲ライブラリ**（インポート + 重複排除；バッジ数は共有 normalizer でエンドツーエンド一致）                                      |                      ✅                       |
-| **DeepSeek BYO キー AI レコメンド**                                                                                                        |                      ✅                       |
-| **権利のある全プラットフォームへの ♥ 一括付与**                                                                                            |                      ✅                       |
-| **Spotify アダプター**（OAuth PKCE + 読み取り + ♥ 書き戻し + WPS フル尺 Premium）                                                          |  ⚠️ dev 完了 · **license 500** が本番を阻害   |
-| フロントエンド構成：CSS/tsx 分離 + SCSS 7-1 + 巨石分割                                                                                     |                  ✅ (PR #13)                  |
-| **castLabs Electron fork**（Widevine CDM + dev VMP —— **本番 VMP は EVS 必須**）                                                           | ✅ (PR #39) / v31→v43 アップグレード (PR #52) |
-| **Figma 駆動デザインパイプライン**（`.superdesign/` ブリーフ → `scripts/figma-aether-v4-*.mjs` ビルド → `figma-remote` MCP 監査 → PR #56） |                  ✅ (PR #56)                  |
-| **本番パッケージング**（NestJS サイドカー + prod API ベース + **Apple Dev + castLabs EVS VMP 署名**）                                      |                   🚧 作業中                   |
+| 機能                                                                                                                        |                    状態                    |
+| --------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------: |
+| マルチソースプレーヤー基盤（Electron / React / Nest）                                                                       |                     ✅                     |
+| プラットフォーム別ログインとセッション永続化                                                                                |                     ✅                     |
+| サーバーサイド音声プロキシ（実 URL は UI に出さない）                                                                       |                     ✅                     |
+| **AETHER シアタービュー**（1440×900 ホログラムオービットカバー + 歌詞ストリーム + エナジーコア + ネビュラ背景、Figma 駆動） |                ✅ (PR #56)                 |
+| **3 つの再生ビュー**：シアター / Mini プレーヤー / Lite                                                                     |                     ✅                     |
+| **デスクトップ歌詞オーバーレイ**                                                                                            |                     ✅                     |
+| ライト / ダーク / システムテーマ                                                                                            |                     ✅                     |
+| **統合マルチソース検索と再生フォールバック**                                                                                |                     ✅                     |
+| **クロスプラットフォーム曲照合**（ISRC + タイトル/アーティスト/尺 あいまい；アーティスト別名は `@maestro/common` 経由）     |                     ✅                     |
+| **統合いいね曲ライブラリ**（インポート + 重複排除；バッジ数は共有 normalizer で一致）                                       |                     ✅                     |
+| **アルバム検索・詳細 + アルバム ♥ ファンアウト**                                                                            |   ✅（ファンアウト書き込み v1: NetEase）   |
+| **DeepSeek BYO キー AI レコメンド**                                                                                         |                     ✅                     |
+| **自然言語プレイリスト**（DeepSeek 意図解析 → 検索、CI にオフライン評価ゲート）                                             |                     ✅                     |
+| **権利のある全プラットフォームへの ♥ 一括付与**                                                                             |                     ✅                     |
+| **プレイリストツール**：管理（改名 / 追加 / 削除 / すべて再生）、検索から追加、`.txt` 書き出し、リンクからインポート        |                     ✅                     |
+| **再生キューパネル · 再生履歴 · 検索履歴**                                                                                  |                     ✅                     |
+| **グローバルホットキー + システムメディアコントロール**（ヘッドセットキー / macOS「再生中」）                               |                     ✅                     |
+| **自動アップデート**（electron-updater；dmg の手動ダウンロード不要に）                                                      |                     ✅                     |
+| **暗号化バックアップ**（ライブラリとセッション状態）                                                                        |                     ✅                     |
+| **初回起動ガイド**（3 ステップ、スキップ可）+ ショートカット早見パネル                                                      |                     ✅                     |
+| **shadcn/ui + Tailwind コンポーネント基盤**（`components/ui/`、`__sandbox/` でスモーク）                                    |                     ✅                     |
+| **Spotify アダプター**（OAuth PKCE + 読み取り + ♥ 書き戻し + WPS フル尺 Premium）                                           | ⚠️ dev 完了 · **license 500** が本番を阻害 |
+| フロントエンド構成：CSS/tsx 分離 + SCSS 7-1 + 巨石分割                                                                      |                ✅ (PR #13)                 |
+| **castLabs Electron fork**（Widevine CDM + dev VMP —— **本番 VMP は EVS 必須**）                                            |       ✅ (PR #39) / v31→v43 (PR #52)       |
+| **Figma 駆動デザインパイプライン**（契約書き戻しプラグイン + Code Connect 50/50 ノード + `figma:diff` ゲート）              |                     ✅                     |
+| **本番パッケージング**（自己完結 dmg：NestJS サイドカー + サーバーランタイム依存同梱 + `verify-pack` CI ゲート）            |      ✅ · 🚧 EVS VMP 署名（外部要因）      |
 
-**おおよその完成度：約 85%。** 本プロダクトを定義づける中核機能（統合検索、
+**日常利用の機能は揃っています。** プロダクトを定義づける中核機能（統合検索、
 照合エンジン、ライブラリ、DeepSeek レコメンド、♥ 一括付与）はエンドツーエンド
-で動作します。残りは本番パッケージングと少数のプラットフォーム対等項目
-—— [NEXT-ITERATION.md](./NEXT-ITERATION.md) を参照。
+で動作し、デスクトップ統合レイヤー（メディアキー、グローバルホットキー、自動
+アップデート）も着地しました。残るのは 1 つの外部ブロッカー（Spotify Premium
+フル尺のための Apple Developer + castLabs EVS 署名）と、
+`specs/acceptance-backlog.md` および [NEXT-ITERATION.md](./NEXT-ITERATION.md)
+で追跡している手動受け入れ項目です。
 
 ---
 
@@ -125,7 +141,8 @@ Maestro は、この 4 つのプラットフォームを**あなた自身が所�
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  レンダラー (React + Vite, :5273)                             │
+│  レンダラー (React + Vite、:5273 優先；占有時は空きポートに   │
+│  フォールバックし packages/renderer/.dev-port に実ポートを公開)│
 │   - Vite-dev が /api/*, /music/*, /auth/*, /reco/* を :3200  │
 │     にプロキシ                                                │
 │   - <audio> src = /music/stream/{provider}/{id}              │
@@ -133,13 +150,18 @@ Maestro は、この 4 つのプラットフォームを**あなた自身が所�
 │                                                               │
 │   src/                                                        │
 │     App.tsx        シンな合成レイヤー                          │
-│     hooks/         9 つの集中フック（player がオーディオコア；│
-│                   useSpotifyWpsPlayer / useCoverArt / useTheme）│
-│     components/    8 グループにわたる 22 コンポーネント        │
-│                   （mini/ · settings/ を含む）                │
-│     lib/           format · storage · coverColor              │
-│     styles/        SCSS 7-1（abstracts / base / components）  │
-│                    —— main.scss 単一、tsx にはスタイル import なし│
+│     hooks/         集中フック —— usePlayer がオーディオコア   │
+│                    （+ auth · lyrics · reco · playlist ·      │
+│                    volume · theme · cover-art · media-        │
+│                    session · desktop-lyrics · app-update ·    │
+│                    spotify-wps · deezer-editorials）          │
+│     components/    common / layout / mini / modals /          │
+│                    onboarding / search / settings /           │
+│                    source-select / ui (shadcn) / views        │
+│     lib/           format · storage · coverColor · 歌詞/いいね│
+│                    キャッシュ · spotify-wps · backup-crypto   │
+│     styles/        SCSS 7-1 partials + Tailwind ユーティリティ│
+│                    —— main.scss 単一エントリ                  │
 └───────────────────────────────┬──────────────────────────────┘
                                 │ HTTP（cookie セッション）
 ┌───────────────────────────────▼──────────────────────────────┐
@@ -150,7 +172,8 @@ Maestro は、この 4 つのプラットフォームを**あなた自身が所�
 │             + カバープロキシ                                  │
 │   library/  インポート + 統合ライブラリ（読み / 書き）         │
 │   match/    クロスプラットフォーム曲解析（ISRC + あいまい）   │
-│   reco/     DeepSeek BYO キー レコメンド                      │
+│   reco/     DeepSeek BYO キー レコメンド + NL プレイリスト    │
+│             意図検索                                          │
 │   like/     ♥ ファンアウト                                    │
 │                                                               │
 │   全プロバイダーが共通の MusicProvider インターフェースを実装  │
@@ -164,11 +187,15 @@ Maestro は、この 4 つのプラットフォームを**あなた自身が所�
 ```
 
 **Electron メインプロセス**はさらに、埋め込みログインウィンドウ（実際の
-Chromium セッションで QQ Music のログイン cookie を取得）と、埋め込み
-NetEase ログインウィンドウ（NetEase のリスク制御がサーバーサイド QR ポーリング
-を拒否するため）、そしてパッケージビルドのサイドカー管理（WIP）をホストします。
-セッションといいね／興味なしの状態は `packages/server/.storage/state.json`
-（git 管理外）に永続化されます。
+Chromium セッションで QQ Music のログイン cookie を取得；NetEase ログイン
+—— NetEase のリスク制御がサーバーサイド QR ポーリングを拒否するため）、
+パッケージビルドのサイドカー管理、**デスクトップ歌詞オーバーレイウィンドウ**
+（`desktop-lyrics/`）、**グローバルホットキー**（`global-shortcuts.ts`、
+メディアキー以外のみ登録）、**システムメディアコントロール / macOS
+「再生中」**（Media Session API 経由）、そして**自動アップデート**
+（`updater.ts`、electron-updater）をホストします。セッションといいね／
+興味なしの状態は `packages/server/.storage/state.json`（git 管理外）に
+永続化されます。
 
 ---
 
@@ -177,38 +204,48 @@ NetEase ログインウィンドウ（NetEase のリスク制御がサーバー�
 ```
 packages/
   electron/   Electron メインプロセス
-              src/main.ts, src/preload.ts, src/recorder.ts
-              + castLabs fork（v43.2.0+wvcus）が Widevine CDM + VMP 署名を担当
+              src/main.ts · preload.ts
+              updater.ts           自動アップデート（electron-updater）
+              global-shortcuts.ts  グローバルホットキー（メディアキー以外）
+              desktop-lyrics/      デスクトップ歌詞オーバーレイ
+              auth/                埋め込みログインウィンドウ（QQ cookie / NetEase）
+              dev-port.ts          vite が公開する dev ポートを読む
+              + castLabs Electron fork が Widevine CDM + VMP 署名を担当
   renderer/   React フロントエンド
               src/
                 App.tsx                  合成レイヤー（<TheaterView/> をマウント）
                 main.tsx                 エントリ
                 api.ts                   データ層
-                hooks/                   9 つのフック（usePlayer がオーディオコア；
-                                          useSpotifyWpsPlayer が castLabs Electron fork
-                                          経由で Premium 全曲をラップ；
-                                          + useCoverArt · useTheme）
-                components/    22 components across 8 groups
-                  common/      Modal · ErrorPanel · AuthErrorPanel · RecoLoading
-                  layout/      Titlebar · SourceMenu · QualityMenu · DeezerPresetSelect
-                  mini/        MiniPlayer      ← Apple Music 風ミニバー
-                                                 （P1 フロート + ウィンドウ追従リサイズ）
-                  search/      SearchPanel · SourceChip · providerLogos
-                  modals/      NeteaseCookieModal · RecoKeyModal
-                               LikedLibraryModal · SettingsModal
-                  settings/    AccountsList · ChannelPriorityList
-                               LibraryManager · SourceHealthSection
-                  source-select/SourceSelect
-                  views/       TheaterView    ← AETHER シアター主画面
-                                                 （PR #56、旧 player/ 子コンポーネントを
-                                                 全て内包）
-                lib/         format · storage · coverColor · lyrics cache
-                              · likedCache · spotify-wps · debug (wpsLog/Error)
-                styles/      main.scss + SCSS 7-1 partials
-                              components/_theater.scss（シアター用スタイル、約 1309 行）
-                              components/_mini-player.scss（ミニバー用スタイル、約 257 行）
-                              components/_settings-modal.scss（Settings 全画面スタイル、約 466 行）
-                              components/_app-shell.scss（.theater-mode / .mini-mode 切替含む）
+                hooks/                   usePlayer（オーディオコア）· useSpotifyWpsPlayer
+                                         （castLabs fork 経由の Premium フル尺）
+                                         · useAuth · useLyrics · useReco
+                                         · usePlaylist · useVolume · useTheme
+                                         · useCoverArt · useMediaSession
+                                         · useDesktopLyrics · useAppUpdate
+                                         · useDeezerEditorials
+                components/
+                  common/        Modal · ErrorPanel · AuthErrorPanel
+                                 · RecoLoading · PlayerNotice
+                  layout/        Titlebar · SourceMenu · QualityMenu
+                                 · DeezerPresetSelect
+                  mini/          MiniPlayer      ← Apple Music 風ミニバー
+                  modals/        NLPlaylistModal · PlaylistManagerModal
+                                 · AddToPlaylistDialog · QueuePanel
+                                 · RecentlyPlayedModal · LikedLibraryModal
+                                 · RecoKeyModal · NeteaseCookieModal · SettingsModal
+                  onboarding/    FirstRunGuide   ← 3 ステップ、スキップ可
+                  search/        SearchPanel · AlbumResults · SourceChip
+                                 · providerLogos
+                  settings/      AccountsList · ChannelPriorityList
+                                 · LibraryManager · SourceHealthSection
+                                 · UpdateSection
+                  source-select/ SourceSelect
+                  ui/            shadcn/ui プリミティブ（Button · Dialog · Input
+                                 · Textarea · Tooltip）、__sandbox/ でスモーク
+                  views/         TheaterView（AETHER 主画面）· LiteView
+                lib/         format · storage · coverColor · 歌詞/いいねキャッシュ
+                             · spotify-wps · backup-crypto · debug (wpsLog/Error)
+                styles/      main.scss + SCSS 7-1 partials + Tailwind ユーティリティ
   server/     NestJS バックエンド
               src/
                 common/   config · storage · session · provider レジストリ
@@ -221,22 +258,30 @@ packages/
                           + library-import + lyrics aggregate + WPS source picker
                 library/  いいねインポート + 統合ライブラリ（読み / 書き）
                 match/    クロスプラットフォーム曲解析（ISRC + あいまい）
-                reco/     DeepSeek レコメンドエンジン
+                reco/     DeepSeek レコメンドエンジン + NL プレイリスト検索
                 like/     ♥ ファンアウト
   common/     @maestro/common —— 跨パッケージ型 / normalizer / artistAlias / インターフェース
-specs/        Phase 別 spec ファイル（P0–P6 + packaging + 横断関心ごと）、
-              それぞれに tasks.md
+specs/        機能ごとに 1 ディレクトリ（50+：nl-playlist · desktop-lyrics
+              · auto-update · shadcn-migration · packaging · d1–d11 デザイン
+              シリーズ · ……）、それぞれに spec.md（+ tasks.md）
+tests/        e2e + ビジュアルリグレッション（Playwright）スイート
 
 # ツールとデザインパイプライン
+.nvmrc             Node 24（CI も同じバージョン）
 .mcp.json          figma-remote MCP（AI が Figma を読み / 書き）
-.codex/            Codex CLI 設定 (config.toml)
-.opencode/         OpenCode コマンドテンプレート + node_modules
+components.json    shadcn/ui 設定
+figma-code-connect.json  Code Connect マッピング（スナップショット 50 ノードを全網羅、CI ゲート）
+.claude/ · .codex/ · .opencode/  各種 agent 設定（Claude Code / Codex / OpenCode）
 .superdesign/      デザインブリーフ + デザイン稿（A/B ドラフト HTML + PNG）— AETHER ビジュアルソース
-docs/              段階的長文書：aether-theater-v4-spec.md · figma-driven-frontend.md
-                   · audit-2026-07-30.md · ISSUES.md · interview-questions-2026.md
-scripts/           test.sh · lint.sh · figma-aether-v4-{foundations,components,
-                   screens,motion,icons,cleanup,audit,snapshot,smoke,typecheck}.mjs
-                   · final-merge · export-qq-artists · audit-liked など
+docs/              長文ドキュメント：aether-theater-v4-spec · figma-driven-frontend
+                   · d-series-status · visual-regression · cross-script-matching ……
+                   （一回限りの監査・スナップショットは docs/_archive/ へ）
+scripts/           test.sh · lint.sh · figma-aether-v4-* ビルドスクリプト
+                   · figma-collect-plugin/ + figma-write-plugin/（Figma デスクトップ
+                   プラグイン）· figma-snapshot-receiver.mjs · figma-diff.mjs
+                   · check-*.mjs 各種リポジトリゲート · server-runtime-deps.cjs（パッケージング）
+CHANGELOG.md       変更記録（Keep a Changelog）
+CLAUDE.md          AI エージェントの single source of truth（AGENTS.md がここを指す）
 
 .env.example       開発環境変数（すべて任意、妥当なデフォルトあり）
 ```
@@ -246,7 +291,7 @@ scripts/           test.sh · lint.sh · figma-aether-v4-{foundations,components
 ## セットアップ
 
 ```bash
-# Node 18+ が必要（Node 24 推奨）。npm workspaces を使用。
+# Node 24 が必要（.nvmrc 参照 —— CI も同じバージョン）。npm workspaces を使用。
 npm install
 
 cp .env.example .env    # 任意 —— 各変数に妥当な開発デフォルトあり
@@ -258,13 +303,18 @@ cp .env.example .env    # 任意 —— 各変数に妥当な開発デフォル�
 npm run dev
 # 並行実行：
 #   nest start --watch   → サーバー :3200
-#   vite                 → レンダラー :5273
+#   vite                 → レンダラー :5273（占有時は空きポートへ）
 #   electron             → 3 秒後にウィンドウを開く
 ```
 
 Vite 開発サーバーは `/api/*`（`/api` プレフィックスを除去）、`/music/*`、
 `/auth/*`、`/reco/*` を `:3200` の NestJS にプロキシします。そのため開発時は
 アプリ全体が同一オリジンとなり、1 つのセッション cookie を共有します。
+
+`:5273` が占有されている場合、Vite は空きポートにフォールバックし、実際の
+ポートを `packages/renderer/.dev-port` に書き込みます。Electron は自分で
+探らずこのファイルを読みます（単一の情報源：
+`packages/renderer/scripts/dev-port.mjs`）。
 
 ## テスト
 
@@ -274,8 +324,16 @@ npm run typecheck       # 全 workspaces の tsc --noEmit
 npm run lint            # ESLint（renderer / server / common）
 npm test -- --watch     # ファイル変更で自動再実行
 npm test -- --ci        # 最初の失敗で終了（CI モード）
-npm test -- --coverage  # c8 行カバレッジゲート（≥60%）
+npm run test:coverage   # 行カバレッジゲート（≥60%）
+npm run test:ci         # CI が実行する全内容：スイート + すべてのリポジトリゲート
 ```
+
+カバレッジは workspace ごとに収集され —— server / common は c8、renderer は
+`@vitest/coverage-v8`（ソースマップで行を正規化）—— 最後に 1 つの lcov
+レポートへマージされます。テストスイート以外に、`test:ci` はリポジトリの
+各ゲートも実行します：トークン drift、ハードコード色スキャン、README 三言語
+ピュリティ、Figma Code Connect カバレッジ + 契約ペイロード検査、
+`figma:diff`、受け入れ証拠の生存チェック、パック検証器のセルフテスト。
 
 テストはサンドボックス対応：e2e は `listen()` で本ポートを取らず、
 `src/test-helpers/in-process-http.ts` 経由で NestJS HTTP ハンドラを直接駆動
@@ -313,9 +371,13 @@ npm test -- --coverage  # c8 行カバレッジゲート（≥60%）
   **不使用**、AppID/シークレット不要。以降、検索とフル尺再生（標準 / 320 kbps
   / ロスレス）が可能。ロスレスには QQ Music の会員が必要です。
 - **Deezer** —— ログイン不要。匿名の公開編集チャートで 30 秒プレビューを再生。
-- **Spotify** —— 「登录」をクリック、OAuth PKCE フロー。v1 実装済み：いいね
-  読み取り + ♥ 書き戻し（`PUT /v1/me/tracks`）。フル尺再生は Spotify Premium
-  が必要（現状 license 500 でブロック、上述）。
+- **Spotify** —— 「登录」をクリック、OAuth PKCE フロー。いいね読み取り +
+  ♥ 書き戻し（`PUT /v1/me/tracks`）は Premium 不要。フル尺再生も castLabs
+  Electron fork 上の Web Playback SDK でエンドツーエンド接続済み（Premium
+  必須）—— 現状は**本番 Widevine license サーバー（HTTP 500）でブロック**：
+  fork の無料ビルドは dev VMP 署名で、Spotify 本番サーバーが拒否します。
+  修正 = **Apple Developer Account（$99/年）+ castLabs EVS（無料）VMP 署名**、
+  [NEXT-ITERATION.md §0](./NEXT-ITERATION.md) 参照。
 
 ---
 
@@ -351,48 +413,61 @@ cd packages/electron && CSC_IDENTITY_AUTO_DISCOVERY=false npm run pack
   カーとして子プロセス起動し、`:3200/music/deezer/editorials` を準備完了まで
   ポーリングしてからウィンドウを開きます。終了時（Cmd+Q / トレイ「退出」）に
   サイドカーを kill します。
+- **自己完結サーバー依存**：`scripts/server-runtime-deps.cjs` がサーバーの
+  ランタイム依存を隔離された production install として `pack-server-deps/` に
+  組み立て、アプリに同梱します —— dmg はワークスペースで巻き上げられた
+  リポジトリルートの `node_modules` に依存しません。
 - **API ベース**：preload が `window.electronAPI.apiBase` を公開し、renderer
   の `api.ts` が dev の `localhost:3200` フォールバックより優先します。
-- **extraResources**：`renderer/`、`server/`（コンパイル済み dist）、`build/`
-  （アイコン）を `.app/Contents/Resources/` にコピー。
+- **extraResources**：`renderer/`、`server/`（コンパイル済み dist + ランタイム
+  依存）、`build/`（アイコン）を `.app/Contents/Resources/` にコピー。
 - **トレイ**：メニューバーのトレイアイコンに 再生/一時停止、前/次の曲、
   ウィンドウ表示、終了。メインウィンドウを閉じるとトレイに隠れる（再生は続く）。
   App を終了するには Cmd+Q またはトレイの「退出」項目を使う必要があります。
-
-> **既知の制限** —— サイドカーにはサーバーのランタイム `node_modules` が
-> 必要です。npm workspaces はこれらをリポジトリルートにホイストするため、
-> 完全な自己完結 `.dmg` には依然としてサーバー依存を同梱する必要があります
-> （あるいは NestJS のデコレータメタデータを保つ esbuild バンドル）。
-> `specs/packaging/spec.md` → 「既知の制限」参照。dev（`npm run dev`）が
-> 完全にサポートされた実行方法です。
+- **自動アップデート**：パッケージ版は electron-updater（`updater.ts`）で更新を
+  確認し、バックグラウンドでダウンロード、再起動でインストールします ——
+  リリース後に dmg を手動で落とす必要はもうありません。更新の状態は
+  Settings（`UpdateSection`）に表示されます。
+- **パッケージ検証**：`scripts/verify-pack.sh` は ❌ があれば失敗し、
+  `packaged-app` CI ワークフローとして macOS 上で実行されます —— 壊れた
+  dmg がリリースに届くことはありません。
 
 ---
 
 ## 次のイテレーション
 
-[各項目ごとの意図と受入基準は [NEXT-ITERATION.md](./NEXT-ITERATION.md) を参照。
+完全な計画と受入基準は [NEXT-ITERATION.md](./NEXT-ITERATION.md) を参照。
 概観：
 
-1. **本番パッケージング** —— NestJS サイドカー + 正しい prod API ベースで
-   `electron-builder` が実用的な App を出せるようにする。
-2. **Spotify 対等** —— Premium フル尺再生はアプリ層 end-to-end 完了、
-   **外部 EVS 署名のみがブロッカー**（本期のエンジニアリング範囲外）。
-3. **ローカル永続化の強化** —— 統合ライブラリとセッション cookie のバックアップ /
-   リストア。再インストールで状態を失わない。
-4. **歌詞品質** —— 既存の歌詞取得をもっと目立たせ、「タップでコピー」「タップで
-   共有」のアフォーダンスを追加。
-5. **Settings とオンボーディングの仕上げ** —— ✅ **実装済み**（PR #88）：
-   DeepSeek key リセット、ライブラリ管理、ソース接続ヘルス、チャンネル優先度
-   （ドラッグ並び替え）+ AETHER 全画面スタイル復元。
-6. **Mini Player モード** —— ✅ P1 実装済み（commit `71205ae`）：Apple Music 風
-   フロート + メインウィンドウ追従リサイズ（620×170）、`Cmd+Shift+M` で切替、
-   `<audio>` 再生成なし。
-7. **有料コンテンツ識別** —— ✅ vipLocked 検出 + クロスプラットフォーム fallback で
-   vipLocked 候補をスキップ（`d30c3e5` · `10a5a77` · `fa91734`）：ユーザー視点で
-   「再生不可」時に Deezer 30 秒プレビューに誤降格しない。
-8. **異文字メタデータ統合** —— ✅ 検索側厳格ロジック（PR #87 `3c09fd8`）：
-   CJK ↔ ラテン文字の異文字を統合（「寂莫、好了」+ Deezer ローマ字など）、
-   library import は緩いロジックのまま不変。詳細は `docs/cross-script-matching.md`。
+**残りの項目**
+
+1. **Apple Developer + castLabs EVS 署名** —— 唯一のハードブロッカー。
+   Spotify Premium フル尺（現状 Widevine license 500）と macOS の
+   code-sign / notarize を解禁します。外部の有料事項であり、エンジニアリング
+   作業ではありません。
+2. **手動受け入れバックログ** —— `specs/acceptance-backlog.md` で
+   `@manual` / `@blocked` / `@deferred` に分類して追跡。
+3. **`--text-dim` の決定 + ビジュアル書き戻し** —— Figma 0.55（WCAG AA）対
+   コード 0.4。ビジュアルトークンの書き戻しはこの判断待ち
+   （NEXT-ITERATION.md 参照）。
+
+**最近出荷済み**（かつてこのリストにあり、現在は master にマージ済み）
+
+- 自動アップデート · グローバルホットキー · システムメディアコントロール /
+  macOS「再生中」
+- デスクトップ歌詞オーバーレイ · Mini プレーヤー · Lite ビュー
+- 再生履歴 · 検索履歴 · 再生キューパネル · ショートカット早見
+- プレイリスト管理（改名 / 追加 / 削除 / すべて再生）· 検索から追加 ·
+  `.txt` 書き出し · リンクからプレイリストをインポート
+- 自然言語プレイリスト（オフライン評価ゲート付き）· アルバム検索/詳細 +
+  アルバム ♥ ファンアウト
+- 初回起動ガイド · 暗号化バックアップ · Settings の仕上げ（DeepSeek キー
+  リセット、ライブラリ管理、ソース接続ヘルス、チャンネル優先度ドラッグ
+  並び替え）
+- 自己完結 dmg（サーバーランタイム依存同梱）+ `verify-pack` CI ゲート
+- 有料コンテンツ識別（vipLocked）+ vipLocked 候補をスキップする
+  クロスプラットフォーム fallback · 異文字メタデータ統合（検索側は厳格
+  ポリシー、`docs/cross-script-matching.md` 参照）
 
 ---
 
@@ -402,8 +477,10 @@ cd packages/electron && CSC_IDENTITY_AUTO_DISCOVERY=false npm run pack
 （`MUSIC_U`、QQ ログイン cookie、Spotify リフレッシュトークン）、セッション、
 DeepSeek API キー、統合ライブラリは、あなた自身のマシン上の
 `packages/server/.storage/` に**平文**で保存され、**git 管理外**です。
-Maestro が運営するサービス（存在しません）へアップロードされるものは一切
-ありません。`.storage/` はパスワードファイルと同様に扱ってください。
+バックアップ機能（`backup-crypto`）はエクスポートを暗号化するため、この
+平文が外に出ることはありません。Maestro が運営するサービス（存在しません）
+へアップロードされるものは一切ありません。`.storage/` はパスワードファイルと
+同様に扱ってください。
 
 ## ライセンス
 

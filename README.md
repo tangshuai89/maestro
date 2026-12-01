@@ -11,21 +11,21 @@
 
 Built with **Electron + React + NestJS** as a desktop-first client.
 
-> 🟢 **Phase 0–6 done; Phase 7 (AETHER Theater + production packaging) shipping.**
-> All four platform adapters, the unified search, the cross-platform
-> match engine, the importable unified library, DeepSeek recommendations,
-> heart fan-out, the **AETHER Theater view** ("acid cyberpunk cosmic theater" — 1440×900
-> holographic orbit cover + lyric stream + energy-core transport + nebula
-> backdrop, Figma-driven via the official `figma-remote` MCP), Spotify
-> OAuth PKCE with heart-write-back, and Premium full-track playback (via
-> Web Playback SDK + Widevine, run on the castLabs Electron fork) are
-> wired up end-to-end in dev. **Premium full-track is currently blocked
-> at `POST /v1/widevine-license/v1/audio/license 500`** — the castLabs fork
-> is dev VMP-signed and Spotify's production license server rejects it.
-> Fix = **Apple Developer Account ($99/yr) + castLabs EVS (free) VMP signing**
-> ([next-iteration plan](./NEXT-ITERATION.md), section "0. Apple Dev + EVS").
-> The remaining work — production packaging, settings / lite-mode UX,
-> and a few desktop polish items — is also in the plan.
+> 🟢 **Status: feature-complete for daily driving; one external blocker left.**
+> All four platform adapters, unified search, the cross-platform match engine,
+> the importable unified library, DeepSeek recommendations, **natural-language
+> playlists** (intent-driven retrieval behind an offline eval gate), heart
+> fan-out (tracks + albums), the **AETHER Theater view** plus Mini and Lite
+> views, a desktop-lyrics overlay, playlist tools (manage / add-from-search /
+> export / import-from-link), queue panel, play & search history, global
+> hotkeys + system media controls (macOS Now Playing), **auto-update**, an
+> encrypted backup, and a first-run guide are all merged to master.
+> **The one known blocker: Spotify Premium full-track playback is stuck at
+> `POST /v1/widevine-license/v1/audio/license 500`** — the castLabs Electron
+> fork ships a dev-VMP signature that Spotify's production license server
+> rejects. Fix = **Apple Developer account ($99/yr) + castLabs EVS (free) VMP
+> signing** — see [NEXT-ITERATION.md](./NEXT-ITERATION.md), section
+> "0. Apple Dev + EVS".
 
 ---
 
@@ -80,7 +80,7 @@ your region. Maestro treats all four platforms as **one library you own**:
 
 ## Status & progress
 
-Legend: ✅ done · 🚧 partial / in progress · 📋 planned
+Legend: ✅ done · 🚧 partial / in progress · 📋 planned · ⚠️ constrained
 
 ### Per-platform capabilities
 
@@ -96,28 +96,42 @@ Legend: ✅ done · 🚧 partial / in progress · 📋 planned
 
 ### Cross-cutting product features
 
-| Feature                                                                                                                              |                 Status                  |
-| ------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------: |
-| Multi-source player shell (Electron / React / Nest)                                                                                  |                   ✅                    |
-| Per-platform login & session persistence                                                                                             |                   ✅                    |
-| Server-side audio proxy (URLs never reach the UI)                                                                                    |                   ✅                    |
-| **AETHER Theater view** (1440×900 holographic orbit cover + lyric stream + energy-core transport + nebula backdrop, Figma-driven)    |               ✅ (PR #56)               |
-| Light / dark / system theme                                                                                                          |                   ✅                    |
-| **Unified multi-source search & playback fallback**                                                                                  |                   ✅                    |
-| **Cross-platform track matching** (ISRC + fuzzy title/artist/duration; artist aliases bridged via `@maestro/common`)                 |                   ✅                    |
-| **Unified liked-songs library** (import + de-dup; badge counts aligned end-to-end via shared normalizer)                             |                   ✅                    |
-| **DeepSeek BYO-key AI recommendations**                                                                                              |                   ✅                    |
-| **Heart fan-out to all licensed platforms**                                                                                          |                   ✅                    |
-| **Spotify adapter** (OAuth PKCE + read + ❤ write-back + WPS full-track for Premium)                                                  |  ⚠️ dev done · **license 500** in prod  |
-| Frontend architecture: CSS/tsx decoupling + SCSS 7-1 + monolith split                                                                |               ✅ (PR #13)               |
-| **castLabs Electron fork** (Widevine CDM + dev VMP — **prod VMP via EVS** required)                                                  | ✅ (PR #39) / upgraded v31→v43 (PR #52) |
-| **Figma-driven design pipeline** (`.superdesign/` brief → `scripts/figma-aether-v4-*.mjs` build → `figma-remote` MCP audit → PR #56) |               ✅ (PR #56)               |
-| **Production packaging** (NestJS sidecar + prod API base + **Apple Dev + castLabs EVS VMP signing**)                                 |             🚧 in progress              |
+| Feature                                                                                                                           |                Status                 |
+| --------------------------------------------------------------------------------------------------------------------------------- | :-----------------------------------: |
+| Multi-source player shell (Electron / React / Nest)                                                                               |                  ✅                   |
+| Per-platform login & session persistence                                                                                          |                  ✅                   |
+| Server-side audio proxy (URLs never reach the UI)                                                                                 |                  ✅                   |
+| **AETHER Theater view** (1440×900 holographic orbit cover + lyric stream + energy-core transport + nebula backdrop, Figma-driven) |              ✅ (PR #56)              |
+| **Three playback views**: Theater / Mini player / Lite                                                                            |                  ✅                   |
+| **Desktop lyrics overlay**                                                                                                        |                  ✅                   |
+| Light / dark / system theme                                                                                                       |                  ✅                   |
+| **Unified multi-source search & playback fallback**                                                                               |                  ✅                   |
+| **Cross-platform track matching** (ISRC + fuzzy title/artist/duration; artist aliases bridged via `@maestro/common`)              |                  ✅                   |
+| **Unified liked-songs library** (import + de-dup; badge counts aligned end-to-end via shared normalizer)                          |                  ✅                   |
+| **Album search & detail + album ❤ fan-out**                                                                                       |    ✅ (fan-out write v1: NetEase)     |
+| **DeepSeek BYO-key AI recommendations**                                                                                           |                  ✅                   |
+| **Natural-language playlists** (DeepSeek intent → retrieval, offline eval gate in CI)                                             |                  ✅                   |
+| **Heart fan-out to all licensed platforms**                                                                                       |                  ✅                   |
+| **Playlist tools**: manager (rename / add / remove / play-all), add-from-search, export `.txt`, import from link                  |                  ✅                   |
+| **Queue panel · play history · search history**                                                                                   |                  ✅                   |
+| **Global hotkeys + system media controls** (headset keys / macOS Now Playing)                                                     |                  ✅                   |
+| **Auto-update** (electron-updater; no more manual dmg downloads)                                                                  |                  ✅                   |
+| **Encrypted backup** of the library & session state                                                                               |                  ✅                   |
+| **First-run guide** (3 steps, skippable) + shortcut cheatsheet                                                                    |                  ✅                   |
+| **shadcn/ui + Tailwind component base** (`components/ui/`, smoke-tested in `__sandbox/`)                                          |                  ✅                   |
+| **Spotify adapter** (OAuth PKCE + read + ❤ write-back + WPS full-track for Premium)                                               | ⚠️ dev done · **license 500** in prod |
+| Frontend architecture: CSS/tsx decoupling + SCSS 7-1 + monolith split                                                             |              ✅ (PR #13)              |
+| **castLabs Electron fork** (Widevine CDM + dev VMP — **prod VMP via EVS** required)                                               |    ✅ (PR #39) / v31→v43 (PR #52)     |
+| **Figma-driven design pipeline** (contract write-back plugin + Code Connect 50/50 nodes + `figma:diff` gates)                     |                  ✅                   |
+| **Production packaging** (self-contained dmg: NestJS sidecar + bundled server runtime deps + `verify-pack` CI gate)               |  ✅ · 🚧 EVS VMP signing (external)   |
 
-**Rough completion: ~85%.** The defining product features (unified search,
-match engine, library, DeepSeek recommendations, heart fan-out) all work
-end-to-end. What's left is the production-packaging story and a small
-number of platform parity items — see [NEXT-ITERATION.md](./NEXT-ITERATION.md).
+**Feature-complete for daily driving.** The defining product features
+(unified search, match engine, library, DeepSeek recommendations, heart
+fan-out) all work end-to-end, and the desktop-integration layer (media
+keys, global hotkeys, auto-update) has landed. What remains is one
+external blocker — Apple Developer + castLabs EVS signing for Spotify
+Premium full-track — plus the manual-acceptance backlog tracked in
+`specs/acceptance-backlog.md` and [NEXT-ITERATION.md](./NEXT-ITERATION.md).
 
 ---
 
@@ -125,21 +139,26 @@ number of platform parity items — see [NEXT-ITERATION.md](./NEXT-ITERATION.md)
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  Renderer (React + Vite, :5273)                              │
+│  Renderer (React + Vite, prefers :5273; if taken, falls back │
+│  to a free port and publishes it to packages/renderer/.dev-port)│
 │   - Vite-dev proxies /api/*, /music/*, /auth/*, /reco/*      │
-│   - <audio> src = /music/stream/{provider}/{id}             │
+│   - <audio> src = /music/stream/{provider}/{id}              │
 │   - Cover-art colour extraction, theming, source switcher    │
 │                                                              │
 │   src/                                                       │
 │     App.tsx        thin composition layer                    │
-│     hooks/         9 focused hooks (player owns the audio core;│
-│                   useSpotifyWpsPlayer / useCoverArt / useTheme)│
-│     components/    22 components across 8 groups            │
-│                   (incl. mini/ · settings/)                  │
-│     lib/           format · storage · coverColor             │
-│     styles/        SCSS 7-1 (abstracts / base / components) │
-│                    — single main.scss, zero style imports   │
-│                      in tsx                                   │
+│     hooks/         focused hooks — usePlayer owns the audio  │
+│                    core (+ auth · lyrics · reco · playlist · │
+│                    volume · theme · cover-art · media-       │
+│                    session · desktop-lyrics · app-update ·   │
+│                    spotify-wps · deezer-editorials)          │
+│     components/    common / layout / mini / modals /         │
+│                    onboarding / search / settings /          │
+│                    source-select / ui (shadcn) / views       │
+│     lib/           format · storage · coverColor · lyrics &  │
+│                    liked caches · spotify-wps · backup-crypto│
+│     styles/        SCSS 7-1 partials + Tailwind utilities    │
+│                    — single main.scss entry                  │
 └───────────────────────────────┬──────────────────────────────┘
                                 │ HTTP (cookie session)
 ┌───────────────────────────────▼──────────────────────────────┐
@@ -149,7 +168,8 @@ number of platform parity items — see [NEXT-ITERATION.md](./NEXT-ITERATION.md)
 │   music/    per-provider strategy + audio proxy + cover proxy│
 │   library/  import + unified library (read / write)          │
 │   match/    cross-platform track resolution (ISRC + fuzzy)   │
-│   reco/     DeepSeek BYO-key recommendations                 │
+│   reco/     DeepSeek BYO-key recommendations + NL-playlist   │
+│             intent retrieval                                 │
 │   like/     fan-out ❤ across licensed platforms              │
 │                                                              │
 │   All providers implement a common MusicProvider interface    │
@@ -162,12 +182,15 @@ number of platform parity items — see [NEXT-ITERATION.md](./NEXT-ITERATION.md)
   (weapi AES/RSA)  (search + GetVkey)  (OAuth PKCE)   (public API)
 ```
 
-The **Electron main process** additionally hosts an embedded login window
-(to capture the QQ Music login cookie via a real Chromium session), an
-embedded NetEase login window (NetEase risk control rejects server-side
-QR polling), and the packaged-build sidecar management (WIP). Sessions
-and liked/disliked state persist to `packages/server/.storage/state.json`
-(git-ignored).
+The **Electron main process** additionally hosts: the embedded login
+windows (QQ Music cookie capture via a real Chromium session; NetEase
+login, because NetEase risk control rejects server-side QR polling), the
+packaged-build sidecar management, a **desktop-lyrics overlay window**
+(`desktop-lyrics/`), **global hotkeys** (`global-shortcuts.ts` — non-media
+keys only), **system media controls / macOS Now Playing** (via the Media
+Session API), and **auto-update** (`updater.ts`, electron-updater).
+Sessions and liked/disliked state persist to
+`packages/server/.storage/state.json` (git-ignored).
 
 ---
 
@@ -176,39 +199,48 @@ and liked/disliked state persist to `packages/server/.storage/state.json`
 ```
 packages/
   electron/   Electron main process
-              src/main.ts, src/preload.ts, src/recorder.ts
-              + castLabs fork (v43.2.0+wvcus) for Widevine CDM + VMP signing
+              src/main.ts · preload.ts
+              updater.ts           auto-update (electron-updater)
+              global-shortcuts.ts  global hotkeys (non-media keys only)
+              desktop-lyrics/      desktop-lyrics overlay window
+              auth/                embedded login windows (QQ cookie / NetEase)
+              dev-port.ts          reads the dev port published by vite
+              + castLabs Electron fork for Widevine CDM + VMP signing
   renderer/   React front-end
               src/
                 App.tsx                  composition layer (mounts <TheaterView/>)
                 main.tsx                 entry
                 api.ts                   data layer
-                hooks/                   9 hooks (usePlayer owns the audio core;
-                                          useSpotifyWpsPlayer wraps Premium
-                                          full-track
-                                          via the castLabs Electron fork;
-                                          + useCoverArt · useTheme)
-                components/    22 components across 8 groups
-                  common/      Modal · ErrorPanel · AuthErrorPanel · RecoLoading
-                  layout/      Titlebar · SourceMenu · QualityMenu · DeezerPresetSelect
-                  mini/        MiniPlayer      ← Apple Music-style mini bar
-                                                 (P1 overlay + window-tracking scale)
-                  search/      SearchPanel · SourceChip · providerLogos
-                  modals/      NeteaseCookieModal · RecoKeyModal
-                               LikedLibraryModal · SettingsModal
-                  settings/    AccountsList · ChannelPriorityList
-                               LibraryManager · SourceHealthSection
-                  source-select/SourceSelect
-                  views/       TheaterView    ← AETHER theater main view
-                                                 (PR #56 — inlines cover/lyrics/transport/
-                                                 progress-ring and every former player/ subcomponent)
-                lib/         format · storage · coverColor · lyrics cache
-                              · likedCache · spotify-wps · debug (wpsLog/Error)
-                styles/      main.scss + SCSS 7-1 partials
-                              components/_theater.scss (theater view styles, ~1309 lines)
-                              components/_mini-player.scss (mini bar styles, ~257 lines)
-                              components/_settings-modal.scss (full-screen Settings styles, ~466 lines)
-                              components/_app-shell.scss (incl. .theater-mode / .mini-mode toggle)
+                hooks/                   usePlayer (audio core) · useSpotifyWpsPlayer
+                                         (Premium full-track via the castLabs fork)
+                                         · useAuth · useLyrics · useReco
+                                         · usePlaylist · useVolume · useTheme
+                                         · useCoverArt · useMediaSession
+                                         · useDesktopLyrics · useAppUpdate
+                                         · useDeezerEditorials
+                components/
+                  common/        Modal · ErrorPanel · AuthErrorPanel
+                                 · RecoLoading · PlayerNotice
+                  layout/        Titlebar · SourceMenu · QualityMenu
+                                 · DeezerPresetSelect
+                  mini/          MiniPlayer      ← Apple Music-style mini bar
+                  modals/        NLPlaylistModal · PlaylistManagerModal
+                                 · AddToPlaylistDialog · QueuePanel
+                                 · RecentlyPlayedModal · LikedLibraryModal
+                                 · RecoKeyModal · NeteaseCookieModal · SettingsModal
+                  onboarding/    FirstRunGuide   ← 3-step, skippable
+                  search/        SearchPanel · AlbumResults · SourceChip
+                                 · providerLogos
+                  settings/      AccountsList · ChannelPriorityList
+                                 · LibraryManager · SourceHealthSection
+                                 · UpdateSection
+                  source-select/ SourceSelect
+                  ui/            shadcn/ui primitives (Button · Dialog · Input
+                                 · Textarea · Tooltip), smoke-tested in __sandbox/
+                  views/         TheaterView (AETHER main view) · LiteView
+                lib/         format · storage · coverColor · lyrics/liked caches
+                             · spotify-wps · backup-crypto · debug (wpsLog/Error)
+                styles/      main.scss + SCSS 7-1 partials + Tailwind utilities
   server/     NestJS back-end
               src/
                 common/   config · storage · session · provider registry
@@ -221,24 +253,30 @@ packages/
                           + library-import + lyrics aggregate + WPS source picker
                 library/  liked-songs import + unified library (read / write)
                 match/    cross-platform track resolution (ISRC + fuzzy)
-                reco/     DeepSeek recommendation engine
+                reco/     DeepSeek recommendation engine + NL-playlist retrieval
                 like/     heart fan-out
   common/     @maestro/common — cross-package types / normalizer / artistAlias / interfaces
-specs/        Phase-level spec files (one per P0–P6 + packaging + cross-cutting)
-              + tasks.md under each
-              + added mini-player · token-adoption · d11-visual-regression
-              + paid-album-detection · cross-script-matching (strict policy on the search side, see docs/)
+specs/        one directory per feature (50+: nl-playlist · desktop-lyrics
+              · auto-update · shadcn-migration · packaging · d1–d11 design
+              series · …), each with spec.md (+ tasks.md)
+tests/        e2e + visual-regression (Playwright) suites
 
 # Tooling & design pipeline
+.nvmrc             Node 24 (CI runs the same version)
 .mcp.json          figma-remote MCP (AI can read / write Figma design files)
-.codex/            Codex CLI config (config.toml)
-.opencode/         OpenCode command templates + node_modules
-.superdesign/      design brief + design drafts (A/B mockup HTML + PNG) — AETHER visual source
-docs/              long-form stage docs:aether-theater-v4-spec.md · figma-driven-frontend.md
-                   · audit-2026-07-30.md · ISSUES.md · interview-questions-2026.md
-scripts/           test.sh · lint.sh · figma-aether-v4-{foundations,components,
-                   screens,motion,icons,cleanup,audit,snapshot,smoke,typecheck}.mjs
-                   · final-merge · export-qq-artists · audit-liked · etc.
+components.json    shadcn/ui config
+figma-code-connect.json  Code Connect mappings (all 50 snapshot nodes, CI-gated)
+.claude/ · .codex/ · .opencode/  agent configs (Claude Code / Codex / OpenCode)
+.superdesign/      design briefs + drafts (A/B mockup HTML + PNG) — AETHER visual source
+docs/              long-form docs: aether-theater-v4-spec · figma-driven-frontend
+                   · d-series-status · visual-regression · cross-script-matching …
+                   (one-off audits & snapshots live in docs/_archive/)
+scripts/           test.sh · lint.sh · figma-aether-v4-* build scripts
+                   · figma-collect-plugin/ + figma-write-plugin/ (Figma desktop
+                   plugins) · figma-snapshot-receiver.mjs · figma-diff.mjs
+                   · check-*.mjs repo gates · server-runtime-deps.cjs (packaging)
+CHANGELOG.md       notable changes (Keep a Changelog)
+CLAUDE.md          single source of truth for AI agents (AGENTS.md points here)
 
 .env.example       Dev env vars (all optional, sensible defaults)
 ```
@@ -248,7 +286,7 @@ scripts/           test.sh · lint.sh · figma-aether-v4-{foundations,components
 ## Setup
 
 ```bash
-# Requires Node 18+ (Node 24 recommended). Uses npm workspaces.
+# Requires Node 24 (see .nvmrc — CI runs the same version). Uses npm workspaces.
 npm install
 
 cp .env.example .env    # optional — every var has a sane dev default
@@ -260,13 +298,18 @@ cp .env.example .env    # optional — every var has a sane dev default
 npm run dev
 # concurrently:
 #   nest start --watch   → server on :3200
-#   vite                 → renderer on :5273
+#   vite                 → renderer on :5273 (or the next free port)
 #   electron             → opens the window after 3s
 ```
 
 The Vite dev server proxies `/api/*` (with the `/api` prefix stripped),
 `/music/*`, `/auth/*` and `/reco/*` to NestJS on `:3200`, so the whole app
 is same-origin in dev and one session cookie is shared.
+
+If `:5273` is occupied, Vite falls back to a free port and publishes the
+actual one to `packages/renderer/.dev-port`; Electron reads that file
+instead of probing on its own (single source of truth:
+`packages/renderer/scripts/dev-port.mjs`).
 
 ## Tests
 
@@ -276,8 +319,16 @@ npm run typecheck       # tsc --noEmit across all workspaces
 npm run lint            # ESLint across renderer / server / common
 npm test -- --watch     # re-run on file change
 npm test -- --ci        # bail on first failure (CI mode)
-npm test -- --coverage  # c8 line coverage gate (≥60%)
+npm run test:coverage   # line-coverage gate (≥60%)
+npm run test:ci         # what CI runs: the suite + every repo gate
 ```
+
+Coverage is collected per workspace — c8 for server / common,
+`@vitest/coverage-v8` for the renderer (source-mapped line data) — and
+merged into one lcov report. Beyond the test suite, `test:ci` also runs
+the repo's gates: token drift, hardcoded-color scan, README i18n purity,
+Figma Code Connect coverage + contract-payload checks, `figma:diff`,
+acceptance-evidence liveness, and the pack verifier's self-tests.
 
 Tests are sandbox-friendly: e2e tests don't `listen()` on real sockets —
 they drive NestJS via an in-process HTTP handler (`src/test-helpers/in-process-http.ts`)
@@ -325,7 +376,7 @@ defaults.
   (Premium required) — currently **blocked at the Widevine license
   server (HTTP 500)** because the fork's free build is dev-VMP-signed
   and Spotify's production license server rejects it. Fix = **Apple
-  Developer Account ($99/yr) + castLabs EVS (free) VMP signing**;
+  Developer account ($99/yr) + castLabs EVS (free) VMP signing**;
   see [NEXT-ITERATION.md §0](./NEXT-ITERATION.md).
 
 ---
@@ -361,52 +412,59 @@ How the packaged app runs:
 - **Sidecar**: Electron main spawns `resources/server/main.js` as a NestJS
   sidecar, polls `:3200/music/deezer/editorials` until ready, then opens the
   window. On quit (Cmd+Q / tray "退出" / Quit) the sidecar is killed.
+- **Self-contained server deps**: `scripts/server-runtime-deps.cjs` assembles
+  an isolated production install of the server's runtime dependencies into
+  `pack-server-deps/`, which is bundled into the app — the dmg needs nothing
+  from the repo's hoisted workspace `node_modules`.
 - **API base**: preload exposes `window.electronAPI.apiBase`; the renderer's
   `api.ts` prefers it over the dev `localhost:3200` fallback.
-- **extraResources**: `renderer/`, `server/` (compiled dist) and `build/`
-  (icons) are copied into `.app/Contents/Resources/`.
+- **extraResources**: `renderer/`, `server/` (compiled dist + runtime deps)
+  and `build/` (icons) are copied into `.app/Contents/Resources/`.
 - **Tray**: a menubar tray icon with play/pause, prev/next, show-window and
   quit. Closing the main window hides it to the tray (playback continues);
   the app only exits via Cmd+Q or the tray "退出" / Quit item.
-
-> **Known limitation** — the sidecar needs the server's runtime
-> `node_modules`. With npm workspaces those are hoisted to the repo root, so a
-> fully self-contained `.dmg` still needs the server deps bundled (or an
-> esbuild bundle that preserves NestJS decorator metadata). See
-> `specs/packaging/spec.md` → "Known limitations" (the Chinese original reads
-> 「已知限制」). Dev (`npm run dev`) remains the
-> fully-supported way to run the app.
+- **Auto-update**: packaged builds check for updates via electron-updater
+  (`updater.ts`), download in the background and install on restart — no
+  more manual dmg downloads. Update state surfaces in Settings
+  (`UpdateSection`).
+- **Verified packaging**: `scripts/verify-pack.sh` fails the build on any
+  ❌ and runs as the `packaged-app` CI workflow on macOS, so a broken dmg
+  can't reach a release.
 
 ---
 
 ## Next iteration
 
-See [NEXT-ITERATION.md](./NEXT-ITERATION.md) for what's planned next, why,
-and the acceptance criteria for each item. At a glance:
+See [NEXT-ITERATION.md](./NEXT-ITERATION.md) for the full plan with
+acceptance criteria. At a glance:
 
-1. **Production packaging** — NestJS sidecar + correct prod API base so
-   `electron-builder` ships a working app.
-2. **Spotify parity** — full-track play (Premium) is wired end-to-end on the
-   application side; **only the external EVS signing** remains (out of scope for
-   this engineering phase).
-3. **Local persistence hardening** — back up / restore the unified library
-   and session cookies so re-installs don't lose state.
-4. **Lyrics quality** — surface the existing lyrics fetch more prominently
-   and add a "tap to copy" / "tap to share" affordance.
-5. **Settings & onboarding polish** — ✅ **shipped** (PR #88): DeepSeek key
-   reset, library management, source-connection health, channel priority
-   (drag to reorder) + AETHER full-screen visual parity.
-6. **Mini Player mode** — ✅ P1 shipped (commit `71205ae`): Apple Music-style
-   overlay + window-tracking scale (620×170), toggled with `Cmd+Shift+M`,
-   `<audio>` is not rebuilt.
-7. **Paid-content detection** — ✅ vipLocked detection + cross-platform
-   fallback skips vipLocked candidates (`d30c3e5` · `10a5a77` · `fa91734`):
-   when the user perceives "can't play", it won't wrongly degrade to Deezer's
-   30-second preview.
-8. **Cross-script metadata merging** — ✅ strict policy on the search side
-   (PR #87 `3c09fd8`): CJK ↔ Latin scripts merge inside the search pipeline
-   (e.g. a CJK title + Deezer romanisation); library import keeps the original
-   loose policy — see `docs/cross-script-matching.md`.
+**Remaining**
+
+1. **Apple Developer + castLabs EVS signing** — the only hard blocker.
+   Unblocks Spotify Premium full-track (Widevine license 500 today) and
+   macOS code-sign / notarize. External and paid, not engineering work.
+2. **Manual acceptance backlog** — hands-on items tracked in
+   `specs/acceptance-backlog.md` (`@manual` / `@blocked` / `@deferred`
+   classified).
+3. **`--text-dim` decision + visual backfill** — Figma 0.55 (WCAG AA) vs
+   code 0.4; visual token backfill is gated on that call (see
+   NEXT-ITERATION.md).
+
+**Recently shipped** (was on this list, now in master)
+
+- Auto-update · global hotkeys · system media controls / macOS Now Playing
+- Desktop-lyrics overlay · Mini player · Lite view
+- Play history · search history · queue panel · shortcut cheatsheet
+- Playlist manager (rename / add / remove / play-all) · add-from-search ·
+  export `.txt` · import playlist from link
+- Natural-language playlists with an offline eval gate · album
+  search/detail + album ❤ fan-out
+- First-run guide · encrypted backup · settings polish (DeepSeek key reset,
+  library management, source health, channel priority)
+- Self-contained dmg (server runtime deps bundled) + `verify-pack` CI gate
+- Paid-content detection (vipLocked) with fallback that skips vipLocked
+  candidates · cross-script metadata merging (strict policy on the search
+  side — see `docs/cross-script-matching.md`)
 
 ---
 
@@ -416,8 +474,9 @@ This is a **local-first personal tool**. Platform cookies (`MUSIC_U`,
 QQ login cookies, Spotify refresh tokens), sessions, your DeepSeek API
 key and the unified library are stored in plaintext under
 `packages/server/.storage/` on your own machine and are **git-ignored**.
-Nothing is uploaded to any Maestro-operated service; there is none.
-Treat `.storage/` like a password file.
+Backups are encrypted (`backup-crypto`) so exports don't expose that
+plaintext. Nothing is uploaded to any Maestro-operated service; there is
+none. Treat `.storage/` like a password file.
 
 ## License
 
