@@ -45,3 +45,10 @@ packages/renderer/.dev-port
 .coverage-collect.lock/
 # 覆盖率采集的新鲜度标记（必须在 coverage/ 之外 —— 采集会 rm -rf coverage/）
 .coverage-collected-at
+
+# AI 工具的本地索引 / 会话缓存（工具运行时自动重建，不入库）
+.dsh-code-index/
+.dumate/
+
+# agent 会话的临时工作目录（评审管线中间产物等，随时可整体删除）
+.tmp/
