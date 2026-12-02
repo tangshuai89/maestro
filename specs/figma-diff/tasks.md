@@ -192,6 +192,46 @@ is supported on any plan」）—— 写入权限 = 你自己对文件的编辑�
 - [ ] @blocked **I5** 刷新 `scripts/figma-tokens-dump.json`（token 腿的 dump 停在 10-13）→ 需先解采集侧限制（缺 Enterprise PAT）
 - [ ] @todo **I6** 刷新 `docs/d-series-status.md`（停在 10-15）
 - [ ] @deferred **I7** D7-D1 的 6 条手连线是否随 10-24 决策一并归档 —— 等用户拍板
+- [x] **I8** 组件回填的「真机素材」工具链（**2026-10-30 完成**，乙层的前置）
+      → 目的：24 个代码组件在设计稿上还没有节点，回填时需要「这个组件长什么样」的**真相**，
+      不能凭想象画（画出来的稿子只是猜测，不会兑现成代码）。
+      → `scripts/figma-component-recipes.mjs`：**「组件 → 怎么打开」的配方表**（机器可读，
+      唯一事实源）。记的是触发路径 + 需要什么 fixture，不是描述。
+      → `scripts/figma-component-capture.mjs`（`npm run figma:capture`）：照配方真跑一遍
+      Playwright，产出 ①弹窗本体截图 ②整页截图 ③**computed style 探针**（精确数值）。
+      → 产物在 `docs/figma-component-refs/`（`spec.json` / `spec.md` / `shots/`）。
+      → **实测 7/7 成功**（modals/ 7 个：Shortcut / RecentlyPlayed / QueuePanel /
+      NLPlaylist / RemotePlaylist / PlaylistManager / AddToPlaylist）。
+      → 确定性实测：`spec.json` 与 7 张弹窗本体图**逐字节可复现**；整页图差 23px/129.6 万
+      （titlebar 的小红点指示灯，最大通道差 3/255，肉眼不可见）。
+      → ⚠️ **坑（都踩过）**：① `/library/playlists` 返回**裸数组**不是 `{items:[]}`
+      （写错 ⇒ 歌单列表整个渲染不出来 ⇒ 两个 modal 打不开）；
+      ② `locator.screenshot()` 会等元素「稳定」⇒ 弹窗里有持续动效就 30s 超时
+      ⇒ 改成「量矩形 + `page.screenshot({clip})`」；
+      ③ 必须 `caret:'hide'`（聚焦输入框的光标会飘）+ 等 `document.fonts.ready` + 注入冻结 CSS（剧场有 8 条 `infinite` 动画）；
+      ④ **配方失败时必须清空产物目录** —— 否则磁盘上留着上一轮的旧图 ⇒ 看着齐、其实是旧真相。
+      → 下一步：拿这批素材在 Figma 建节点（**需要先给写入插件加「建节点」能力** ——
+      现有写入插件只改**已存在**节点的 description，不会 `figma.createFrame()`）。
+
+- [ ] @todo **I9** Figma **建节点**插件（**2026-10-30 代码完成、真机未验证**，乙层的落地能力）
+      → 新插件 `scripts/figma-node-plugin/`（**不碰**已验证的 `figma-write-plugin` ——
+      一个改已存在节点、一个新建节点，混在一起会把已验证的写入通道搅浑）。
+      → 建的是 **COMPONENT**（不是 FRAME）：COMPONENT 有 `description` ⇒ 契约直接写进去，
+      和现有 35 个组件（COMPONENT_SET）一个路子 ⇒ 采集段照样提得到。
+      → `scripts/lib/figma-node-plan.mjs`（纯函数）：规格 → 节点计划。关键规则：
+      ① CSS 字体栈 → Figma 字体名（`ui-monospace` 是 CSS 泛型名，Figma 里没有 ⇒ 映射到
+      `JetBrains Mono`）；② **中英分段设字体**（Inter 没有中文字形，Figma 也不会逐字回退
+      ⇒ CJK 段换 `PingFang SC`，用 `setRangeFontName`）；③ 带框/底色的文字（`<kbd>`、按钮）
+      ⇒ 先垫 RECTANGLE 再放文字。
+      → `scripts/figma-node-plan.mjs`（生成器）→ `scripts/figma-node-plan.json` +
+      `scripts/figma-node-plugin/code.js`（内联计划）；`--check` 门禁防「规格变了计划没跟上」。
+      → 单测：计划纯函数 **19/19** + 插件 mock 真跑 **11/11**（mock 忠实还原真实平台：
+      `loadFontAsync` 对没有的字体**必须抛错**、`createNodeFromSvg` 对坏 SVG 必须抛错 ——
+      否则「永远成功」的 mock 会把降级路径整个藏起来）。
+      → 幂等：目标页已有同名 COMPONENT ⇒ 跳过，不覆盖人工内容。
+      → 产物：`docs/figma-node-builder-guide.md`（给人照着做的操作指引）。
+      → ⚠️ **真机未验证**：插件本体还没在 Figma 桌面 App 跑过（需人操作）。
+      验证方式 = 跑完插件后**重新采集** ⇒ 快照应从 35 个组件变成 42 个且都有契约段。
 
 ## Phase J — 并行 session 协作（已交付）
 
