@@ -13,6 +13,27 @@ body,
   height: 100%;
   width: 100%;
   overflow: hidden;
+
+  // ⚠️ **全站字体栈必须在这里设**（AETHER 视觉语言，与 _theater.scss:26 /
+  //    _search-panel.scss:21 / _source-select.scss:18 / _liked-modal.scss:21 /
+  //    _auth-error-panel.scss:18 用的同一套）。
+  //
+  //    **为什么**：shadcn 的 `ui/` 组件（Dialog / Button / Input / Tooltip…）**不设**
+  //    font-family；而 Tailwind Preflight 又被**刻意关掉**（`_base.scss` 只引
+  //    `@tailwind components` + `@tailwind utilities`，理由见该文件注释）⇒
+  //    `html` / `body` 落到浏览器默认 **Times（衬线）**。
+  //
+  //    **后果（2026-10-30 实测）**：`getComputedStyle(dialog).fontFamily === 'Times'`
+  //    ⇒ 7 个 shadcn 弹窗（Shortcut / RecentlyPlayed / QueuePanel / NLPlaylist /
+  //    RemotePlaylist / PlaylistManager / AddToPlaylist）的**拉丁文字**渲染成衬线体，
+  //    与全站其余部分（Inter + PingFang SC）不一致。中文因为落到 PingFang 看不出来，
+  //    ⇒ 特别容易漏。
+  //
+  //    **字体从哪来**：index.html 的 Google Fonts <link>（Inter / JetBrains Mono /
+  //    Noto Sans SC）；`'PingFang SC'` 是 macOS 自带的中文字体，作为西文缺失时的兜底。
+  //
+  //    ⚠️ `<kbd>` 上的 Tailwind `font-mono` 仍然生效（工具类优先级更高）⇒ 不受影响。
+  font-family: 'Inter', 'PingFang SC', system-ui, sans-serif;
 }
 
 // Opaque base on the root element. Insurance: if any composited layer above
