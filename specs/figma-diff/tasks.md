@@ -232,6 +232,18 @@ is supported on any plan」）—— 写入权限 = 你自己对文件的编辑�
       → 产物：`docs/figma-node-builder-guide.md`（给人照着做的操作指引）。
       → ⚠️ **真机未验证**：插件本体还没在 Figma 桌面 App 跑过（需人操作）。
       验证方式 = 跑完插件后**重新采集** ⇒ 快照应从 35 个组件变成 42 个且都有契约段。
+- [x] **I10** 修「7 个 shadcn 弹窗的拉丁文字渲染成 Times（衬线）」（**2026-10-30**）
+      → **根因**：`html`/`body` **没有设 `font-family`**；Tailwind Preflight 又被刻意关掉
+      （`_base.scss` 只引 components/utilities）⇒ 落到浏览器默认 **Times**。
+      而 `_theater.scss:26` / `_search-panel.scss:21` / `_source-select.scss:18` /
+      `_liked-modal.scss:21` / `_auth-error-panel.scss:18` 都**显式**设了
+      `'Inter','PingFang SC',system-ui,sans-serif` ⇒ 只有 shadcn 那 7 个漏了。
+      → **症状**：中文落到 PingFang 看不出来 ⇒ **只有拉丁文字是衬线体**，极容易漏。
+      实测 `getComputedStyle(dialog).fontFamily === 'Times'`。
+      → **修法**：在 `packages/renderer/src/styles/base/_reset.scss` 的
+      `html, body, #root` 块里加全站字体栈 ⇒ 一次修好，且以后新增的 shadcn 组件不会再漏。
+      → **影响面**：视觉基线 **7/7 全绿**（theater / source-select 各自显式设字体，不受影响；
+      shadcn-smoke 沙盒没踩到这个字体）。
 
 ## Phase J — 并行 session 协作（已交付）
 
