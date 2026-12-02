@@ -1,0 +1,5645 @@
+{
+  "capturedWith": "scripts/figma-component-capture.mjs",
+  "viewport": {
+    "w": 1440,
+    "h": 900,
+    "dpr": 1,
+    "colorScheme": "dark"
+  },
+  "recipes": [
+    {
+      "id": "shortcut-modal",
+      "figmaName": "Modal/Shortcut",
+      "reactPath": "packages/renderer/src/components/modals/ShortcutModal.tsx",
+      "title": "快捷键速查",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "**静态内容**，无数据依赖 ⇒ 规格最可信，可直接当基准。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/shortcut-modal.png",
+      "shotPage": "shots/shortcut-modal-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 576,
+        "h": 481
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 14,
+          "g": 8,
+          "b": 38,
+          "a": 1
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "w": 528,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 24,
+            "w": 528,
+            "h": 18
+          },
+          "styles": {
+            "width": "528px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "快捷键",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 48,
+            "w": 528,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 48,
+            "w": 528,
+            "h": 20
+          },
+          "styles": {
+            "width": "528px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "App 内的快捷键，以及 App 不在前台也能用的全局热键",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "cls": "mb-1.5 text-xs font-medium text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 84,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 84,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px 0px 6px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "播放",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "500",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "cls": "shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-xs",
+          "rect": {
+            "x": 30,
+            "y": 109,
+            "w": 36,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 107,
+            "w": 48,
+            "h": 20
+          },
+          "styles": {
+            "width": "48.125px",
+            "height": "20px",
+            "padding": "2px 6px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "Space",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "family": "ui-monospace",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 4,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1",
+          "rect": {
+            "x": 84,
+            "y": 106,
+            "w": 468,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 84,
+            "y": 106,
+            "w": 468,
+            "h": 20
+          },
+          "styles": {
+            "width": "467.875px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "播放 / 暂停",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "ml-1 text-xs text-muted-foreground",
+          "rect": {
+            "x": 157,
+            "y": 109,
+            "w": 330,
+            "h": 15
+          },
+          "boxRect": {
+            "x": 157,
+            "y": 109,
+            "w": 330,
+            "h": 15
+          },
+          "styles": {
+            "width": "auto",
+            "height": "auto",
+            "padding": "0px",
+            "margin": "0px 0px 0px 4px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "（仅极简模式；焦点在输入框里时不生效（空格要用来打字））",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "cls": "mb-1.5 text-xs font-medium text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 147,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 147,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px 0px 6px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "界面",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "500",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "cls": "shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-xs",
+          "rect": {
+            "x": 30,
+            "y": 172,
+            "w": 22,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 170,
+            "w": 34,
+            "h": 20
+          },
+          "styles": {
+            "width": "33.6875px",
+            "height": "20px",
+            "padding": "2px 6px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "⌘⇧M",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "family": "ui-monospace",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 4,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1",
+          "rect": {
+            "x": 70,
+            "y": 169,
+            "w": 482,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 70,
+            "y": 169,
+            "w": 482,
+            "h": 20
+          },
+          "styles": {
+            "width": "482.312px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "迷你 / 完整界面切换",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "cls": "shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-xs",
+          "rect": {
+            "x": 30,
+            "y": 197,
+            "w": 22,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 195,
+            "w": 34,
+            "h": 20
+          },
+          "styles": {
+            "width": "33.6875px",
+            "height": "20px",
+            "padding": "2px 6px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "⌘⇧L",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "family": "ui-monospace",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 4,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1",
+          "rect": {
+            "x": 70,
+            "y": 194,
+            "w": 482,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 70,
+            "y": 194,
+            "w": 482,
+            "h": 20
+          },
+          "styles": {
+            "width": "482.312px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "极简 / 完整界面切换",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "cls": "shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-xs",
+          "rect": {
+            "x": 30,
+            "y": 222,
+            "w": 22,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 220,
+            "w": 34,
+            "h": 20
+          },
+          "styles": {
+            "width": "33.6875px",
+            "height": "20px",
+            "padding": "2px 6px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "Esc",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "family": "ui-monospace",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 4,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1",
+          "rect": {
+            "x": 70,
+            "y": 219,
+            "w": 482,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 70,
+            "y": 219,
+            "w": 482,
+            "h": 20
+          },
+          "styles": {
+            "width": "482.312px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "退出极简模式，回到完整界面",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "cls": "mb-1.5 text-xs font-medium text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 260,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 260,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px 0px 6px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "桌面",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "500",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "kbd",
+          "cls": "shrink-0 rounded border border-border px-1.5 py-0.5 font-mono text-xs",
+          "rect": {
+            "x": 30,
+            "y": 285,
+            "w": 22,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 283,
+            "w": 34,
+            "h": 20
+          },
+          "styles": {
+            "width": "33.6875px",
+            "height": "20px",
+            "padding": "2px 6px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "⌘⇧D",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+            "family": "ui-monospace",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 4,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1",
+          "rect": {
+            "x": 70,
+            "y": 282,
+            "w": 482,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 70,
+            "y": 282,
+            "w": 482,
+            "h": 20
+          },
+          "styles": {
+            "width": "482.312px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "桌面歌词浮窗开关",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "cls": "mb-1.5 text-xs font-medium text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 323,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 323,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px 0px 6px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "全局热键",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "500",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-xs text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 345,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 345,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "当前环境没有全局热键（浏览器 dev 模式）",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "mt-1.5 text-xs text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 367,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 367,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "全局热键在 App **不在前台**时也能用。",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "cls": "mb-1.5 text-xs font-medium text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 403,
+            "w": 528,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 403,
+            "w": 528,
+            "h": 16
+          },
+          "styles": {
+            "width": "528px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px 0px 6px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "媒体键",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "500",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-xs text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 425,
+            "w": 528,
+            "h": 32
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 425,
+            "w": 528,
+            "h": 32
+          },
+          "styles": {
+            "width": "528px",
+            "height": "32px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "耳机线控 / 键盘上的播放、上一首、下一首键，以及 macOS 锁屏控制，走系统媒体通道 （）—— 与上面的全局热键是**两条不同的路**。",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "code",
+          "cls": "",
+          "rect": {
+            "x": 36,
+            "y": 442,
+            "w": 158,
+            "h": 14
+          },
+          "boxRect": {
+            "x": 36,
+            "y": 442,
+            "w": 158,
+            "h": 14
+          },
+          "styles": {
+            "width": "auto",
+            "height": "auto",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "monospace",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "navigator.mediaSession",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "monospace",
+            "family": "monospace",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 544,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 559,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 559,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    },
+    {
+      "id": "recently-played-modal",
+      "figmaName": "Modal/RecentlyPlayed",
+      "reactPath": "packages/renderer/src/components/modals/RecentlyPlayedModal.tsx",
+      "title": "最近播放",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "数据来自 `GET /music/history` ⇒ `{ entries: [...] }`（**不是裸数组**）。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/recently-played-modal.png",
+      "shotPage": "shots/recently-played-modal-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 672,
+        "h": 236
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 14,
+          "g": 8,
+          "b": 38,
+          "a": 1
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "styles": {
+            "width": "624px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "最近播放",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "styles": {
+            "width": "624px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "2 首 · 最多保留 200 首",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "text-xs text-muted-foreground hover:text-destructive",
+          "rect": {
+            "x": 600,
+            "y": 84,
+            "w": 48,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 600,
+            "y": 84,
+            "w": 48,
+            "h": 16
+          },
+          "styles": {
+            "width": "48px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "清空历史",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-full truncate",
+          "rect": {
+            "x": 32,
+            "y": 122,
+            "w": 520,
+            "h": 19
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 122,
+            "w": 520,
+            "h": 19
+          },
+          "styles": {
+            "width": "519.891px",
+            "height": "19px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "示例曲目",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-full truncate text-xs text-muted-foreground",
+          "rect": {
+            "x": 32,
+            "y": 141,
+            "w": 520,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 141,
+            "w": 520,
+            "h": 16
+          },
+          "styles": {
+            "width": "519.891px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "示例歌手",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "shrink-0 text-xs text-muted-foreground",
+          "rect": {
+            "x": 560,
+            "y": 132,
+            "w": 47,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 560,
+            "y": 132,
+            "w": 47,
+            "h": 16
+          },
+          "styles": {
+            "width": "46.7031px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "2 小时前",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "shrink-0 text-xs text-muted-foreground",
+          "rect": {
+            "x": 615,
+            "y": 132,
+            "w": 25,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 615,
+            "y": 132,
+            "w": 25,
+            "h": 16
+          },
+          "styles": {
+            "width": "25.4062px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "3:35",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-full truncate",
+          "rect": {
+            "x": 32,
+            "y": 171,
+            "w": 520,
+            "h": 19
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 171,
+            "w": 520,
+            "h": 19
+          },
+          "styles": {
+            "width": "519.609px",
+            "height": "19px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "另一首示例",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-full truncate text-xs text-muted-foreground",
+          "rect": {
+            "x": 32,
+            "y": 190,
+            "w": 520,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 190,
+            "w": 520,
+            "h": 16
+          },
+          "styles": {
+            "width": "519.609px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "另一位歌手",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "shrink-0 text-xs text-muted-foreground",
+          "rect": {
+            "x": 560,
+            "y": 181,
+            "w": 47,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 560,
+            "y": 181,
+            "w": 47,
+            "h": 16
+          },
+          "styles": {
+            "width": "46.5px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "5 小时前",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "shrink-0 text-xs text-muted-foreground",
+          "rect": {
+            "x": 614,
+            "y": 181,
+            "w": 26,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 614,
+            "y": 181,
+            "w": 26,
+            "h": 16
+          },
+          "styles": {
+            "width": "25.8906px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "3:09",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 640,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    },
+    {
+      "id": "queue-panel",
+      "figmaName": "Modal/QueuePanel",
+      "reactPath": "packages/renderer/src/components/modals/QueuePanel.tsx",
+      "title": "播放队列",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "⚠️ `.queue-btn` 在 `queueCount===0` 时是 **disabled** ⇒ 必须先播一首歌把队列填上。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/queue-panel.png",
+      "shotPage": "shots/queue-panel-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 672,
+        "h": 155
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 14,
+          "g": 8,
+          "b": 38,
+          "a": 1
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "styles": {
+            "width": "624px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "播放队列",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "styles": {
+            "width": "624px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "1 首 · 总时长 3:35",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "rect",
+          "tag": "li",
+          "cls": "flex items-center gap-2 rounded-md px-2 py-1.5 bg-accent/25",
+          "rect": {
+            "x": 24,
+            "y": 84,
+            "w": 624,
+            "h": 47
+          },
+          "styles": {
+            "width": "624px",
+            "height": "47px",
+            "padding": "6px 8px",
+            "margin": "0px",
+            "gap": "8px",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 225, 255, 0.25)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "fill": {
+            "r": 0,
+            "g": 225,
+            "b": 255,
+            "a": 0.25
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": null,
+          "shadow": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-6 shrink-0 text-right text-xs text-accent-foreground font-semibold",
+          "rect": {
+            "x": 32,
+            "y": 100,
+            "w": 24,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 100,
+            "w": 24,
+            "h": 16
+          },
+          "styles": {
+            "width": "24px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(4, 4, 17)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(4, 4, 17)",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "right",
+            "textTransform": "none"
+          },
+          "text": "▶",
+          "color": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "600",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "right",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-full truncate",
+          "rect": {
+            "x": 64,
+            "y": 90,
+            "w": 518,
+            "h": 19
+          },
+          "boxRect": {
+            "x": 64,
+            "y": 90,
+            "w": 518,
+            "h": 19
+          },
+          "styles": {
+            "width": "517.766px",
+            "height": "19px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "示例曲目",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "w-full truncate text-xs text-muted-foreground",
+          "rect": {
+            "x": 64,
+            "y": 109,
+            "w": 518,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 64,
+            "y": 109,
+            "w": 518,
+            "h": 16
+          },
+          "styles": {
+            "width": "517.766px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "示例歌手",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "shrink-0 text-xs text-muted-foreground",
+          "rect": {
+            "x": 590,
+            "y": 100,
+            "w": 25,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 590,
+            "y": 100,
+            "w": 25,
+            "h": 16
+          },
+          "styles": {
+            "width": "25.4062px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "3:35",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "shrink-0 rounded px-1 text-muted-foreground hover:text-destructive",
+          "rect": {
+            "x": 627,
+            "y": 100,
+            "w": 9,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 623,
+            "y": 100,
+            "w": 17,
+            "h": 16
+          },
+          "styles": {
+            "width": "16.8281px",
+            "height": "16px",
+            "padding": "0px 4px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "×",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 4,
+          "opacity": null
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 640,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    },
+    {
+      "id": "nl-playlist-modal",
+      "figmaName": "Modal/NLPlaylist",
+      "reactPath": "packages/renderer/src/components/modals/NLPlaylistModal.tsx",
+      "title": "自然语言歌单",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "⚠️ 截到的是**空态（还没发请求）**：真正跑 DeepSeek 需要用户自己的 key ⇒ 生成态机器造不出来。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/nl-playlist-modal.png",
+      "shotPage": "shots/nl-playlist-modal-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 672,
+        "h": 314
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 14,
+          "g": 8,
+          "b": 38,
+          "a": 1
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "styles": {
+            "width": "624px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "✨ NL 歌单",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "styles": {
+            "width": "624px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "说一句话，DeepSeek 解析意图 → 生成可播队列 → 一键存为本地歌单",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "rect",
+          "tag": "textarea",
+          "cls": "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "rect": {
+            "x": 24,
+            "y": 84,
+            "w": 624,
+            "h": 80
+          },
+          "styles": {
+            "width": "624px",
+            "height": "80px",
+            "padding": "8px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "1px solid rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(4, 4, 17)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "rgb(4, 4, 17) 0px 0px 0px 2px, rgb(0, 225, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "fill": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "stroke": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1,
+            "width": 1
+          },
+          "radius": 8,
+          "opacity": null,
+          "shadow": "rgb(4, 4, 17) 0px 0px 0px 2px, rgb(0, 225, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 36,
+            "y": 184,
+            "w": 120,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 180,
+            "w": 144,
+            "h": 24
+          },
+          "styles": {
+            "width": "144px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "放点适合夜跑的电子乐",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 186,
+            "y": 184,
+            "w": 108,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 174,
+            "y": 180,
+            "w": 132,
+            "h": 24
+          },
+          "styles": {
+            "width": "132px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "周末慵懒的中文民谣",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 324,
+            "y": 184,
+            "w": 144,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 312,
+            "y": 180,
+            "w": 168,
+            "h": 24
+          },
+          "styles": {
+            "width": "168px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "九十年代摇滚，排除周杰伦",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 36,
+            "y": 214,
+            "w": 244,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 210,
+            "w": 268,
+            "h": 24
+          },
+          "styles": {
+            "width": "267.766px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "像 Deadmau5 那种 prog house，节奏快一点",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "text-xs text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 262,
+            "w": 34,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 262,
+            "w": 34,
+            "h": 16
+          },
+          "styles": {
+            "width": "34.1719px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "0/500",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2",
+          "rect": {
+            "x": 508,
+            "y": 258,
+            "w": 28,
+            "h": 24
+          },
+          "boxRect": {
+            "x": 492,
+            "y": 250,
+            "w": 60,
+            "h": 40
+          },
+          "styles": {
+            "width": "60px",
+            "height": "40px",
+            "padding": "8px 16px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(4, 4, 17)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "关闭",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2",
+          "rect": {
+            "x": 576,
+            "y": 258,
+            "w": 56,
+            "h": 24
+          },
+          "boxRect": {
+            "x": 560,
+            "y": 250,
+            "w": 88,
+            "h": 40
+          },
+          "styles": {
+            "width": "88px",
+            "height": "40px",
+            "padding": "8px 16px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(4, 4, 17)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(0, 225, 255)",
+            "color": "rgb(4, 4, 17)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "0.5",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "生成队列",
+          "color": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": {
+            "r": 0,
+            "g": 225,
+            "b": 255,
+            "a": 1
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": 0.5
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 640,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    },
+    {
+      "id": "remote-playlist-modal",
+      "figmaName": "Modal/RemotePlaylist",
+      "reactPath": "packages/renderer/src/components/modals/RemotePlaylistModal.tsx",
+      "title": "远端歌单导入",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "⚠️ 截到的是**空态（还没填链接）**。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/remote-playlist-modal.png",
+      "shotPage": "shots/remote-playlist-modal-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 560,
+        "h": 165
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 40,
+          "g": 44,
+          "b": 54,
+          "a": 0.5
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 20,
+            "y": 20,
+            "w": 520,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 20,
+            "y": 20,
+            "w": 520,
+            "h": 18
+          },
+          "styles": {
+            "width": "520px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "从平台歌单导入",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 20,
+            "y": 44,
+            "w": 520,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 20,
+            "y": 44,
+            "w": 520,
+            "h": 20
+          },
+          "styles": {
+            "width": "520px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "粘贴歌单链接或末段 id。读取到的歌单会保持平台上的原顺序，不做跨平台去重。",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "rect",
+          "tag": "input",
+          "cls": "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "rect": {
+            "x": 20,
+            "y": 78,
+            "w": 452,
+            "h": 36
+          },
+          "styles": {
+            "width": "452px",
+            "height": "36px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "1px inset rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(4, 4, 17)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "rgb(4, 4, 17) 0px 0px 0px 2px, rgb(0, 225, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "fill": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "stroke": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1,
+            "width": 1
+          },
+          "radius": 8,
+          "opacity": null,
+          "shadow": "rgb(4, 4, 17) 0px 0px 0px 2px, rgb(0, 225, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2",
+          "rect": {
+            "x": 496,
+            "y": 84,
+            "w": 28,
+            "h": 24
+          },
+          "boxRect": {
+            "x": 480,
+            "y": 76,
+            "w": 60,
+            "h": 40
+          },
+          "styles": {
+            "width": "60px",
+            "height": "40px",
+            "padding": "8px 16px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(4, 4, 17)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(0, 225, 255)",
+            "color": "rgb(4, 4, 17)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "0.5",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "读取",
+          "color": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": {
+            "r": 0,
+            "g": 225,
+            "b": 255,
+            "a": 1
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": 0.5
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "rp-hint",
+          "rect": {
+            "x": 20,
+            "y": 128,
+            "w": 520,
+            "h": 17
+          },
+          "boxRect": {
+            "x": 20,
+            "y": 128,
+            "w": 520,
+            "h": 17
+          },
+          "styles": {
+            "width": "520px",
+            "height": "16.5px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgba(238, 241, 247, 0.34)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgba(238, 241, 247, 0.34)",
+            "fontSize": "11px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16.5px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "QQ / Deezer 的「歌单目录」接口已不可用，所以要从浏览器地址栏复制链接。",
+          "color": {
+            "r": 238,
+            "g": 241,
+            "b": 247,
+            "a": 0.34
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 11,
+            "weight": "400",
+            "lineHeight": 16.5,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 528,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 543,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 543,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    },
+    {
+      "id": "playlist-manager-modal",
+      "figmaName": "Modal/PlaylistManager",
+      "reactPath": "packages/renderer/src/components/modals/PlaylistManagerModal.tsx",
+      "title": "歌单管理",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "⚠️ 这是**叠在 NL 弹窗之上的第二层弹窗** ⇒ 截图时底下那层还在（Z 序要对）。「我的歌单」区块只在 `pl.playlists.length > 0` 时渲染 ⇒ fixture 必须非空。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/playlist-manager-modal.png",
+      "shotPage": "shots/playlist-manager-modal-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 672,
+        "h": 474
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 14,
+          "g": 8,
+          "b": 38,
+          "a": 1
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 24,
+            "w": 624,
+            "h": 18
+          },
+          "styles": {
+            "width": "624px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "✨ NL 歌单",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 48,
+            "w": 624,
+            "h": 20
+          },
+          "styles": {
+            "width": "624px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "说一句话，DeepSeek 解析意图 → 生成可播队列 → 一键存为本地歌单",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "rect",
+          "tag": "textarea",
+          "cls": "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "rect": {
+            "x": 24,
+            "y": 84,
+            "w": 624,
+            "h": 80
+          },
+          "styles": {
+            "width": "624px",
+            "height": "80px",
+            "padding": "8px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "1px solid rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(4, 4, 17)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "fill": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "stroke": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1,
+            "width": 1
+          },
+          "radius": 8,
+          "opacity": null,
+          "shadow": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 36,
+            "y": 184,
+            "w": 120,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 180,
+            "w": 144,
+            "h": 24
+          },
+          "styles": {
+            "width": "144px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "放点适合夜跑的电子乐",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 186,
+            "y": 184,
+            "w": 108,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 174,
+            "y": 180,
+            "w": 132,
+            "h": 24
+          },
+          "styles": {
+            "width": "132px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "周末慵懒的中文民谣",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 324,
+            "y": 184,
+            "w": 144,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 312,
+            "y": 180,
+            "w": 168,
+            "h": 24
+          },
+          "styles": {
+            "width": "168px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "九十年代摇滚，排除周杰伦",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:bg-accent/20",
+          "rect": {
+            "x": 36,
+            "y": 214,
+            "w": 244,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 210,
+            "w": 268,
+            "h": 24
+          },
+          "styles": {
+            "width": "267.766px",
+            "height": "24px",
+            "padding": "4px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "9999px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "像 Deadmau5 那种 prog house，节奏快一点",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 9999,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "text-xs text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 262,
+            "w": 34,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 262,
+            "w": 34,
+            "h": 16
+          },
+          "styles": {
+            "width": "34.1719px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "0/500",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2",
+          "rect": {
+            "x": 508,
+            "y": 258,
+            "w": 28,
+            "h": 24
+          },
+          "boxRect": {
+            "x": 492,
+            "y": 250,
+            "w": 60,
+            "h": 40
+          },
+          "styles": {
+            "width": "60px",
+            "height": "40px",
+            "padding": "8px 16px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(4, 4, 17)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "关闭",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2",
+          "rect": {
+            "x": 576,
+            "y": 258,
+            "w": 56,
+            "h": 24
+          },
+          "boxRect": {
+            "x": 560,
+            "y": 250,
+            "w": 88,
+            "h": 40
+          },
+          "styles": {
+            "width": "88px",
+            "height": "40px",
+            "padding": "8px 16px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(4, 4, 17)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(0, 225, 255)",
+            "color": "rgb(4, 4, 17)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "0.5",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "生成队列",
+          "color": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": {
+            "r": 0,
+            "g": 225,
+            "b": 255,
+            "a": 1
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": 0.5
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "text-sm font-medium",
+          "rect": {
+            "x": 36,
+            "y": 326,
+            "w": 56,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 36,
+            "y": 326,
+            "w": 56,
+            "h": 20
+          },
+          "styles": {
+            "width": "56px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "我的歌单",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 596,
+            "y": 318,
+            "w": 28,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 584,
+            "y": 318,
+            "w": 52,
+            "h": 36
+          },
+          "styles": {
+            "width": "52px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "刷新",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "flex-1 truncate text-left hover:text-accent-foreground disabled:opacity-50",
+          "rect": {
+            "x": 36,
+            "y": 371,
+            "w": 480,
+            "h": 19
+          },
+          "boxRect": {
+            "x": 36,
+            "y": 371,
+            "w": 480,
+            "h": 19
+          },
+          "styles": {
+            "width": "480px",
+            "height": "19px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "深夜通勤（1）",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 536,
+            "y": 362,
+            "w": 28,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 524,
+            "y": 362,
+            "w": 52,
+            "h": 36
+          },
+          "styles": {
+            "width": "52px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "管理",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 596,
+            "y": 362,
+            "w": 28,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 584,
+            "y": 362,
+            "w": 52,
+            "h": 36
+          },
+          "styles": {
+            "width": "52px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "删除",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "flex-1 truncate text-left hover:text-accent-foreground disabled:opacity-50",
+          "rect": {
+            "x": 36,
+            "y": 411,
+            "w": 480,
+            "h": 19
+          },
+          "boxRect": {
+            "x": 36,
+            "y": 411,
+            "w": 480,
+            "h": 19
+          },
+          "styles": {
+            "width": "480px",
+            "height": "19px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "0.5",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "清醒一下（0）",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": 0.5
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 536,
+            "y": 402,
+            "w": 28,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 524,
+            "y": 402,
+            "w": 52,
+            "h": 36
+          },
+          "styles": {
+            "width": "52px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "管理",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 596,
+            "y": 402,
+            "w": 28,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 584,
+            "y": 402,
+            "w": 52,
+            "h": 36
+          },
+          "styles": {
+            "width": "52px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "删除",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 640,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 655,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    },
+    {
+      "id": "add-to-playlist-dialog",
+      "figmaName": "Modal/AddToPlaylist",
+      "reactPath": "packages/renderer/src/components/modals/AddToPlaylistDialog.tsx",
+      "title": "加入歌单",
+      "shell": "shadcn Dialog（Radix）",
+      "note": "歌单列表来自 server `/library/playlists`（**无 `/music` 前缀**，见 api.ts:465 注释）。",
+      "ok": true,
+      "error": null,
+      "shot": "shots/add-to-playlist-dialog.png",
+      "shotPage": "shots/add-to-playlist-dialog-page.png",
+      "dialog": {
+        "x": 0,
+        "y": 0,
+        "w": 448,
+        "h": 244
+      },
+      "dialogRoot": {
+        "fill": {
+          "r": 14,
+          "g": 8,
+          "b": 38,
+          "a": 1
+        },
+        "radius": 10,
+        "stroke": null
+      },
+      "nodes": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "cls": "text-lg font-semibold leading-none tracking-tight",
+          "rect": {
+            "x": 24,
+            "y": 24,
+            "w": 400,
+            "h": 18
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 24,
+            "w": 400,
+            "h": 18
+          },
+          "styles": {
+            "width": "400px",
+            "height": "18px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "18px",
+            "letterSpacing": "-0.45px",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "加到歌单",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 18,
+            "weight": "600",
+            "lineHeight": 18,
+            "lineHeightUnit": "px",
+            "letterSpacing": -0.45
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "cls": "text-sm text-muted-foreground",
+          "rect": {
+            "x": 24,
+            "y": 48,
+            "w": 400,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 24,
+            "y": 48,
+            "w": 400,
+            "h": 20
+          },
+          "styles": {
+            "width": "400px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "6px 0px 0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "left",
+            "textTransform": "none"
+          },
+          "text": "示例曲目 — 示例歌手",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "left",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1 truncate",
+          "rect": {
+            "x": 32,
+            "y": 90,
+            "w": 328,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 90,
+            "w": 328,
+            "h": 20
+          },
+          "styles": {
+            "width": "328px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "深夜通勤",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "text-muted-foreground",
+          "rect": {
+            "x": 88,
+            "y": 91,
+            "w": 34,
+            "h": 17
+          },
+          "boxRect": {
+            "x": 88,
+            "y": 91,
+            "w": 34,
+            "h": 17
+          },
+          "styles": {
+            "width": "auto",
+            "height": "auto",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "（1）",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "shrink-0 text-xs text-muted-foreground",
+          "rect": {
+            "x": 368,
+            "y": 92,
+            "w": 48,
+            "h": 16
+          },
+          "boxRect": {
+            "x": 368,
+            "y": 92,
+            "w": 48,
+            "h": 16
+          },
+          "styles": {
+            "width": "48px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "16px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "已在歌单",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 12,
+            "weight": "400",
+            "lineHeight": 16,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "min-w-0 flex-1 truncate",
+          "rect": {
+            "x": 32,
+            "y": 134,
+            "w": 311,
+            "h": 20
+          },
+          "boxRect": {
+            "x": 32,
+            "y": 134,
+            "w": 311,
+            "h": 20
+          },
+          "styles": {
+            "width": "310.922px",
+            "height": "20px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "清醒一下",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "text-muted-foreground",
+          "rect": {
+            "x": 88,
+            "y": 135,
+            "w": 37,
+            "h": 17
+          },
+          "boxRect": {
+            "x": 88,
+            "y": 135,
+            "w": 37,
+            "h": 17
+          },
+          "styles": {
+            "width": "auto",
+            "height": "auto",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(151, 163, 180)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(151, 163, 180)",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "start",
+            "textTransform": "none"
+          },
+          "text": "（0）",
+          "color": {
+            "r": 151,
+            "g": 163,
+            "b": 180,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "400",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "start",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 363,
+            "y": 126,
+            "w": 41,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 351,
+            "y": 126,
+            "w": 65,
+            "h": 36
+          },
+          "styles": {
+            "width": "65.0781px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "+ 加入",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "text",
+          "tag": "button",
+          "cls": "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3",
+          "rect": {
+            "x": 301,
+            "y": 184,
+            "w": 111,
+            "h": 36
+          },
+          "boxRect": {
+            "x": 289,
+            "y": 184,
+            "w": 135,
+            "h": 36
+          },
+          "styles": {
+            "width": "135.078px",
+            "height": "36px",
+            "padding": "0px 12px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "8px",
+            "backgroundColor": "rgb(4, 4, 17)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "+ 新建歌单并加入",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 14,
+            "weight": "500",
+            "lineHeight": 20,
+            "lineHeightUnit": "px",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": {
+            "r": 4,
+            "g": 4,
+            "b": 17,
+            "a": 1
+          },
+          "stroke": null,
+          "radius": 8,
+          "opacity": null
+        },
+        {
+          "kind": "svg",
+          "tag": "svg",
+          "cls": "",
+          "rect": {
+            "x": 416,
+            "y": 16,
+            "w": 16,
+            "h": 16
+          },
+          "styles": {
+            "width": "16px",
+            "height": "16px",
+            "padding": "0px",
+            "margin": "0px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x h-4 w-4\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+        },
+        {
+          "kind": "text",
+          "tag": "span",
+          "cls": "sr-only",
+          "rect": {
+            "x": 431,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "boxRect": {
+            "x": 431,
+            "y": 15,
+            "w": 1,
+            "h": 1
+          },
+          "styles": {
+            "width": "1px",
+            "height": "1px",
+            "padding": "0px",
+            "margin": "-1px",
+            "gap": "normal",
+            "border": "0px none rgb(255, 255, 255)",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "fontFamily": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "lineHeight": "normal",
+            "letterSpacing": "normal",
+            "boxShadow": "none",
+            "opacity": "1",
+            "textAlign": "center",
+            "textTransform": "none"
+          },
+          "text": "Close",
+          "color": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "font": {
+            "stack": "Inter, \"PingFang SC\", system-ui, sans-serif",
+            "family": "Inter",
+            "size": 13.3333,
+            "weight": "400",
+            "lineHeight": null,
+            "lineHeightUnit": "normal",
+            "letterSpacing": 0
+          },
+          "align": "center",
+          "fill": null,
+          "stroke": null,
+          "radius": 0,
+          "opacity": null
+        }
+      ]
+    }
+  ]
+}
