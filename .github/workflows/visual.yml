@@ -13,7 +13,14 @@ on:
       - 'tests/visual/**'
       - 'playwright.config.mjs'
       - '.github/workflows/visual.yml'
+  # 手动触发时可勾 update_baselines：在**将要执行比对的同一种 runner** 上重拍全部基线，
+  # 产物作为 artifact 上传，下载后提交进 PR（基线必须在 CI 机器上拍，见 docs/visual-regression.md）。
   workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: '重拍全部基线（--update-snapshots=all）并上传为 artifact'
+        type: boolean
+        default: false
 
 jobs:
   visual:
@@ -60,8 +67,20 @@ jobs:
 
       - name: 跑视觉回归
         id: shot
-        if: steps.gate.outputs.ready == 'true'
+        if: steps.gate.outputs.ready == 'true' && inputs.update_baselines != true
         run: npx playwright test --config playwright.config.mjs
+
+      - name: 重拍全部基线
+        if: steps.gate.outputs.ready == 'true' && inputs.update_baselines == true
+        run: npx playwright test --config playwright.config.mjs --update-snapshots=all
+
+      - name: 上传新基线
+        if: steps.gate.outputs.ready == 'true' && inputs.update_baselines == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: tests/visual/__screenshots__/
+          retention-days: 14
 
       - name: 失败时上传报告（expected / actual / diff）
         if: failure() && steps.shot.outcome == 'failure'

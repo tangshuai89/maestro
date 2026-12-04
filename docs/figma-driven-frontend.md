@@ -404,6 +404,8 @@ Modal/NeteaseCookie），`figma-code-connect.json` 的 10 个 `TBD-FIGMA` 占位
 - **暴露两条待拍板项**（详见 `@/Users/tangshuai/maestro/specs/d4-token-drift/spec.md` §5）：
   `--text-dim` 手写层的 WCAG 覆盖（0.55）**被生成层 0.4 静默盖掉**，实际生效是 0.4；
   `--ease-spring` / `--ease-out` 手写行是等值死代码。
+  → **2026-12-04 两条都已收口**：Figma 变量改 0.55、手写覆盖与死代码删除，遮蔽 0 条
+  （`specs/token-adoption/tasks.md` S3-9、`specs/d4-token-drift/tasks.md` C1 / C6）。
 
 **D4-C5 增量（2026-10-20）—— "让 token 真正被用起来"批 2**：
 S3 系列（PR #92）把硬编码从 507 压到 140，但那 140 处恰好是**当年有意跳过的

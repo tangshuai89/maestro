@@ -55,7 +55,7 @@ Developer Account（macOS code-sign / notarize 必需）**，见下 0 节"Apple 
 | 1    | 你（Figma 桌面 App） | 跑 `AETHER Contract Writer`，写当前 **34** 条契约草案                       | ✅ 已完成；二次运行 `0 应用 / 34 跳过`，34/34 契约已在 Figma |
 | 2    | Codex                | 你跑完后重跑采集段 → `figma:payload` → `figma:payload:check` + `figma:diff` | ✅ 已完成；快照 50/50 有契约，`figma:diff` 生效差异 0        |
 | 3    | 你（同一段桌面时间） | 按 `specs/acceptance-backlog.md` §2 手测 12 条 App 行为                     | ⏳ 待你执行；失败项另开修，不混进 Figma 回填                 |
-| 4    | 你拍板               | `--text-dim` 选 0.55（WCAG AA）或保持 0.4                                   | ⏳ 待拍板；二选一后才允许视觉回填 / token 收敛               |
+| 4    | 你拍板               | `--text-dim` 选 0.55（WCAG AA）或保持 0.4                                   | ✅ 2026-12-04 定 0.55；Figma 变量与代码已同步                |
 
 Figma 写通道已真跑闭环：二次运行 `应用 0 · 跳过 34` 是幂等成功；
 实际 34 条契约与 payload 哈希逐条一致，快照已更新为 50/50。

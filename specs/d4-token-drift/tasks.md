@@ -32,7 +32,14 @@
 
 ## Phase C — 待用户拍板的后续
 
-- [ ] @blocked **C1** `--text-dim` 的修法抉择（Figma 改 0.55 / 保持 0.4 并删掉手写覆盖）
+- [x] **C1** `--text-dim` 的修法抉择 —— **2026-12-04 拍板：Figma 改 0.55**（详见 `specs/token-adoption/tasks.md` S3-9）
+- [x] **C6** **dump 被手改、门禁看不出来**（2026-12-04 对拍实时 Figma 时发现）：`7384b3c`（09-24，shadcn 迁移铺路）
+      把 `status-warning` / `status-info` / `success` / `accent-warm` / `accent-blue` 5 个变量**只写进了
+      `figma-tokens-dump.json`**，Figma 里从未创建 ⇒ dump 不再是 Figma 的快照，`tokens:check` 比的是
+      「手改的 dump ↔ 由它生成的 SCSS」，绿了两个多月。处理：在 Figma 补建这 5 个变量（scope 照抄
+      `status-error`，有对应 primitive 的 3 个走 alias），实时导出后 **57/57** 与生成层逐行一致。
+- [ ] @todo **C7** 堵 C6 的口子：dump 只允许由机器路径产出（由采集插件直写，与「设计稿质量指标」专题一起做），
+      不再接受人工转录 / 手改
 - [ ] @blocked **C2** 给 CI 配 `FIGMA_TOKEN`（需 Enterprise `file_variables:read`）→ live 腿才真正跑起来；
       没有该套餐则走 MCP 只读段 + 离线腿（spec §8 两条出路）
 - [x] **C3** `--status-error` 落地：7 处 `#ff3b5c` + 6 处 `rgba(255,59,92,α)` 改 token

@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`--text-dim` 定为 0.55，Figma 与代码对齐**（2026-12-04）
+
+  之前手写层写了 0.55（WCAG AA），但生成层在它之后加载、把值静默盖回 0.4，
+  实际渲染一直是 0.4。现在 Figma 变量直接改成 0.55、手写覆盖删除，
+  剧场里 `.th-more-btn` / `.th-ctrl` 的对比度从约 3.3:1 升到 **5.63:1**。
+  同时删掉 `--ease-spring` / `--ease-out` 两行等值死代码，遮蔽登记表清空。
+
+  对拍实时 Figma 时发现 `figma-tokens-dump.json` 被手改过：5 个变量
+  （`status-warning` / `status-info` / `success` / `accent-warm` / `accent-blue`）
+  只在 dump 里、Figma 里从没建过，`tokens:check` 因此看不出来。已在 Figma 补建，
+  现在 57/57 一致。
+
+  视觉回归 workflow 新增手动开关 `update_baselines`：在 CI 的 macOS 上重拍全部基线并上传为 artifact，
+  不用再临时加 workflow。
+
+  其它拍板：视觉方向定为 AETHER（`.superdesign/design-system.md` 已更新）；
+  剩余 6 条 Figma 手连线归档（`specs/figma-diff/tasks.md` I7）。
+
 ### Added
 
 - **Code Connect 全量归属 + 覆盖率反向门禁**（2026-10-30）
