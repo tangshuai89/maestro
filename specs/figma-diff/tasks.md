@@ -189,9 +189,11 @@ is supported on any plan」）—— 写入权限 = 你自己对文件的编辑�
       → `figma-code-connect-validate.mjs` 现在读取快照，输出
       `components/screens` 的 `mapped / total / missing`；快照里新增节点但没映射 ⇒ exit 1。
       先写 `figma-code-connect-validate.test.mjs` 看它红，再补实现转绿；已挂进 `test:ci`。
-- [ ] @blocked **I5** 刷新 `scripts/figma-tokens-dump.json`（token 腿的 dump 停在 10-13）→ 需先解采集侧限制（缺 Enterprise PAT）
-- [ ] @todo **I6** 刷新 `docs/d-series-status.md`（停在 10-15）
-- [ ] @deferred **I7** D7-D1 的 6 条手连线是否随 10-24 决策一并归档 —— 等用户拍板
+- [x] **I5** 刷新 `scripts/figma-tokens-dump.json`（**2026-12-04**：`use_figma` 只读段实时导出 → 与生成层逐行对拍；发现并补建 5 个只存在于 dump 的变量，见 `specs/d4-token-drift/tasks.md` C6；现 57/57 一致）
+- [x] **I6** 刷新 `docs/d-series-status.md`（**2026-12-04** 刷新）
+- [~] **I7** D7-D1 的 6 条手连线 —— **2026-12-04 拍板：归档**。理由：连线只服务 Figma 原型演示，
+  代码不读；动效的机器可读契约已由 D10 `MOTION_SPEC` 承担；渲染层将从固定画布迁到流式布局
+  （ADR 待起），屏幕重建后现在连的线大概率要重连。屏幕稳定后需要演示原型时再统一连。
 - [x] **I8** 组件回填的「真机素材」工具链（**2026-10-30 完成**，乙层的前置）
       → 目的：24 个代码组件在设计稿上还没有节点，回填时需要「这个组件长什么样」的**真相**，
       不能凭想象画（画出来的稿子只是猜测，不会兑现成代码）。

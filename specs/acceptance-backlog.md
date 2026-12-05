@@ -23,6 +23,11 @@
 > **2026-10-29 补记**：`specs/figma-diff/` 是 PR #146 引入的新专题，它的 7 条未勾项
 > 在本台账初建（PR #144）时还不存在（那时 `figma-diff` 还没合进 master）⇒ 本轮补登记。
 >
+> **2026-12-04 更新**：三项拍板落地 —— `--text-dim` 定 0.55（`d4-token-drift` C1、`token-adoption` S3-9 勾掉）、
+> 6 条手连线归档（`figma-diff` I7、`d7-screen-variants` D1 改 `[~]`）、`figma-diff` I5 / I6 完成；
+> 新增 `d4-token-drift` C7（dump 只许机器产出）。当前未勾 **50** 条：`@blocked` 20 · `@manual` 12 ·
+> `@deferred` 11 · `@todo` 7（下表 §1 的编号沿用 10-29 版，#6 已完成，另加 C7 与 `figma-diff` I9）。
+>
 > **2026-10-30 更新**：I1（真实 Figma 契约写入）、I2（19 条 Code Connect 映射）
 > 与 I4（覆盖率反向门禁）均已完成。快照为 50/50 有契约，payload 已收口为 0 条待写。
 
@@ -37,7 +42,7 @@
 | 3   | `specs/token-adoption/tasks.md:114`   | spacing / radius / 字号 的硬编码扫描与替换（方法同 S1/S2，**噪音大，单开**）                                          | 单开一个 PR。方法论现成（`scan-hardcoded-colors.mjs`）                         |
 | 4   | `specs/token-adoption/tasks.md:99`    | Tailwind 默认色阶批（`_liked-modal.scss` 36 处 + …）                                                                  | 同上，机械替换为主                                                             |
 | 5   | `specs/token-adoption/tasks.md:107`   | provider 健康状态色 / AI 理由色 —— **设计稿里没有这套语义**                                                           | ⚠️ 缺的是**设计**，不是代码 → 归到「等设计」更准，本轮先留在 `@todo`           |
-| 6   | `specs/figma-diff/tasks.md`           | 刷新 `docs/d-series-status.md`（停在 2026-10-15）                                                                     | 一次性刷新，跟本批 PR 走                                                       |
+| 6   | `specs/figma-diff/tasks.md`           | ~~刷新 `docs/d-series-status.md`~~ —— **2026-12-04 已完成**                                                           | —                                                                              |
 
 ## 2. `@manual` —— 手测清单（12 条，机器验不了）
 
@@ -63,16 +68,16 @@
 
 按阻塞源分组 —— 每组的**解锁条件**都写在右边：
 
-| 阻塞源                                                 | 条数 | 出处                                                                                                                                          | 解锁条件                                                                                                              |
-| ------------------------------------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Spotify OAuth token**                                | 6    | `album-search` 35/62/65、`remote-playlist` 40/41/48                                                                                           | 拿到一个 Spotify 账号的 token（`specs/spotify` 里有换取流程）                                                         |
-| **Apple Dev + castLabs EVS**                           | 7    | `spotify` 73/96/103/109/167/168、`stability` 8                                                                                                | ① Apple Developer（$99/年，1–3 天批）② EVS 注册（**0 成本**）。⚠️ 2026-10-28 起卡在苹果售后，**外部依赖，工程侧无解** |
-| **Premium 账号 + 无 TLS 拦截网络**                     | 3    | `spotify` 28/44/45                                                                                                                            | 本机 iOA 拦 CDM CDN（`redirector.gvt1.com` → 567B HTML 拦截页）⇒ 需换网络；再叠加 Premium 账号                        |
-| **FIGMA_TOKEN**（含 Enterprise `file_variables:read`） | 2    | `d4-token-drift` 36、`d7-screen-variants` 27                                                                                                  | token 是有的，但**没有 Enterprise 权限**读 `file_variables`；后者还需在 Figma UI 里手动连线                           |
-| **有效 cookie 基线**                                   | 2    | `auth-resilience` 151/154                                                                                                                     | 有一份**没过期**的 cookie 才能测；顺带要把「`get_user_baseinfo_v2` 不是真校验」记进 spec 附录                         |
-| **Deezer 限流阈值实测**                                | 1    | `album-search` 36                                                                                                                             | 得真的去压 Deezer 的接口（会吃限流额度）                                                                              |
-| **等你拍板**                                           | 3    | `d4-token-drift` 35（`--text-dim` 0.55 / 0.4）、`token-adoption` 62（同上）、`remote-playlist` 38（是否接受「所有已登录用户被强制重新授权」） | 产品决策，不是技术选择                                                                                                |
-| **Figma 同步 / 读权限**                                | 2    | `figma-diff` I3（motion spec 补登记 39 个 keyframes，须同步 Figma）、I5（刷新 token dump 需 REST 读权限）                                     | I3 还缺 motion writer + Figma 双向同步；I5 仍需 Enterprise `file_variables:read`。契约写通道本身无需升席位            |
+| 阻塞源                                                 | 条数 | 出处                                                                                                     | 解锁条件                                                                                                              |
+| ------------------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Spotify OAuth token**                                | 6    | `album-search` 35/62/65、`remote-playlist` 40/41/48                                                      | 拿到一个 Spotify 账号的 token（`specs/spotify` 里有换取流程）                                                         |
+| **Apple Dev + castLabs EVS**                           | 7    | `spotify` 73/96/103/109/167/168、`stability` 8                                                           | ① Apple Developer（$99/年，1–3 天批）② EVS 注册（**0 成本**）。⚠️ 2026-10-28 起卡在苹果售后，**外部依赖，工程侧无解** |
+| **Premium 账号 + 无 TLS 拦截网络**                     | 3    | `spotify` 28/44/45                                                                                       | 本机 iOA 拦 CDM CDN（`redirector.gvt1.com` → 567B HTML 拦截页）⇒ 需换网络；再叠加 Premium 账号                        |
+| **FIGMA_TOKEN**（含 Enterprise `file_variables:read`） | 1    | `d4-token-drift` C2（`d7-screen-variants` D1 已于 12-04 归档）                                           | token 是有的，但**没有 Enterprise 权限**读 `file_variables`；后者还需在 Figma UI 里手动连线                           |
+| **有效 cookie 基线**                                   | 2    | `auth-resilience` 151/154                                                                                | 有一份**没过期**的 cookie 才能测；顺带要把「`get_user_baseinfo_v2` 不是真校验」记进 spec 附录                         |
+| **Deezer 限流阈值实测**                                | 1    | `album-search` 36                                                                                        | 得真的去压 Deezer 的接口（会吃限流额度）                                                                              |
+| **等你拍板**                                           | 1    | ~~`--text-dim` 两条~~（12-04 定 0.55）、`remote-playlist` 38（是否接受「所有已登录用户被强制重新授权」） | 产品决策，不是技术选择                                                                                                |
+| **Figma 同步 / 读权限**                                | 1    | `figma-diff` I3（motion spec 补登记 39 个 keyframes，须同步 Figma）；I5 已于 12-04 经 `use_figma` 完成   | I3 还缺 motion writer + Figma 双向同步；I5 仍需 Enterprise `file_variables:read`。契约写通道本身无需升席位            |
 
 ## 4. `@deferred` —— 明确延后（12 条）
 
@@ -90,7 +95,6 @@
 | `mini-player:38`                  | 可选 `visual:test`（现状：visual 只有 theater + shadcn-smoke，**没有 mini-player**）                   |
 | `remote-playlist:48`              | 用户歌单读取 → **已取消**（`/user/{id}/playlists` 匿名实测不通）                                       |
 | `spotify:168`                     | EVS 凭据进 GitHub Actions secret（可选，依赖 EVS 落地）                                                |
-| `figma-diff:151`                  | D7-D1 的 6 条手连线是否随 10-24 决策一并归档 —— 等你拍板                                               |
 
 ## 5. 维护规则（这一轮新加的）
 

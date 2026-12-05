@@ -79,6 +79,11 @@ npm run visual:baseline    # 生成新基线
 git diff --stat tests/visual/__screenshots__   # 先看清楚是哪几张变了、变多少
 ```
 
+⚠️ **入库基线以 CI 渲染为准**：本机和 `macos-latest` 的渲染本身就差约 0.6–1%
+（2026-11-21 实测，见 `5f2361e`）。本机拍的图只用来自查；要提交的基线走
+GitHub Actions → Visual Regression → **Run workflow**，勾 `update_baselines`，
+跑完下载 `visual-baselines` artifact 覆盖 `tests/visual/__screenshots__/` 再提交。
+
 **基线变更必须和"为什么变"写进同一个 commit**（改了什么 CSS、看没看过 diff 图）。
 只看"测试红了就 --update"等于把门禁关掉。
 

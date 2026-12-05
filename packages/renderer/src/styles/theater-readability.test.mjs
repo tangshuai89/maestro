@@ -31,9 +31,9 @@
 //     但 AA 余量够（72% 在真实截图底色 rgb(17,41,57) 上实测 7.5:1）
 //
 // ⚠️ 令牌按 `main.scss` 的 `@use` 顺序解析（后加载者胜）—— 这才是真实级联。
-//    别按「手写覆盖优先」想当然：`--text-dim` 在 `_tokens.scss` 里被手写改成
-//    0.55，但 `_tokens.generated.scss` 在它之后加载，又把值盖回 0.4（见
-//    `npm run tokens:check` 的「遮蔽（未登记）」告警）。手写那份目前是死代码。
+//    别按「手写覆盖优先」想当然：生成层在手写层之后加载。2026-12-04 之前
+//    `--text-dim` 手写 0.55 就是被生成层静默盖回 0.4 的；D4-C1 拍板后 Figma
+//    变量改成 0.55、手写覆盖已删，现在唯一来源是生成层。
 //
 // 反向验证：文件末尾用**同一个** checker 断言旧的 34% 会判红 —— 一个永远绿的
 // 门禁等于没有门禁（CLAUDE.md「评测自己的准则」）。
@@ -154,15 +154,10 @@ function contrast(fg, bg) {
 const THEATER_BG = resolveToken('primitive-bg-top');
 
 // ── 已知欠账（不属于本次要修的那一行） ─────────────────────────
-// 这两个控件走 `var(--text-dim)`，而 --text-dim 被生成层盖成 0.4（见文件头），
-// 实测 ~3.3:1。升到 0.55 会改全站视觉基线，属于 NEXT-ITERATION「--text-dim 选
-// 0.55 还是 0.4」的待拍板项 —— 不在这里顺手改。
-// 自清洁：一旦它们真的达标（比如 --text-dim 拍板升到 0.55），下面的断言会红，
-// 提示把这条豁免删掉，避免清单变成永久的遮羞布。
-const KNOWN_DIM = new Map([
-  ['.th-more-btn', '--text-dim 当前实际值 0.4（手写 0.55 被生成层遮蔽）'],
-  ['.th-ctrl', '--text-dim 当前实际值 0.4（手写 0.55 被生成层遮蔽）'],
-]);
+// 2026-12-04 清空：.th-more-btn / .th-ctrl 曾因 --text-dim 被遮蔽成 0.4 而豁免，
+// D4-C1 拍板 0.55 后两者实测 5.63:1，豁免已删。
+// 自清洁：豁免项一旦达标，下面的断言会红，避免清单变成永久的遮羞布。
+const KNOWN_DIM = new Map();
 
 // ── SCSS 扫块 ─────────────────────────────────────────────────
 // 可交互类名族；两侧边界保证是**完整词**，不会把 `.th-lyric`（静态歌词）
@@ -246,15 +241,13 @@ test(`交互文字默认色对比度 ≥ ${AA_SMALL_TEXT}:1（WCAG AA 小字号�
   assert(stale.length === 0, `豁免清单过期：\n    ${stale.join('\n    ')}`);
 });
 
-test('已知欠账的前提仍成立（--text-dim 仍被生成层遮蔽成 0.4）', () => {
-  // 这条断言不是给「坏值」背书，而是让 --text-dim 一旦拍板升到 0.55 时，
-  // 门禁会主动红一次：删豁免 + 重跑视觉基线，而不是悄悄放过。
+test('--text-dim 是 0.55（D4-C1 拍板值），且旧值 0.4 会被同一门禁判红', () => {
   const raw = tokens['text-dim'] ?? '';
-  assert(
-    raw.includes('0.4'),
-    `--text-dim 实际级联值变成 ${raw} —— 如果已经升到 0.55（WCAG AA），` +
-      '请从 KNOWN_DIM 删掉 .th-more-btn / .th-ctrl 两条豁免并更新视觉基线',
-  );
+  assert(raw.includes('0.55'), `--text-dim 实际级联值是 ${raw}，不是拍板的 0.55`);
+  // 反向验证：遮蔽回退到 0.4 时，走 var(--text-dim) 的控件必须判红。
+  const old = parseColorLiteral('rgba(245, 240, 232, 0.4)');
+  const ratio = contrast(old, THEATER_BG);
+  assert(ratio < AA_SMALL_TEXT, `0.4 居然判成 ${ratio.toFixed(2)}:1 —— 门禁抓不到 --text-dim 回退`);
 });
 
 test('反向验证：旧的 34% 值会被这条门禁判红', () => {

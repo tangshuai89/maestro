@@ -1,5 +1,8 @@
 # AETHER v4 原型连线操作单（12 条）
 
+> ⛔ **2026-12-04 归档**：剩余 6 条手连线（D3 + D7）不再执行，见 `specs/figma-diff/tasks.md` I7。
+> 屏幕随流式布局迁移重建并稳定后，若需要演示原型再按本单统一连线。
+
 文件：https://www.figma.com/design/FtbRZXvzlCp4Sq9e322cQQ（Maestro AETHER Music Player）
 用途：插件 API 无法写 interactions（平台限制），需在 Figma UI 原型模式手动连线。
 连完后 REST 可读（`GET /v1/files/:key` 返回节点 `interactions` 字段），AI 还原时可直接拿到动效参数。
