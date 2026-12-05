@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **弹窗视觉基线 + 对比度门禁**（2026-12-04）
+
+  7 个 shadcn 弹窗各有基线了，且在浏览器里做 WCAG AA 对比度扫描——11 月那批
+  「黑底黑字 / 字体错乱 / 布局错位」都发生在没有基线的弹窗上。
+  首跑抓到并修掉两处真问题：队列面板当前行播放图标 1.81:1、次级文字 4.41:1；
+  远端歌单提示文字 2.9:1。
+
 ### Changed
 
 - **`--text-dim` 定为 0.55，Figma 与代码对齐**（2026-12-04）

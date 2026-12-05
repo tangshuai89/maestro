@@ -44,7 +44,9 @@
   margin: 0;
   font-size: 11px;
   line-height: 1.5;
-  color: var(--text-tertiary);
+  // 玻璃底上的辅助说明：--text-tertiary 在浅色主题下是 35% 深色，
+  // 实测只有 2.9:1（tests/visual/modals.spec.mjs）。用次级正文色保证 AA。
+  color: var(--text-secondary);
 }
 
 // 错误条沿用 search-panel 的 --error-* 语义令牌（不写死色值：

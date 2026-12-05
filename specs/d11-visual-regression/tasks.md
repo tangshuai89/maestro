@@ -54,3 +54,17 @@
   `ERR_PACKAGE_PATH_NOT_EXPORTED`，被我误当成"没装依赖"；改走 `./cli` ✅
 - `npx --no-install` 在新版 npm 拦不住联网；`toHaveScreenshot` 的选项里**没有** `type`/`quality`
   （只能 PNG）；基线文件名带 `-darwin` 平台后缀 → CI 必须 macOS
+
+## 2026-12-04 增量：弹窗基线 + 真机对比度
+
+- [x] **D12** `tests/visual/modals.spec.mjs`：7 个 shadcn 弹窗各一张基线（沿用
+      `figma-component-recipes.mjs` 的配方）+ 浏览器内 WCAG AA 对比度扫描。
+      抽出的共享驱动 `scripts/lib/modal-recipe-driver.mjs` 同时服务 `figma:capture`，
+      避免「规格」与「基线」两套打开路径漂移。
+      反向验证：黑底黑字必判红（11 月那次回归的形态）。
+- [x] **D13** 门禁首跑抓到的**真问题**已修（不是加豁免）：
+      · `QueuePanel` 当前行 ▶ 用 `text-accent-foreground`（深字压 cyan）实测 **1.81:1** → 改 `text-accent`；
+      当前行歌手 / 时长 / 移除按钮 **4.41:1** → 改 `text-foreground`；
+      · `_remote-playlist.scss` `.rp-hint` 用 `--text-tertiary`（浅色主题 35% 深色）实测 **2.9:1**
+      → 改 `--text-secondary`。
+- [ ] @todo **D14** 基线仍只有 1440×900 一档；弹窗在 960 档的表现等布局迁移（ADR-132）时一起补

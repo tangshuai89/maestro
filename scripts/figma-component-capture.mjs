@@ -29,6 +29,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { RECIPES } from './figma-component-recipes.mjs';
+import { FREEZE_CSS, dialogBox, makeStub, openRecipe } from './lib/modal-recipe-driver.mjs';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -110,57 +111,6 @@ async function ensurePreview() {
 //    截出来的"规格"是假的。所以这里逐条对齐 theater.spec 的行为，
 //    只在 recipe 的 `fixtures` 里**按 URL 子串覆盖**。
 // ─────────────────────────────────────────────────────────────
-function makeStub(fixtures = {}) {
-  const corsHeaders = (req) => {
-    const h = req.headers();
-    const headers = {};
-    if (h['origin']) {
-      headers['Access-Control-Allow-Origin'] = h['origin'];
-      headers['Access-Control-Allow-Credentials'] = 'true';
-      headers['Vary'] = 'Origin';
-    }
-    if (h['access-control-request-method'])
-      headers['Access-Control-Allow-Methods'] = h['access-control-request-method'];
-    if (h['access-control-request-headers'])
-      headers['Access-Control-Allow-Headers'] = h['access-control-request-headers'];
-    return headers;
-  };
-  const pick = (url) => {
-    // fixtures 优先（按声明顺序，先命中先用）
-    for (const [needle, body] of Object.entries(fixtures)) {
-      if (url.includes(needle)) return body;
-    }
-    return null;
-  };
-  return async (route) => {
-    const req = route.request();
-    const headers = corsHeaders(req);
-    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    const url = req.url();
-    const json = (status, body) =>
-      route.fulfill({
-        status,
-        contentType: 'application/json',
-        headers,
-        body: JSON.stringify(body),
-      });
-    const override = pick(url);
-    if (override !== null) return json(200, override);
-    if (url.includes('/music/library')) return json(404, { message: 'library_not_imported' });
-    if (url.includes('/music/liked')) return json(200, []);
-    if (url.includes('/music/next')) return json(200, null);
-    if (url.includes('/editorials')) return json(200, { items: [] });
-    // ⚠️ **两个歌单端点形状不同，别混**：
-    //   `/library/playlists` → 裸 `Playlist[]`（api.ts:386 `json<Playlist[]>`）
-    //   `/music/playlists`   → `{ supported, items }`（远端歌单目录，RemotePlaylistListResult）
-    //   theater.spec 把两者合并成 `{items:[]}` —— 那边没人消费 `/library/playlists`，
-    //   所以没暴露；这里要渲染歌单列表 ⇒ 必须分开。
-    if (url.includes('/library/playlists')) return json(200, []);
-    if (url.includes('/music/playlists')) return json(200, { supported: true, items: [] });
-    return json(200, {});
-  };
-}
-
 // ─────────────────────────────────────────────────────────────
 // 4. computed style 探针
 //
@@ -339,115 +289,8 @@ async function runRecipe(browser, recipe) {
     reducedMotion: 'reduce',
   });
   const page = await context.newPage();
-
-  // ① 让 App 跳过 SourceSelect 进剧场 + 跳过首次启动引导
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem('music-provider', 'deezer');
-      localStorage.setItem('maestro:onboarding-done', '1');
-    } catch {
-      /* private mode：后面断言会明确失败 */
-    }
-  });
-
-  // ② stub API
-  await page.route('http://localhost:3200/**', makeStub(recipe.fixtures));
-  await page.route('**/api/**', makeStub(recipe.fixtures));
-
-  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 }).catch(async (e) => {
-    // ⚠️ 一次重试：连着跑多遍时 vite preview 偶尔会闷一下（首字节慢），
-    //    30s 默认超时不够 ⇒ 重试一次再判失败。
-    console.warn(`  ↻ goto 超时，重试一次…（${String(e?.message ?? e).split('\n')[0]}）`);
-    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  });
-
-  // ③ 跑 steps
-  for (const step of recipe.steps) {
-    if (step.click) {
-      const loc = page.locator(step.click).first();
-      await loc.waitFor({ state: 'visible', timeout: 15_000 });
-      await loc.click({ timeout: 15_000 });
-    } else if (step.fill) {
-      const loc = page.locator(step.fill).first();
-      await loc.waitFor({ state: 'visible', timeout: 15_000 });
-      await loc.fill(step.text);
-    } else if (step.waitFor) {
-      await page.locator(step.waitFor).first().waitFor({ state: 'visible', timeout: 15_000 });
-    } else if (step.waitMs) {
-      await page.waitForTimeout(step.waitMs);
-    }
-  }
-
-  // ④ 等目标出现
-  const ready = recipe.ready ?? '[role="dialog"]';
-  await page.locator(ready).first().waitFor({ state: 'visible', timeout: 20_000 });
-
-  // ⚠️ **等字体 + 等入场动画落定**，否则同一份代码会截出两种像素：
-  //    · 字体没加载完 → 那一帧用 fallback 字形渲染（换一批字 ⇒ 换一批像素）
-  //    · Radix Dialog 的 `animate-in zoom-in-95`（duration-200）还在飞 ⇒ 缩放中的那一帧
-  //    实测：同一配方连跑 4 次会在 **2 个哈希之间来回跳**（5ca7e7… / d89940…）
-  //    ⇒ 只加 400ms 不够（等待时序不保证），得显式等 fonts.ready + 动画收尾。
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(900);
-
-  // ⑤ 冻结所有动画/过渡 —— 让截图**逐字节可复现**
-  //
-  // ⚠️ Playwright 自带的 `animations:'disabled'` **不够**：剧场视图有 8 条
-  //    `infinite` CSS 动画（_theater.scss: th-sky-drift / th-star-drift /
-  //    th-ring-pulse / th-streaks-sweep / th-scan-spin …），
-  //    实测同一份代码连跑 4 次会落在 **3 个不同哈希**上 ⇒ 整页图的背景在飘。
-  //    （弹窗本体图不受影响 —— 它 clip 出来的区域没有动画元素。）
-  //
-  //    这里自己钉死：`duration:0 + paused` ⇒ 元素渲染在**起始帧**，
-  //    与跑的时刻、机器负载都无关。
-  await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation-delay: 0s !important;
-        animation-duration: 0s !important;
-        animation-iteration-count: 1 !important;
-        animation-play-state: paused !important;
-        transition-delay: 0s !important;
-        transition-duration: 0s !important;
-      }
-    `,
-  });
-  await page.waitForTimeout(150);
-
-  // ⑤ 截图
-  //
-  // ⚠️ **不用 `locator.screenshot()`**：它会等元素「稳定」（连续两帧同一 boundingBox），
-  //    弹窗里只要有持续动效就永远不稳定 ⇒ NL 弹窗那次直接 30s 超时。
-  //    改成「先量出弹窗在页面上的绝对矩形，再 page.screenshot({clip})」——
-  //    不等稳定性，且动画用 animations:'disabled' 定格。
-  const box = await page.evaluate(() => {
-    const el = document.querySelector('[role="dialog"]');
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return {
-      x: Math.round(r.x + window.scrollX),
-      y: Math.round(r.y + window.scrollY),
-      width: Math.round(r.width),
-      height: Math.round(r.height),
-    };
-  });
-  if (!box) throw new Error('量不到 [role="dialog"] 的矩形');
-
-  await page.screenshot({
-    path: path.join(SHOT_DIR, `${recipe.id}.png`),
-    clip: box,
-    animations: 'disabled',
-    // ⚠️ **必须 hide caret**：弹窗打开时焦点落在第一个输入框上 ⇒
-    //    那个闪烁的文本光标会每次落在不同像素 ⇒ 同一份代码两次跑出的 PNG 不一样。
-    //    （playwright.config.mjs 的 expect.toHaveScreenshot 里本来就有 caret:'hide'，
-    //      但那是给 toHaveScreenshot 用的；page.screenshot() 要单独传。）
-    caret: 'hide',
-  });
-  await page.screenshot({
-    path: path.join(SHOT_DIR, `${recipe.id}-page.png`),
-    animations: 'disabled',
-    caret: 'hide',
-  });
+  await openRecipe(page, recipe, BASE_URL);
+  const box = await dialogBox(page);
 
   // ⑥ 探针
   const probe = await page.evaluate(PROBE_FN);
