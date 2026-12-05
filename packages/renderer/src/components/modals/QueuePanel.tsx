@@ -86,7 +86,7 @@ export function QueuePanel({
                 >
                   <span
                     className={`w-6 shrink-0 text-right text-xs ${
-                      isCurrent ? 'text-accent-foreground font-semibold' : 'text-muted-foreground'
+                      isCurrent ? 'text-accent font-semibold' : 'text-muted-foreground'
                     }`}
                     aria-label={isCurrent ? '正在播放' : undefined}
                   >
@@ -102,14 +102,16 @@ export function QueuePanel({
                       {clampText(t.title, 40)}
                     </span>
                     <span
-                      className="w-full truncate text-xs text-muted-foreground"
+                      className={`w-full truncate text-xs ${isCurrent ? 'text-foreground' : 'text-muted-foreground'}`}
                       title={t.artist}
                     >
                       {clampText(t.artist, 30)}
                     </span>
                   </button>
                   {t.duration > 0 && (
-                    <span className="shrink-0 text-xs text-muted-foreground">
+                    <span
+                      className={`shrink-0 text-xs ${isCurrent ? 'text-foreground' : 'text-muted-foreground'}`}
+                    >
                       {formatDuration(t.duration)}
                     </span>
                   )}
@@ -118,7 +120,7 @@ export function QueuePanel({
                     aria-label={`把 ${t.title} 移出队列`}
                     title="移出队列"
                     onClick={() => onRemove(i)}
-                    className="shrink-0 rounded px-1 text-muted-foreground hover:text-destructive"
+                    className={`shrink-0 rounded px-1 ${isCurrent ? 'text-foreground' : 'text-muted-foreground'} hover:text-destructive`}
                   >
                     ×
                   </button>

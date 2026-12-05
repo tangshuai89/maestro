@@ -11,6 +11,13 @@
 | **三档 density 的档位判定**（`data-density` 属性断言，纯逻辑） | 动效过程（动效被主动停住，见下）       |
 | 布局/CSS 漂移（像素比对）                                      | 真实数据态（接口全部 stub 成空库）     |
 
+## 覆盖范围（2026-12-04）
+
+- `theater.spec.mjs`：剧场三档 + 选源首屏 + shadcn 冒烟，7 张；
+- `modals.spec.mjs`：**7 个 shadcn 弹窗**各一张 + 每个弹窗一次**真实渲染的 WCAG AA 对比度扫描**
+  （小字 ≥4.5、大字 ≥3）。打开路径与 `figma:capture` 共用 `scripts/lib/modal-recipe-driver.mjs`。
+  首跑即抓到并修掉队列面板当前行与远端歌单提示文字的对比度问题（见 `specs/d11-visual-regression/tasks.md` D13）。
+
 ## 怎么跑
 
 ```bash
