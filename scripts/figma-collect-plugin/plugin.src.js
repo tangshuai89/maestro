@@ -171,7 +171,15 @@ async function main() {
   let clipboardOk = false;
   if (!landed) {
     try {
-      await figma.clipboard.writeText(json);
+      // ⚠️ **类型逃逸是刻意的**：`figma.clipboard` **不在官方 typings 里** ——
+      //    它要求 manifest 声明 `permissions: ["clipboardWrite"]`，
+      //    而本插件的 permissions 是 `[]`（不写剪贴板权限）⇒ 真实 Figma 里
+      //    这条路径会抛（2026-10-30 实测确实失败）⇒ 它只是**尽力而为**的兜底，
+      //    真正的落盘路径是上面的本机接收器。
+      //    ⇒ 这里必须用 any 逃逸，否则类型检查会红；
+      //    但**不许**把它改回直接 `figma.clipboard`（那会让类型检查失去意义）。
+      const clipboardApi = /** @type {any} */ (figma).clipboard;
+      await clipboardApi.writeText(json);
       clipboardOk = true;
     } catch (e) {
       // ⚠️ 用 **ERROR** 前缀 —— 这一行**不是**快照 JSON。

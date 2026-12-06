@@ -18,9 +18,11 @@
 // ─────────────────────────────────────────────────────────────
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
@@ -57,6 +59,11 @@ function mockFigma({ pages, fileKey = undefined, clipboardFails = false } = {}) 
   const figma = {
     root: { children: pages },
     fileKey,
+    // ⚠️ **必须有**：真实 Figma 里 `figma.mixed` 是一个 **Symbol**
+    //    （表示"这里有多个不同的值"）。采集段用它判断
+    //    「fills / cornerRadius 是 mixed」⇒ mock 不给 ⇒ 混合值会被当成普通值，
+    //    而 Symbol 与数字比较会**直接抛异常**（真实 Figma 里同样会炸）。
+    mixed: Symbol.for('figma.mixed'),
     get currentPage() {
       return log.currentPage;
     },
@@ -454,5 +461,297 @@ describe('AETHER 快照采集插件 · 落盘通道（mock fetch）', () => {
     assert.ok(snapshot, 'fetch 炸了也要产出快照');
     assert.equal(log.clipboard.length, 1, '应降级到剪贴板');
     assert.equal(log.closed.length, 1, '插件必须正常收尾');
+  });
+});
+
+// ════════════════════════════════════════════════════════════════
+// 6. 质量指标采集（组件化程度）
+//
+//    ⚠️ **这一节是「采集侧的反向验证」**：
+//    如果采集段把 instances 硬编码成 0、或者把 boundVariables 读错字段，
+//    下面的断言会**变红** —— 否则「采到 0」和「真的没有」分不清，
+//    棘轮就会拿一份恒为 0 的假基线当真相。
+// ════════════════════════════════════════════════════════════════
+
+describe('AETHER 快照采集插件 · 质量指标段（组件化程度）', () => {
+  /** 一个带 fill 绑定的矩形（fills 是数组、绑定也是数组）。 */
+  function boundRect(id) {
+    return {
+      id,
+      name: 'Rect',
+      type: 'RECTANGLE',
+      children: [],
+      layoutMode: 'NONE',
+      fills: [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 }, visible: true }],
+      strokes: [],
+      cornerRadius: 4,
+      boundVariables: { fills: [{ type: 'VARIABLE_ALIAS', id: 'var:1' }] },
+    };
+  }
+
+  /** 一个没有任何绑定的矩形（验证"可绑定数"与"已绑定数"分开算）。 */
+  function plainRect(id) {
+    return {
+      id,
+      name: 'Plain',
+      type: 'RECTANGLE',
+      children: [],
+      layoutMode: 'NONE',
+      fills: [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 }, visible: true }],
+      strokes: [],
+      cornerRadius: 0,
+      boundVariables: {},
+    };
+  }
+
+  /** 一个 auto-layout 容器（间距有绑定）。 */
+  function autoFrame(id, children = []) {
+    return {
+      id,
+      name: 'Frame',
+      type: 'FRAME',
+      children,
+      layoutMode: 'VERTICAL',
+      itemSpacing: 8,
+      paddingLeft: 12,
+      fills: [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 }, visible: true }],
+      strokes: [],
+      cornerRadius: 0,
+      boundVariables: { itemSpacing: { type: 'VARIABLE_ALIAS', id: 'var:2' } },
+    };
+  }
+
+  /**
+   * 一个实例节点。
+   * @param {'ok'|'null'|'undefined'|'throw'} main 主组件解析结果
+   */
+  function instance(id, main = 'ok') {
+    return {
+      id,
+      name: 'Instance',
+      type: 'INSTANCE',
+      children: [],
+      layoutMode: 'NONE',
+      fills: [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 }, visible: true }],
+      strokes: [],
+      cornerRadius: 0,
+      boundVariables: {},
+      async getMainComponentAsync() {
+        if (main === 'null') return null;
+        if (main === 'undefined') return undefined;
+        if (main === 'throw') throw new Error('cross-page load failed');
+        return { id: 'main-1', type: 'COMPONENT', name: 'Main' };
+      },
+    };
+  }
+
+  it('采集: 屏的 quality 段 —— 实例数 / 不可解析数 / auto-layout / 四项绑定', async () => {
+    const screenPage = {
+      type: 'PAGE',
+      name: '03 · Screens',
+      children: [
+        {
+          id: '2:1',
+          name: 'Screen/Search',
+          type: 'FRAME',
+          children: [
+            autoFrame('2:1a', [boundRect('2:1b'), plainRect('2:1c')]),
+            instance('2:1d', 'ok'),
+            instance('2:1e', 'null'),
+          ],
+        },
+      ],
+    };
+    const figma = mockFigma({ pages: [screenPage] });
+    const { snapshot } = await runPlugin(figma);
+
+    const q = snapshot.quality;
+    assert.ok(q, '⚠️ 快照里必须有 quality 段');
+    assert.equal(q.schema, 1);
+
+    const s = q.screens['Screen/Search'];
+    assert.ok(s, '⚠️ 屏的 quality 必须能按名字查到');
+    assert.equal(s.nodes, 5, '⚠️ 屏里的后代节点数不对（autoFrame + 2 rect + 2 instance）');
+    assert.equal(s.instances, 2, '⚠️ 实例数没采到');
+    assert.equal(s.unresolvedMainComponents, 1, '⚠️ 主组件不可解析数没采到（detach 那一个）');
+    assert.equal(s.unresolvedLookupFailed, 0);
+    assert.equal(s.containers, 3, '⚠️ 容器数不对（autoFrame + 2 instance）');
+    assert.equal(s.autoLayoutContainers, 1, '⚠️ auto-layout 容器数没采到');
+
+    // 四项绑定：fill 有 4 个可绑定节点（autoFrame + boundRect + plainRect + 2 instance）
+    //            只有 boundRect 绑了
+    assert.equal(
+      s.fillEligible,
+      5,
+      '⚠️ "有 fill 的节点数"算错了（autoFrame + 2 rect + 2 instance）',
+    );
+    assert.equal(s.fillBound, 1, '⚠️ "fill 已绑定数"算错了');
+    assert.equal(s.strokeEligible, 0);
+    assert.equal(s.strokeBound, 0);
+    // 间距：只有 auto-layout 容器算分母（1 个），它绑了 itemSpacing
+    assert.equal(s.spacingEligible, 1);
+    assert.equal(s.spacingBound, 1);
+    // 圆角：boundRect 的 cornerRadius=4 ⇒ 有圆角但没绑定
+    assert.equal(s.radiusEligible, 1);
+    assert.equal(s.radiusBound, 0);
+  });
+
+  it('采集: 主组件解析失败（抛错 / undefined）与 detach **分开计数**', async () => {
+    const screenPage = {
+      type: 'PAGE',
+      name: '03 · Screens',
+      children: [
+        {
+          id: '2:1',
+          name: 'Screen/Search',
+          type: 'FRAME',
+          children: [
+            instance('a', 'null'), // detach / 远程 / 软删除
+            instance('b', 'throw'), // 跨页加载失败
+            instance('c', 'undefined'), // 解析不出
+          ],
+        },
+      ],
+    };
+    const figma = mockFigma({ pages: [screenPage] });
+    const { snapshot } = await runPlugin(figma);
+    const s = snapshot.quality.screens['Screen/Search'];
+    assert.equal(s.instances, 3);
+    assert.equal(s.unresolvedMainComponents, 1, '⚠️ null（不可解析）没单独计数');
+    assert.equal(
+      s.unresolvedLookupFailed,
+      2,
+      '⚠️ 抛错/undefined 没单独计数（口径里叫「查找失败」）',
+    );
+  });
+
+  it('采集: 组件集的 quality 段 —— 变体数 / 轴分布 / 组件属性', async () => {
+    const variant = (id, name, props) => ({
+      id,
+      name,
+      type: 'COMPONENT',
+      description: CONTRACT,
+      children: [boundRect(id + 'x')],
+      componentPropertyDefinitions: props,
+    });
+    const compPage = {
+      type: 'PAGE',
+      name: '02 · Components',
+      children: [
+        {
+          id: '1:1',
+          name: 'Hologram/Cover',
+          type: 'COMPONENT_SET',
+          description: CONTRACT,
+          children: [
+            variant('1:1a', 'tone=dark', { Label: { type: 'TEXT' } }),
+            variant('1:1b', 'tone=light', {
+              Label: { type: 'TEXT' },
+              ShowIcon: { type: 'BOOLEAN' },
+            }),
+            variant('1:1c', 'state=idle', { Label: { type: 'TEXT' } }),
+          ],
+        },
+      ],
+    };
+    const figma = mockFigma({ pages: [compPage] });
+    const { snapshot } = await runPlugin(figma);
+
+    const c = snapshot.quality.components['Hologram/Cover'];
+    assert.ok(c, '⚠️ 组件集的 quality 必须能按名字查到');
+    assert.equal(c.variants, 3, '⚠️ 变体数没采到');
+    assert.deepEqual(c.axes, { tone: 2, state: 1 }, '⚠️ 变体轴分布没采到');
+    assert.equal(c.properties.Label.type, 'TEXT');
+    assert.equal(
+      c.properties.Label.definedIn.length,
+      3,
+      '⚠️ 属性并集没算对（3 个变体都定义了 Label）',
+    );
+    assert.equal(
+      c.properties.ShowIcon.definedIn.length,
+      1,
+      '⚠️ 只在一个变体定义的属性，definedIn 应该是 1',
+    );
+    // 内容统计：变体子树（每个变体 1 个 boundRect）
+    assert.equal(c.nodes, 3, '⚠️ 变体子树节点数不对');
+    assert.equal(c.fillBound, 3);
+  });
+
+  it('采集: figma.mixed 的 fill **算「有 fill」**（不是当成没有）', async () => {
+    const figma = mockFigma({ pages: [] });
+    const mixed = figma.mixed;
+    const mixedRect = {
+      id: 'm:1',
+      name: 'Mixed',
+      type: 'RECTANGLE',
+      children: [],
+      layoutMode: 'NONE',
+      fills: mixed,
+      strokes: [],
+      cornerRadius: mixed,
+      boundVariables: {},
+    };
+    const screenPage = {
+      type: 'PAGE',
+      name: '03 · Screens',
+      children: [{ id: '2:1', name: 'Screen/Search', type: 'FRAME', children: [mixedRect] }],
+    };
+    const figma2 = mockFigma({ pages: [screenPage] });
+    const { snapshot } = await runPlugin(figma2);
+    const s = snapshot.quality.screens['Screen/Search'];
+    assert.equal(s.fillEligible, 1, '⚠️ figma.mixed 被当成「没有 fill」了');
+    assert.equal(s.radiusEligible, 1, '⚠️ figma.mixed 的圆角被当成「没有圆角」了');
+  });
+});
+
+// ════════════════════════════════════════════════════════════════
+// 7. 类型检查门禁（@figma/plugin-typings）
+//
+//    ⚠️ **这一节证明类型检查自己不是「永远绿」**：
+//    拿一份「故意写坏」的副本跑一遍 ⇒ 必须红。
+//    没有这条 ⇒ 一个从不报错的类型检查等于没有类型检查。
+// ════════════════════════════════════════════════════════════════
+
+/** 跑采集插件的类型检查门禁，返回 { code, out }。 */
+function runTypecheck(args) {
+  try {
+    const out = execFileSync(
+      'node',
+      [resolve(__dirname, 'figma-collector-typecheck.mjs'), ...args],
+      { cwd: resolve(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    return { code: 0, out: `${out}` };
+  } catch (e) {
+    if (e.status === undefined) throw new Error(`类型检查脚本没跑起来：${e.message}`);
+    return { code: e.status, out: `${e.stdout ?? ''}${e.stderr ?? ''}` };
+  }
+}
+
+describe('AETHER 采集插件 · 类型检查门禁', () => {
+  it('真实采集插件：类型检查通过（exit 0）', () => {
+    const r = runTypecheck([]);
+    assert.equal(r.code, 0, `真实采集插件类型检查没过：\n${r.out}`);
+    assert.match(r.out, /类型检查通过/);
+  });
+
+  it('反向验证：故意写坏的副本 ⇒ 类型检查必须红（exit 1）', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'maestro-figma-bad-'));
+    try {
+      const bad = join(dir, 'code.js');
+      // 注入一个不存在的 API 调用（mock 兜不住这类错误 ⇒ 只能靠 typings）
+      writeFileSync(
+        bad,
+        readFileSync(resolve(__dirname, 'figma-collect-plugin/code.js'), 'utf8').replace(
+          'await figma.loadAllPagesAsync();',
+          'await figma.loadAllPagesAsync(); figma.thisApiDoesNotExist();',
+        ),
+        'utf8',
+      );
+      const r = runTypecheck(['--file', bad]);
+      assert.equal(r.code, 1, `写坏了却放过了（类型检查永远绿？）：\n${r.out}`);
+      assert.match(r.out, /thisApiDoesNotExist/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

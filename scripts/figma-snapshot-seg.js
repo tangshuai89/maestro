@@ -127,6 +127,194 @@ const semanticOf = (node) => {
   };
 };
 
+// ── 质量指标采集（组件化程度）────────────────────────────────
+//
+// 口径全部写死在 specs/figma-quality-metrics/spec.md §3 —— **分母必须照抄**，
+// 否则两次采集的数字不可比，棘轮就只是「两个随手挑的数字在比大小」。
+//
+// ⚠️ 这段跑在 Figma 沙箱里 ⇒ 不能 import ⇒ 全部内联。
+// ⚠️ 本文件是**模板字面量** ⇒ 反斜杠会被吃掉 ⇒ 这里的正则一律避开反斜杠
+//    （轴名用 split('=') 而不是 /^([^=]+)=/）。
+const QUALITY_SCHEMA = 1;
+
+// 容器类型：能承载 auto-layout 的那些
+const CONTAINER_TYPES = ['FRAME', 'COMPONENT', 'COMPONENT_SET', 'INSTANCE'];
+// 可组件化节点：实例化覆盖率的分母
+const COMPONENTIZABLE_TYPES = ['FRAME', 'INSTANCE', 'COMPONENT', 'COMPONENT_SET', 'TEXT', 'VECTOR'];
+
+const isMixed = (v) => v !== undefined && v !== null && v === figma.mixed;
+
+// 有可见 fill？（figma.mixed = 各 paint 不同 ⇒ 仍然「有 fill」）
+const hasVisibleFill = (n) => {
+  const f = n.fills;
+  if (f === undefined || f === null) return false;
+  if (isMixed(f)) return true;
+  if (!Array.isArray(f)) return false;
+  return f.some((p) => p && p.visible !== false);
+};
+
+const hasVisibleStroke = (n) => {
+  const s = n.strokes;
+  if (s === undefined || s === null) return false;
+  if (isMixed(s)) return true;
+  if (!Array.isArray(s)) return false;
+  return s.some((p) => p && p.visible !== false);
+};
+
+// 有圆角？（独立圆角时 cornerRadius 是 figma.mixed ⇒ 仍然「有圆角」）
+const hasRadius = (n) => {
+  const r = n.cornerRadius;
+  if (r === undefined || r === null) return false;
+  if (isMixed(r)) return true;
+  // ⚠️ 防御：figma.mixed 是 **Symbol**，Symbol 与数字比较会直接抛
+  //    （"Cannot convert a Symbol value to a number"）⇒ 先确认是数字。
+  if (typeof r !== 'number') return false;
+  return r > 0;
+};
+
+// 变量绑定：fills/strokes 是数组，itemSpacing/padding*/cornerRadius 是单值
+// （@figma/plugin-typings plugin-api.d.ts:6704）
+const bvHasFill = (bv) => Boolean(bv && Array.isArray(bv.fills) && bv.fills.length > 0);
+const bvHasStroke = (bv) => Boolean(bv && Array.isArray(bv.strokes) && bv.strokes.length > 0);
+const bvHasSpacing = (bv) =>
+  Boolean(
+    bv &&
+      (bv.itemSpacing !== undefined ||
+        bv.paddingLeft !== undefined ||
+        bv.paddingRight !== undefined ||
+        bv.paddingTop !== undefined ||
+        bv.paddingBottom !== undefined)
+  );
+// 独立圆角节点上 cornerRadius 不出现，而是四个角字段（plugin-api.d.ts:6699）
+const bvHasRadius = (bv) =>
+  Boolean(
+    bv &&
+      (bv.cornerRadius !== undefined ||
+        bv.topLeftRadius !== undefined ||
+        bv.topRightRadius !== undefined ||
+        bv.bottomLeftRadius !== undefined ||
+        bv.bottomRightRadius !== undefined)
+  );
+
+const newStats = () => ({
+  nodes: 0,
+  byType: {},
+  componentizableNodes: 0,
+  containers: 0,
+  autoLayoutContainers: 0,
+  instances: 0,
+  unresolvedMainComponents: 0,
+  unresolvedLookupFailed: 0,
+  fillEligible: 0,
+  fillBound: 0,
+  strokeEligible: 0,
+  strokeBound: 0,
+  spacingEligible: 0,
+  spacingBound: 0,
+  radiusEligible: 0,
+  radiusBound: 0,
+});
+
+// 合并统计（只加数字字段 + byType；非数字字段原样忽略）
+const mergeStats = (into, one) => {
+  for (const k of Object.keys(one)) {
+    if (k === 'byType') {
+      for (const t of Object.keys(one.byType)) {
+        into.byType[t] = (into.byType[t] || 0) + one.byType[t];
+      }
+    } else if (typeof one[k] === 'number') {
+      into[k] = (into[k] || 0) + one[k];
+    }
+  }
+  return into;
+};
+
+// 遍历一棵子树，统计组件化程度（**只读**）
+const collectStats = async (root) => {
+  const stats = newStats();
+  const walk = async (parent) => {
+    const kids = parent.children || [];
+    for (const child of kids) {
+      stats.nodes += 1;
+      stats.byType[child.type] = (stats.byType[child.type] || 0) + 1;
+      if (COMPONENTIZABLE_TYPES.indexOf(child.type) !== -1) stats.componentizableNodes += 1;
+      if (CONTAINER_TYPES.indexOf(child.type) !== -1) {
+        stats.containers += 1;
+        if (child.layoutMode && child.layoutMode !== 'NONE') stats.autoLayoutContainers += 1;
+      }
+      if (child.type === 'INSTANCE') {
+        stats.instances += 1;
+        // ⚠️ 主组件「不可解析」= detach / 远程组件 / 软删除（官方注释
+        //    plugin-api.d.ts:6382 说远程与软删除同样返回 null）
+        //    ⇒ 口径叫「不可解析」，**不假装**能直接读出 detach。
+        let main;
+        try {
+          main =
+            typeof child.getMainComponentAsync === 'function'
+              ? await child.getMainComponentAsync()
+              : undefined;
+        } catch (e) {
+          main = undefined;
+        }
+        if (main === null) stats.unresolvedMainComponents += 1;
+        else if (main === undefined) stats.unresolvedLookupFailed += 1;
+      }
+      const bv = child.boundVariables;
+      if (hasVisibleFill(child)) {
+        stats.fillEligible += 1;
+        if (bvHasFill(bv)) stats.fillBound += 1;
+      }
+      if (hasVisibleStroke(child)) {
+        stats.strokeEligible += 1;
+        if (bvHasStroke(bv)) stats.strokeBound += 1;
+      }
+      if (child.layoutMode && child.layoutMode !== 'NONE') {
+        stats.spacingEligible += 1;
+        if (bvHasSpacing(bv)) stats.spacingBound += 1;
+      }
+      if (hasRadius(child)) {
+        stats.radiusEligible += 1;
+        if (bvHasRadius(bv)) stats.radiusBound += 1;
+      }
+      await walk(child);
+    }
+  };
+  await walk(root);
+  return stats;
+};
+
+// 组件集 / 组件的质量指标
+const collectComponentQuality = async (node) => {
+  const variants = (node.children || []).filter((c) => c.type === 'COMPONENT');
+  // 组件属性：各变体的 componentPropertyDefinitions **并集**
+  // （componentPropertyDefinitions 挂在 ComponentPropertiesMixin 上，
+  //   ComponentSetNode 与 ComponentNode 都有 —— plugin-api.d.ts:9920/11379/11404）
+  const properties = {};
+  for (const v of variants) {
+    const defs = v.componentPropertyDefinitions || {};
+    for (const pname of Object.keys(defs)) {
+      const def = defs[pname];
+      if (!properties[pname]) properties[pname] = { type: def.type, definedIn: [] };
+      if (properties[pname].definedIn.indexOf(v.name) === -1) {
+        properties[pname].definedIn.push(v.name);
+      }
+    }
+  }
+  // 变体轴分布（变体名是 key=value；裸名归到 (no-axis)）
+  const axes = {};
+  for (const v of variants) {
+    const parts = String(v.name || '').split('=');
+    const axis = parts.length > 1 ? parts[0] : '(no-axis)';
+    axes[axis] = (axes[axis] || 0) + 1;
+  }
+  // 内容统计：变体子树（组件集本身是壳，不算进内容）
+  const stats = newStats();
+  for (const v of variants) {
+    mergeStats(stats, await collectStats(v));
+  }
+  return { stats, variants: variants.length, axes, properties };
+};
+
 const pages = figma.root.children.filter((p) => p.type === 'PAGE');
 // ⚠️ **fileKey：公开插件拿不到 figma.fileKey**（官方 API 文档原文：
 //    「fileKey: string | undefined — Only private plugins and Figma-owned resources
@@ -138,7 +326,17 @@ const pages = figma.root.children.filter((p) => p.type === 'PAGE');
 //    ⚠️ 常量必须与 figma-code-connect.json 的 $figmaFileKey 一致 ——
 //       由 scripts/figma-collect-plugin.mjs 断言（漂移 ⇒ 直接报错）。
 const EXPECTED_FILE_KEY = 'FtbRZXvzlCp4Sq9e322cQQ';
-const out = { fileKey: figma.fileKey || EXPECTED_FILE_KEY, pages: [], components: [], screens: [], motion: null };
+const out = { fileKey: figma.fileKey || EXPECTED_FILE_KEY, pages: [], components: [], screens: [], motion: null, quality: null };
+
+// ⚠️ **quality 段**：设计稿组件化程度（实例化 / 变量绑定 / auto-layout / 组件属性）。
+//    只落**聚合值**（不进逐节点明细）⇒ 快照体积可控、diff 可读。
+//    ⚠️ 旧快照**没有**这个键 ⇒ 消费方必须报「需要重新采集」，**不得当成 0**。
+out.quality = {
+  schema: QUALITY_SCHEMA,
+  screens: {},
+  components: {},
+  totals: { screens: newStats(), components: newStats() },
+};
 
 // ── 02 · Components ──────────────────────────────────────────
 const compPage = pageByName('02 · Components');
@@ -157,6 +355,13 @@ if (compPage) {
       contract: contractOf(s),
       ...semanticOf(s),
     });
+    const q = await collectComponentQuality(s);
+    out.quality.components[s.name] = Object.assign({}, q.stats, {
+      variants: q.variants,
+      axes: q.axes,
+      properties: q.properties,
+    });
+    mergeStats(out.quality.totals.components, q.stats);
   }
   // 不在 set 里的孤立 COMPONENT（单个变体被拉出来的情况）
   for (const c of loose) {
@@ -171,6 +376,13 @@ if (compPage) {
       contract: contractOf(c),
       ...semanticOf(c),
     });
+    const q = await collectComponentQuality(c);
+    out.quality.components[c.name] = Object.assign({}, q.stats, {
+      variants: q.variants,
+      axes: q.axes,
+      properties: q.properties,
+    });
+    mergeStats(out.quality.totals.components, q.stats);
   }
 }
 
@@ -188,6 +400,9 @@ if (screenPage) {
       contract: contractOf(f),
       ...semanticOf(f),
     });
+    const st = await collectStats(f);
+    out.quality.screens[f.name] = st;
+    mergeStats(out.quality.totals.screens, st);
   }
 }
 
