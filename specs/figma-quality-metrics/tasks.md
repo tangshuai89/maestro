@@ -5,7 +5,7 @@
 >
 > 上位计划：`docs/HANDOFF-2026-12-05.md` §5 第 1 步 / §9（本专题 = 第 1 步的 PR-A / PR-B / PR-C）
 
-## Phase A — 采集与指标工具（工具就绪，不接门禁）
+## Phase A — 采集与指标工具（✅ 已完成 · commit `de40b5d` · 分支 `feat/figma-quality-metrics`）
 
 - [x] **A1** `specs/figma-quality-metrics/spec.md` — 口径 + 数据形状 + 棘轮 + 死结
 - [x] **A2** `specs/figma-quality-metrics/tasks.md` — 任务跟踪
@@ -62,7 +62,7 @@
 - [ ] @todo **C3** `npm run tokens:check` 仍 **57/57**
 - [ ] @todo **C4** `specs/d4-token-drift/tasks.md` **C7** 勾掉
 
-## 并行支线 — 布局棘轮（零 Figma 依赖，已交付）
+## 并行支线 — 布局棘轮（零 Figma 依赖，✅ 已完成 · commit `0ef922a` · 分支 `feat/layout-ratchet`）
 
 - [x] **L1** `scripts/layout-ratchet.mjs` —— 三个指标（`canvasScaleFiles` / `canvasScaleViews` /
       `absoluteByFile`），基线 **14 文件 · 7 视图 · 76 处绝对定位**
