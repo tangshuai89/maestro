@@ -17,9 +17,10 @@
 //
 // 关联：specs/token-adoption/spec.md · scripts/token-adoption-budget.json
 // ─────────────────────────────────────────────────────────────
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, relative, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { walkFiles, stripComments, TEST_FILE } from './lib/scss-scan.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(__dirname, '..');
@@ -50,58 +51,17 @@ const EXT = /\.(scss|tsx|ts)$/;
 //
 // ⚠️ 不排除的话后果很难受：棘轮预算**只许降不许升**，而新测试文件不在预算里
 // → 每加一个带颜色的测试文件，门禁就红一次 → 大家会开始去调预算而不是修代码。
-const TEST_FILE = /\.(test|spec)\.(tsx|ts|jsx|js|mjs)$/;
+//
+// ⚠️ `TEST_FILE` 现在从 `scripts/lib/scss-scan.mjs` 共享导入 ——
+//    **不要**在这里再写一份（口径漂移会让两个门禁的数字不可比）。
 const COLOR_RE = /#[0-9a-fA-F]{3,8}\b|\brgba?\(\s*[^)]*\)|\bhsla?\(\s*[^)]*\)/g;
 
-function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) {
-      if (name !== 'node_modules' && name !== 'dist') walk(p, out);
-    } else if (EXT.test(name)) {
-      out.push(p);
-    }
-  }
-  return out;
-}
+// ⚠️ `walkFiles` / `stripComments` / `TEST_FILE` 现在从 `scripts/lib/scss-scan.mjs`
+//    共享导入 —— 与布局棘轮（scripts/layout-ratchet.mjs）共用同一份实现。
+//    **不要**在这里再写一份：口径漂移会让两个门禁的数字**不可比**，
+//    而且漂移是静默的（两边各自都"绿"，没人会发现基数不一样）。
 
-/** 把注释剥掉再匹配：先处理跨行块注释状态，再剥行尾 // 注释（不误伤 https://） */
-function stripComments(lines) {
-  let inBlock = false;
-  return lines.map((line) => {
-    let s = line;
-    // 块注释
-    let out = '';
-    let i = 0;
-    while (i < s.length) {
-      if (inBlock) {
-        const end = s.indexOf('*/', i);
-        if (end === -1) {
-          i = s.length;
-          break;
-        }
-        inBlock = false;
-        i = end + 2;
-      } else {
-        const start = s.indexOf('/*', i);
-        if (start === -1) {
-          out += s.slice(i);
-          break;
-        }
-        out += s.slice(i, start);
-        inBlock = true;
-        i = start + 2;
-      }
-    }
-    s = out;
-    // 行尾 // 注释（避开 https:// 这类）
-    const idx = s.search(/(^|[^:])\/\//);
-    if (idx !== -1) s = s.slice(0, idx + (s[idx] === '/' ? 0 : 1));
-    return s;
-  });
-}
-
-const files = walk(SRC).sort();
+const files = walkFiles(SRC).sort();
 const findings = [];
 const selfRefs = [];
 
