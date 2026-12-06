@@ -291,7 +291,7 @@ describe('布局棘轮 · 真实仓库', () => {
     }
   });
 
-  it('画布视图数 = ADR-132 的迁移对象数（7 个视图）', () => {
+  it('画布视图数 = 布局迁移的对象数（7 个视图）', () => {
     const r = run(['--json']);
     assert.equal(r.code, 0);
     const data = JSON.parse(r.out);

@@ -54,7 +54,7 @@ function reasonText(f: PlayFailure): string {
     case 'stream-failed':
       // 「可尝试重新登录」只在**凭据可能有问题**时才提：
       // 探针确认凭据还活着（credential='valid'）时，重登是**无效建议**
-      // —— 凭据没坏，重登出来还是那个好凭据（ADR-110 的核心洞察在文案层的落地）。
+      // —— 凭据没坏，重登出来还是那个好凭据（「凭据有效 ≠ 权益有效」这条约束在文案层的落地）。
       return `《${f.title}》音源暂时不可用${
         f.credential === 'valid' ? '' : `（可尝试重新登录 ${p}）`
       }`;

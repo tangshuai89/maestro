@@ -7,7 +7,7 @@
 > 不是「组件化得好不好」。
 
 关联：`docs/HANDOFF-2026-12-05.md` §5 第 1 步 / §9 ·
-`@/Users/tangshuai/knowledge/decisions/ADR-132-maestro-渲染层从固定画布迁移到流式布局.md` ·
+决策记录《渲染层从固定画布迁移到流式布局》（知识库 `decisions/` 目录）·
 `specs/figma-diff/`（快照采集与四腿比对的既有链路）· `specs/d4-token-drift/`（C7）·
 `specs/token-adoption/`（硬编码颜色棘轮的既有范式）
 
@@ -65,7 +65,7 @@ capturedAt · fileKey · pages · components · screens · motion · counts
 **不做**（留给后续步骤）：
 
 - ❌ 不改设计稿（这一步只读）
-- ❌ 不改渲染层布局（ADR-132 的迁移在第 3 步）
+- ❌ 不改渲染层布局（渲染层迁流式布局在第 3 步）
 - ❌ 不碰 `packages/server/src/reco/**`（NL 检索与本专题无关）
 - ❌ 不新建 REST 审计腿（要 Enterprise 套餐，CI 跑不了）
 
@@ -107,7 +107,7 @@ capturedAt · fileKey · pages · components · screens · motion · counts
 ### 3.2 装饰层白名单
 
 纯装饰层（背景、光环、粒子——不承载信息、不参与交互）不算"可组件化节点"。
-⚠️ 白名单**第 3 步才定**（与 ADR-132 §7「例外白名单的边界」一起定）。
+⚠️ 白名单**第 3 步才定**（与决策记录《渲染层从固定画布迁移到流式布局》第 7 节「例外白名单的边界」一起定）。
 ⇒ 本阶段先按"全部节点"记基线，**白名单落地时要重记基线**（口径切换 ⇒ 数字不可比）。
 
 ---

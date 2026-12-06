@@ -664,7 +664,7 @@ export interface AuthStatusExtended extends AuthStatus {
    * - 只需要「死没死」时用 `expired`（语义直接，且不依赖 extended=1）
    * - 需要「是不是**确认活着**」时用本字段 —— 只有三态能答这个问题：
    *   凭据确认活着时，「重新登录」是**无效建议**（凭据没坏，重登出来还是
-   *   那个好凭据），文案不能提。ADR-110 的核心洞察在文案层的落地。
+   *   那个好凭据），文案不能提。「凭据有效 ≠ 权益有效」这条约束在文案层的落地。
    */
   credential?: 'valid' | 'expired' | 'unknown';
   /**
