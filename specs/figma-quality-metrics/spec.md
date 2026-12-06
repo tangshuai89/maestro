@@ -75,17 +75,17 @@ capturedAt · fileKey · pages · components · screens · motion · counts
 
 > 口径是这个专题的**全部难点**。分母不写死，棘轮就只是"两个随手挑的数字在比大小"。
 
-| 指标                | 分子                                                             | 分母                                                                                               |
-| ------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 实例化覆盖率        | 屏内 `INSTANCE` 节点数                                           | 屏内**可组件化节点**数（`FRAME` / `INSTANCE` / `COMPONENT` / `COMPONENT_SET` / `TEXT` / `VECTOR`） |
-| detach 实例数       | `getMainComponentAsync()` 返回 `null` 的 `INSTANCE` 数           | 屏内 `INSTANCE` 总数                                                                               |
-| 变量绑定率 · fill   | `boundVariables.fills` 非空的节点数                              | **有可见 fill** 的节点数                                                                           |
-| 变量绑定率 · stroke | `boundVariables.strokes` 非空的节点数                            | **有可见 stroke** 的节点数                                                                         |
-| 变量绑定率 · 间距   | `itemSpacing` / `padding*` 有绑定的容器数                        | `layoutMode !== 'NONE'` 的容器数                                                                   |
-| 变量绑定率 · 圆角   | `cornerRadius` / `topLeftRadius` 等有绑定的节点数                | **有圆角**的节点数                                                                                 |
-| auto-layout 比例    | `layoutMode !== 'NONE'` 的容器数                                 | 容器总数（`FRAME` / `COMPONENT` / `COMPONENT_SET` / `INSTANCE`）                                   |
-| 组件属性            | `TEXT` / `BOOLEAN` / `INSTANCE_SWAP` / `VARIANT` / `SLOT` 各多少 | 每个组件集取**各变体并集**，并记「定义在哪个变体」                                                 |
-| 变体轴分布          | 变体名 `key=value` 的轴名直方图                                  | 组件集总数                                                                                         |
+| 指标                                                 | 分子                                                             | 分母                                                                                               |
+| ---------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 实例化覆盖率                                         | 屏内 `INSTANCE` 节点数                                           | 屏内**可组件化节点**数（`FRAME` / `INSTANCE` / `COMPONENT` / `COMPONENT_SET` / `TEXT` / `VECTOR`） |
+| 主组件不可解析数（detach / 远程 / 软删除**不可分**） | `getMainComponentAsync()` 返回 `null` 的 `INSTANCE` 数           | 屏内 `INSTANCE` 总数                                                                               |
+| 变量绑定率 · fill                                    | `boundVariables.fills` 非空的节点数                              | **有可见 fill** 的节点数                                                                           |
+| 变量绑定率 · stroke                                  | `boundVariables.strokes` 非空的节点数                            | **有可见 stroke** 的节点数                                                                         |
+| 变量绑定率 · 间距                                    | `itemSpacing` / `padding*` 有绑定的容器数                        | `layoutMode !== 'NONE'` 的容器数                                                                   |
+| 变量绑定率 · 圆角                                    | `cornerRadius` / `topLeftRadius` 等有绑定的节点数                | **有圆角**的节点数                                                                                 |
+| auto-layout 比例                                     | `layoutMode !== 'NONE'` 的容器数                                 | 容器总数（`FRAME` / `COMPONENT` / `COMPONENT_SET` / `INSTANCE`）                                   |
+| 组件属性                                             | `TEXT` / `BOOLEAN` / `INSTANCE_SWAP` / `VARIANT` / `SLOT` 各多少 | 每个组件集取**各变体并集**，并记「定义在哪个变体」                                                 |
+| 变体轴分布                                           | 变体名 `key=value` 的轴名直方图                                  | 组件集总数                                                                                         |
 
 ### 3.1 口径里的坑（都已按官方 typings 核实）
 
@@ -123,8 +123,11 @@ capturedAt · fileKey · pages · components · screens · motion · counts
     "screens": {
       "Screen/Search": {
         "nodes": 128, "byType": { "FRAME": 40, "TEXT": 61, ... },
+        "componentizableNodes": 120,          // 实例化覆盖率的分母
         "containers": 40, "autoLayoutContainers": 0,
-        "instances": 0, "detachedInstances": 0, "unresolvedMainComponents": 0,
+        "instances": 0,
+        "unresolvedMainComponents": 0,        // getMainComponentAsync() → null
+        "unresolvedLookupFailed": 0,          // 解析抛错 / 返回 undefined
         "fillEligible": 96, "fillBound": 0,
         "strokeEligible": 12, "strokeBound": 0,
         "spacingEligible": 0, "spacingBound": 0,
@@ -135,13 +138,18 @@ capturedAt · fileKey · pages · components · screens · motion · counts
       "Hologram/Cover": {
         "variants": 3, "axes": { "tone": 2, "state": 1 },
         "properties": { "Label": { "type": "TEXT", "definedIn": ["Hologram/Cover"] } },
-        "nodes": 42, "containers": 6, "autoLayoutContainers": 0,
-        "instances": 0, "detachedInstances": 0,
+        "nodes": 42, "byType": { ... },
+        "componentizableNodes": 42,
+        "containers": 6, "autoLayoutContainers": 0,
+        "instances": 0, "unresolvedMainComponents": 0, "unresolvedLookupFailed": 0,
         "fillEligible": 30, "fillBound": 0, "strokeEligible": 4, "strokeBound": 0,
         "spacingEligible": 0, "spacingBound": 0, "radiusEligible": 8, "radiusBound": 0
       }
     },
-    "totals": { /* 同结构，全局汇总 */ }
+    "totals": {
+      "screens":    { /* 与上面同结构：所有屏的汇总 */ },
+      "components": { /* 与上面同结构：所有组件集变体子树的汇总 */ }
+    }
   }
 }
 ```
@@ -152,6 +160,10 @@ capturedAt · fileKey · pages · components · screens · motion · counts
 2. **向后兼容**：旧快照**没有** `quality` 键 ⇒ 指标脚本必须报「**需要重新采集**」，
    **不得当 0**（当成 0 ⇒ 棘轮会把"没采"误判成"退化"，或者反过来把 0 当成基线）。
 3. `schema` 变了 ⇒ 基线必须重记（口径不同 ⇒ 数字不可比）。
+4. **`totals` 分屏与组件集两路，不混在一起** —— 两者的分母不同
+   （屏算"屏内节点"，组件集算"组件内部内容"）⇒ 混算出来的比率没有意义。
+   棘轮只比 `totals`（逐屏数字进报告，不棘轮）。
+5. 组件集的内容统计是**变体子树**的汇总（组件集本身是壳，不算进内容）。
 
 ---
 
@@ -177,10 +189,11 @@ capturedAt · fileKey · pages · components · screens · motion · counts
 
 ## 7. 验收
 
-- [ ] 采集段能产出 `quality` 段，且**只落聚合值**
-- [ ] 指标库是**纯函数**（不碰 fs、不 spawn）⇒ 可离线构造坏数据单测
-- [ ] 缺 `quality` 的旧快照 ⇒ 报「需要重新采集」（**不是 0**）
-- [ ] 单测覆盖每条口径（含 `figma.mixed`、独立圆角四个字段、`getMainComponentAsync` 返回 `null`）
-- [ ] **≥3 条反向验证**：删绑定 / 删 instance / 删 auto-layout ⇒ 门禁必须红
-- [ ] 真实 Figma 重新采集一次，报告当前基线数字
-- [ ] 报告里写清「detach」的实际可判定口径（不假装插件能直接读出）
+- [x] 采集段能产出 `quality` 段，且**只落聚合值**（`scripts/figma-snapshot-seg.js` · commit `de40b5d`）
+- [x] 指标库是**纯函数**（不碰 fs、不 spawn）⇒ 可离线构造坏数据单测
+      （`scripts/lib/figma-quality-metrics.mjs`）
+- [x] 缺 `quality` 的旧快照 ⇒ 报「需要重新采集」（**不是 0**）⇒ CLI exit 2
+- [x] 单测覆盖每条口径（含 `figma.mixed`、独立圆角四个字段、`getMainComponentAsync` 返回 `null`）
+- [x] **≥3 条反向验证**：删绑定 / 删 instance / 删 auto-layout ⇒ 门禁必须红（实做 7 条）
+- [ ] 真实 Figma 重新采集一次，报告当前基线数字（**PR-B**，卡在人工采集）
+- [x] 报告里写清「detach」的实际可判定口径（不假装插件能直接读出）
