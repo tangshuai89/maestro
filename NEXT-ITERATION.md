@@ -576,7 +576,7 @@ python3 -m venv ~/.castlabs-evs-venv
 - **决策**：选 (b) —— **删掉服务端那套分类器**，分类只在 renderer 侧做。
 - **落地**（PR #113 + 本轮）：
   - 服务端 `packages/server/src/music/entitlement.ts` 的 `classifyPlaybackFailure()` /
-    `playbackFailureMessage()`（原 ADR-110「凭据有效 ≠ 权益有效」的可执行表述，
+    `playbackFailureMessage()`（原决策记录《凭据有效性与音乐权益正交拆分》里「凭据有效 ≠ 权益有效」的可执行表述，
     **生产链路里零调用点**的纯死代码）**已删**
   - 服务端改为只提供**权威事实**：`GET /auth/status?validate=1&extended=1` 带
     `credential` / `entitlement` 两个**三态**（valid / expired / unknown）——
@@ -587,14 +587,14 @@ python3 -m venv ~/.castlabs-evs-venv
     「需要会员，但你的会员已失效 —— 重新登录没用」
   - `credential` 三态也接上了：`PlayFailure.credential` 带进 `PlayerNotice`，
     `stream-failed` 档在**凭据确认还活着**时**不再提「重新登录」** ——
-    凭据没坏，重登出来还是那个好凭据（ADR-110 的核心洞察在**文案层**的落地）
+    凭据没坏，重登出来还是那个好凭据（「凭据有效 ≠ 权益有效」在**文案层**的落地）
 - **形状统一**：Deezer 那条 early return 之前**不带三态**（`extended=1` 缺字段，
   客户端读成 unknown —— 恰好对，但契约靠巧合成立），已补齐为两个 `unknown`
 - **为什么 (a) 没选**：`failureKind` 要服务端**再实现一遍**分类器，等于把
   「两套分类」从代码搬进协议 —— 分类规则会漂移到服务端那一份，renderer 那份
   变成摆设。改成「服务端给事实、客户端做分类」之后，**分类规则只有一处**，
   而服务端仍然保有它独有的知识（会员状态在 session 里，只有它知道）
-- **ADR-110 已回写**：失败分类的归属（见 knowledge `ADR-110` §4）
+- **决策记录《凭据有效性与音乐权益正交拆分》已回写**：失败分类的归属（见该决策记录第 4 节）
 
 ---
 

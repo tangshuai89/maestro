@@ -562,7 +562,7 @@ function credentialState(
 /**
  * 权益三态：能不能放全曲（与凭据无关 —— 凭据有效但会员过期是最容易搞混的一种）。
  *
- * - netease → session.neteaseVip（黑胶，ADR-110 用 /api/nuser/account/get 校准）
+ * - netease → session.neteaseVip（黑胶，用 /api/nuser/account/get 校准）
  * - qq      → session.qqVip（绿钻）
  * - spotify → session.spotify.tier（premium / free / open）
  * - deezer  → 匿名平台，没有权益概念 → 'unknown'

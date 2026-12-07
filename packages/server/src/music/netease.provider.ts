@@ -587,7 +587,7 @@ export class NeteaseMusicProvider {
    * @returns 失败/超时/服务下线 → null；成功 → `{ count, display }`。
    */
   /**
-   * 查账号状态：**凭据有效** + **黑胶权益**（ADR-110）。
+   * 查账号状态：**凭据有效** + **黑胶权益**（两者正交）。
    *
    * 为什么不能用 `session.neteaseVip`：那是**登录那一刻**抓的快照，永不更新。
    * 2026-10-19 实测：storage 里 `neteaseVip: true`，而同一时刻

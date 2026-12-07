@@ -5,6 +5,11 @@
       "spec": "specs/stability/tasks.md",
       "evidence": "packages/electron/release/Maestro-1.0.0-arm64.dmg",
       "reason": "这是**历史事实记录**（2026-10-24 那次 `npm run pack` 确实产出了这个 dmg、116MB）。release/ 不在版本控制里、文件名带版本号 → 本来就不可复现；保留它是为了记下『dmg 真的出来了』这件事。产出它的脚本见同文件 §packaging #16–#20。"
+    },
+    {
+      "spec": "specs/figma-quality-metrics/tasks.md",
+      "evidence": "scripts/figma-quality-budget.json",
+      "reason": "这条证据是**还没产出**的基线文件 —— 设计稿质量指标的预算必须来自真实采集（先跑 B0 的采集插件），不能在采集前编数字。文件在 B2 由 `--write-budget` 生成后即存在；在此之前它是「待产出」，不是「死证据」。"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "_comment": "布局棘轮（决策记录《渲染层从固定画布迁移到流式布局》第 2.5 节）：固定画布 + 绝对定位的使用量，**只许降不许升**。\n数字由 `node scripts/layout-ratchet.mjs --write-budget` 生成（可复现，不要手改）。\n迁移一个视图 = 少 1 个 canvasScaleViews + 对应 scss/tsx 的 absolute 减少。\n确实需要上调时，必须在 reason 里写清楚为什么（不许为了过门禁随手调）。",
+  "reason": "",
+  "canvasScaleFiles": 14,
+  "canvasScaleViews": 7,
+  "absoluteByFile": {
+    "packages/renderer/src/styles/components/_theater.scss": 31,
+    "packages/renderer/src/styles/components/_liked-modal.scss": 8,
+    "packages/renderer/src/styles/components/_search-panel.scss": 8,
+    "packages/renderer/src/styles/components/_reco-loading.scss": 6,
+    "packages/renderer/src/styles/components/_source-select.scss": 6,
+    "packages/renderer/src/styles/components/_app-shell.scss": 3,
+    "packages/renderer/src/styles/components/_auth-error-panel.scss": 3,
+    "packages/renderer/src/styles/components/_netease-modal.scss": 2,
+    "packages/renderer/src/styles/components/_settings-modal.scss": 2,
+    "packages/renderer/src/styles/components/_transport.scss": 2,
+    "packages/renderer/src/styles/desktop-lyrics.scss": 2,
+    "packages/renderer/src/styles/components/_dropdown-menu.scss": 1,
+    "packages/renderer/src/styles/components/_lite-mode.scss": 1,
+    "packages/renderer/src/styles/components/_mini-player.scss": 1
+  }
+}
