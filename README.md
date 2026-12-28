@@ -11,21 +11,16 @@
 
 Built with **Electron + React + NestJS** as a desktop-first client.
 
-> 🟢 **Status: feature-complete for daily driving; one external blocker left.**
-> All four platform adapters, unified search, the cross-platform match engine,
-> the importable unified library, DeepSeek recommendations, **natural-language
-> playlists** (intent-driven retrieval behind an offline eval gate), heart
-> fan-out (tracks + albums), the **AETHER Theater view** plus Mini and Lite
-> views, a desktop-lyrics overlay, playlist tools (manage / add-from-search /
-> export / import-from-link), queue panel, play & search history, global
-> hotkeys + system media controls (macOS Now Playing), **auto-update**, an
-> encrypted backup, and a first-run guide are all merged to master.
-> **The one known blocker: Spotify Premium full-track playback is stuck at
-> `POST /v1/widevine-license/v1/audio/license 500`** — the castLabs Electron
-> fork ships a dev-VMP signature that Spotify's production license server
-> rejects. Fix = **Apple Developer account ($99/yr) + castLabs EVS (free) VMP
-> signing** — see [NEXT-ITERATION.md](./NEXT-ITERATION.md), section
-> "0. Apple Dev + EVS".
+> **Status: a personal, run-from-source tool. The features are complete; the UI
+> is being redesigned.** I built Maestro for my own cross-platform listening and
+> share it so other engineers can read it or run it locally. There are no
+> packaged releases, and no new platform features are planned.
+>
+> **Known limitation:** Spotify Premium full-track playback doesn't work (the
+> Widevine license request returns HTTP 500), and fixing it isn't planned.
+>
+> Read [Personal use and disclaimer](#personal-use-and-disclaimer) before you
+> connect any account.
 
 ---
 
@@ -123,15 +118,14 @@ Legend: ✅ done · 🚧 partial / in progress · 📋 planned · ⚠️ constra
 | Frontend architecture: CSS/tsx decoupling + SCSS 7-1 + monolith split                                                             |              ✅ (PR #13)              |
 | **castLabs Electron fork** (Widevine CDM + dev VMP — **prod VMP via EVS** required)                                               |    ✅ (PR #39) / v31→v43 (PR #52)     |
 | **Figma-driven design pipeline** (contract write-back plugin + Code Connect 50/50 nodes + `figma:diff` gates)                     |                  ✅                   |
-| **Production packaging** (self-contained dmg: NestJS sidecar + bundled server runtime deps + `verify-pack` CI gate)               |  ✅ · 🚧 EVS VMP signing (external)   |
+| **Production packaging** (self-contained dmg: NestJS sidecar + bundled server runtime deps + `verify-pack` CI gate)               |   ✅ · EVS VMP signing not planned    |
 
 **Feature-complete for daily driving.** The defining product features
 (unified search, match engine, library, DeepSeek recommendations, heart
 fan-out) all work end-to-end, and the desktop-integration layer (media
-keys, global hotkeys, auto-update) has landed. What remains is one
-external blocker — Apple Developer + castLabs EVS signing for Spotify
-Premium full-track — plus the manual-acceptance backlog tracked in
-`specs/acceptance-backlog.md` and [NEXT-ITERATION.md](./NEXT-ITERATION.md).
+keys, global hotkeys, auto-update) has landed. Spotify Premium
+full-track playback is a known limitation that won't be worked on. Hands-on
+checks are tracked in `specs/acceptance-backlog.md`.
 
 ---
 
@@ -373,11 +367,10 @@ defaults.
 - **Spotify** — click **登录**, OAuth PKCE flow. Liked-songs read + ❤ write
   (`PUT /v1/me/tracks`) work without Premium; full-track play also wired
   end-to-end via the Web Playback SDK on the castLabs Electron fork
-  (Premium required) — currently **blocked at the Widevine license
-  server (HTTP 500)** because the fork's free build is dev-VMP-signed
-  and Spotify's production license server rejects it. Fix = **Apple
-  Developer account ($99/yr) + castLabs EVS (free) VMP signing**;
-  see [NEXT-ITERATION.md §0](./NEXT-ITERATION.md).
+  (Premium required), but it **doesn't work today**: the fork's free build is
+  dev-VMP-signed and Spotify's production license server rejects it (HTTP 500).
+  Read [Personal use and disclaimer](#personal-use-and-disclaimer) before
+  connecting Spotify.
 
 ---
 
@@ -440,15 +433,16 @@ acceptance criteria. At a glance:
 
 **Remaining**
 
-1. **Apple Developer + castLabs EVS signing** — the only hard blocker.
-   Unblocks Spotify Premium full-track (Widevine license 500 today) and
-   macOS code-sign / notarize. External and paid, not engineering work.
+1. **UI redesign** — in progress. The playback, matching and recommendation
+   logic stays.
 2. **Manual acceptance backlog** — hands-on items tracked in
    `specs/acceptance-backlog.md` (`@manual` / `@blocked` / `@deferred`
    classified).
-3. **`--text-dim` decision + visual backfill** — Figma 0.55 (WCAG AA) vs
-   code 0.4; visual token backfill is gated on that call (see
-   NEXT-ITERATION.md).
+
+**Not planned**
+
+- Spotify Premium full-track playback, and the signing work it depends on
+- New platforms or new platform-specific features
 
 **Recently shipped** (was on this list, now in master)
 
@@ -465,6 +459,29 @@ acceptance criteria. At a glance:
 - Paid-content detection (vipLocked) with fallback that skips vipLocked
   candidates · cross-script metadata merging (strict policy on the search
   side — see `docs/cross-script-matching.md`)
+
+---
+
+## Personal use and disclaimer
+
+Maestro is meant for personal, non-commercial use on your own machine, with your
+own accounts. You are responsible for following each service's terms and your
+local law.
+
+- **Not affiliated.** This is an independent project. It isn't affiliated with
+  or endorsed by NetEase Cloud Music, QQ Music, Spotify, Deezer or DeepSeek.
+  Their names, logos and content belong to their owners.
+- **Unofficial interfaces.** NetEase Cloud Music and QQ Music are accessed
+  through undocumented web interfaces. They can stop working at any time, and
+  using them may break those services' terms or put your account at risk.
+- **Spotify.** Off until you add a client ID that you registered yourself.
+  Spotify's [Developer Policy](https://developer.spotify.com/policy) (version
+  effective January 7, 2027) doesn't allow an app to be integrated with streams
+  or content from another service, or Spotify content to be ingested into an AI
+  model. Maestro's unified library, cross-platform fallback and DeepSeek
+  recommendations do both. If you want to stay within that policy, leave Spotify
+  disconnected.
+- **No warranty.** The software is provided as is.
 
 ---
 

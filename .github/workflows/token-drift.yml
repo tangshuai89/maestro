@@ -4,7 +4,8 @@
 #   离线腿（dump 快照 ↔ _tokens.generated.scss）已经挂在 test.yml 的 `npm run test:ci` 里，
 #   每次 push/PR 都跑、不需要 secret。
 #   本 workflow 补的是另一个方向 —— "Figma 侧改了、快照还停在旧值" —— 必须联网拉实时变量，
-#   所以放进 schedule + 手动触发，避免每次 PR 都打 Figma API。
+#   所以单独放、只手动触发，避免每次 PR 都打 Figma API。
+#   2026-12-28 去掉每日定时：旧 Figma 稿已不再维护，且仓库没配 FIGMA_TOKEN，实时腿一直在跳过。
 #
 # 没配 FIGMA_TOKEN secret 时本 workflow **跳过而不是失败**（fork / 新 clone 不会红）。
 # REST 变量接口要 Enterprise `file_variables:read` scope；PAT 没勾时脚本退出码 3，这里降级成 warning。
@@ -16,8 +17,6 @@
 name: Token Drift (Figma ↔ SCSS)
 
 on:
-  schedule:
-    - cron: '0 1 * * *' # 每天 01:00 UTC = 09:00 Asia/Singapore
   workflow_dispatch:
 
 jobs:

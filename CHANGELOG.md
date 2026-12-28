@@ -18,6 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **定位改为个人自用工具，补上免责声明**（2026-12-28）
+
+  三份 README 改了状态说明，新增「个人使用与免责声明」，写明非官方接口的风险和
+  Spotify 开发者政策（2027-01-07 生效版）的限制。Spotify Premium 全曲播放列为
+  已知限制，不再推进。
+
+- **覆盖率和 Figma 令牌比对不再每天定时跑**（2026-12-28）
+
+  两个 workflow 改为只手动触发。覆盖率 ≥60% 仍由 `test.yml` 在合入 master 时检查，
+  令牌的离线比对仍在每个 PR 里跑。
+
 - **`--text-dim` 定为 0.55，Figma 与代码对齐**（2026-12-04）
 
   之前手写层写了 0.55（WCAG AA），但生成层在它之后加载、把值静默盖回 0.4，

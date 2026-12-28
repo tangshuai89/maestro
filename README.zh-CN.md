@@ -9,17 +9,14 @@
 
 以 **Electron + React + NestJS** 构建，桌面客户端优先。
 
-> 🟢 **状态：日常使用的功能已齐全，只剩一个外部卡点。**
-> 四个平台适配器、统一搜索、跨平台匹配引擎、可导入的统一库、DeepSeek 推荐、
-> **自然语言歌单**（意图驱动检索 + 离线评测门禁）、红心 fan-out（单曲 + 专辑）、
-> **AETHER 剧场视图**与 Mini / Lite 两种播放视图、桌面歌词浮窗、歌单工具
-> （管理 / 搜索一键加歌 / 导出 / 链接导入）、播放队列面板、播放历史与搜索历史、
-> 全局热键 + 系统媒体控件（macOS「正在播放」）、**自动更新**、加密备份、
-> 首次启动引导，均已合入 master。**唯一已知阻塞：Spotify Premium 全曲播放卡在
-> `POST /v1/widevine-license/v1/audio/license 500`** —— castLabs Electron fork
-> 是 dev VMP 签名，Spotify 的生产 license 服务器拒收。修复方法 = **Apple Developer
-> Account（$99/年）+ castLabs EVS（免费）VMP 签名**，见
-> [NEXT-ITERATION.md](./NEXT-ITERATION.md) 第 0 节「Apple Dev + EVS」。
+> **状态：个人自用工具，从源码运行。功能已完成，界面正在重做。**
+> Maestro 是我为自己跨平台听歌写的，公开出来供其他工程师阅读，或在本地运行。
+> 不提供安装包，也不再计划新增平台功能。
+>
+> **已知限制：** Spotify Premium 全曲播放不可用（Widevine license 请求返回
+> HTTP 500），不计划修复。
+>
+> 连接任何账号之前，请先读[个人使用与免责声明](#个人使用与免责声明)。
 
 ---
 
@@ -113,13 +110,12 @@
 | 前端架构：CSS/tsx 解耦 + SCSS 7-1 + 拆巨石                                                       |             ✅ (PR #13)              |
 | **castLabs Electron fork**（Widevine CDM + dev VMP — **生产 VMP 走 EVS**）                       |    ✅ (PR #39) / v31→v43 (PR #52)    |
 | **Figma 驱动设计管线**（契约写回插件 + Code Connect 50/50 节点 + `figma:diff` 门禁）             |                  ✅                  |
-| **生产打包**（自包含 dmg：NestJS sidecar + 服务端运行时依赖随包 + `verify-pack` CI 门禁）        |     ✅ · 🚧 EVS VMP 签名（外部）     |
+| **生产打包**（自包含 dmg：NestJS sidecar + 服务端运行时依赖随包 + `verify-pack` CI 门禁）        |      ✅ · 不计划做 EVS VMP 签名      |
 
 **日常使用的功能已齐全。** 定义本产品的核心功能（统一搜索、匹配引擎、统一库、
 DeepSeek 推荐、红心分发）均端到端可用，桌面集成层（媒体键、全局热键、自动
-更新）也已落地。剩余的是一个外部卡点（Apple Developer + castLabs EVS 签名，
-解锁 Spotify Premium 全曲），以及 `specs/acceptance-backlog.md` 与
-[NEXT-ITERATION.md](./NEXT-ITERATION.md) 里跟踪的手测项。
+更新）也已落地。Spotify Premium 全曲播放是已知限制，不再推进。手测项在
+`specs/acceptance-backlog.md` 里跟踪。
 
 ---
 
@@ -347,10 +343,9 @@ payload 校验、`figma:diff`、验收证据存活检查、打包校验器的自
 - **Deezer** —— 免登录。匿名公开编辑精选榜，播放 30 秒预览。
 - **Spotify** —— 点「登录」，OAuth PKCE 流。红心读取 + ❤ 写回
   （`PUT /v1/me/tracks`）不需要 Premium；全曲播放也已在 castLabs Electron
-  fork 上经 Web Playback SDK 端到端接通（需 Premium）—— 当前**卡在生产
-  Widevine license 服务器（HTTP 500）**：fork 的免费构建是 dev VMP 签名，
-  Spotify 生产服务器拒收。修复 = **Apple Developer Account（$99/年）+
-  castLabs EVS（免费）VMP 签名**，见 [NEXT-ITERATION.md §0](./NEXT-ITERATION.md)。
+  fork 上经 Web Playback SDK 端到端接通（需 Premium），但**目前不可用**：
+  fork 的免费构建是 dev VMP 签名，Spotify 生产 license 服务器拒收（HTTP 500）。连接 Spotify 之前请先读
+  [个人使用与免责声明](#个人使用与免责声明)。
 
 ---
 
@@ -408,13 +403,14 @@ cd packages/electron && CSC_IDENTITY_AUTO_DISCOVERY=false npm run pack
 
 **剩余事项**
 
-1. **Apple Developer + castLabs EVS 签名** —— 唯一硬卡点。解锁 Spotify
-   Premium 全曲（当前 Widevine license 500）与 macOS code-sign / notarize。
-   属外部付费事项，不是工程问题。
+1. **界面重做** —— 进行中。播放、匹配和推荐逻辑保留。
 2. **手测验收清单** —— `specs/acceptance-backlog.md` 里按
    `@manual` / `@blocked` / `@deferred` 分类跟踪。
-3. **`--text-dim` 拍板 + 视觉回填** —— Figma 0.55（WCAG AA）vs 代码 0.4，
-   视觉 token 回填等这个决定（见 NEXT-ITERATION.md）。
+
+**不再计划**
+
+- Spotify Premium 全曲播放，以及它依赖的签名工作
+- 新平台，或只针对某个平台的新功能
 
 **近期已交付**（原在本清单，现已入 master）
 
@@ -429,6 +425,24 @@ cd packages/electron && CSC_IDENTITY_AUTO_DISCOVERY=false npm run pack
 - 自包含 dmg（服务端运行时依赖随包）+ `verify-pack` CI 门禁
 - 付费内容识别（vipLocked）+ 跨平台 fallback 跳过 vipLocked 候选 ·
   跨脚本元数据合并（搜索侧严口径，见 `docs/cross-script-matching.md`）
+
+---
+
+## 个人使用与免责声明
+
+Maestro 供个人在自己的机器上、用自己的账号、以非商业目的使用。请自行遵守各平台
+的条款和当地法律。
+
+- **无关联。** 这是独立项目，与网易云音乐、QQ 音乐、Spotify、Deezer、DeepSeek
+  没有关联，也未获其认可。相关名称、标志和内容归各自所有者。
+- **非官方接口。** 网易云音乐和 QQ 音乐通过未公开的网页接口访问，随时可能失效；
+  使用它们可能违反平台条款，或给你的账号带来风险。
+- **Spotify。** 默认不启用，需要填入你自己注册的 client ID。Spotify
+  [开发者政策](https://developer.spotify.com/policy)（2027 年 1 月 7 日生效的版本）
+  不允许应用与其他服务的音频流或内容整合，也不允许把 Spotify 内容输入 AI 模型。
+  Maestro 的统一库、跨平台补播和 DeepSeek 推荐两条都涉及。想遵守该政策，请不要
+  连接 Spotify。
+- **无担保。** 软件按现状提供。
 
 ---
 
