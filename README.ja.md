@@ -12,22 +12,16 @@
 
 **Electron + React + NestJS** によるデスクトップファーストのクライアント。
 
-> 🟢 **ステータス：日常利用の機能は揃い、残るブロッカーは外部要因のみ。**
-> 4 つのプラットフォームアダプター、統合検索、クロスプラットフォーム照合
-> エンジン、インポート可能な統合ライブラリ、DeepSeek レコメンド、**自然言語
-> プレイリスト**（意図駆動の検索 + オフライン評価ゲート）、♥ ファンアウト
-> （トラック + アルバム）、**AETHER シアタービュー**と Mini / Lite の 3 つの
-> 再生ビュー、デスクトップ歌詞オーバーレイ、プレイリストツール（管理 /
-> 検索から追加 / エクスポート / リンクからインポート）、再生キューパネル、
-> 再生履歴と検索履歴、グローバルホットキー + システムメディアコントロール
-> （macOS「再生中」）、**自動アップデート**、暗号化バックアップ、初回起動
-> ガイド —— すべて master にマージ済みです。**唯一の既知ブロッカー：
-> Spotify Premium フル尺再生が `POST /v1/widevine-license/v1/audio/license 500`
-> で止まっています** —— castLabs Electron fork は dev VMP 署名であり、
-> Spotify の本番 license サーバーがこれを拒否します。修正 = **Apple Developer
-> Account（$99/年）+ castLabs EVS（無料）VMP 署名** ——
-> [NEXT-ITERATION.md](./NEXT-ITERATION.md) 第 0 セクション「Apple Dev + EVS」
-> を参照。
+> **ステータス：ソースから実行する個人用ツール。機能は完成済みで、UI を再設計中
+> です。** Maestro は自分がプラットフォームをまたいで音楽を聴くために作ったもの
+> で、他のエンジニアが読んだりローカルで動かしたりできるように公開しています。
+> パッケージ版の配布はなく、プラットフォーム機能の追加予定もありません。
+>
+> **既知の制限：** Spotify Premium のフル尺再生は動作しません（Widevine license
+> リクエストが HTTP 500 を返します）。修正の予定はありません。
+>
+> アカウントを接続する前に[個人利用と免責事項](#個人利用と免責事項)をお読み
+> ください。
 
 ---
 
@@ -125,15 +119,14 @@ Maestro は、この 4 つのプラットフォームを**あなた自身が所�
 | フロントエンド構成：CSS/tsx 分離 + SCSS 7-1 + 巨石分割                                                                      |                ✅ (PR #13)                 |
 | **castLabs Electron fork**（Widevine CDM + dev VMP —— **本番 VMP は EVS 必須**）                                            |       ✅ (PR #39) / v31→v43 (PR #52)       |
 | **Figma 駆動デザインパイプライン**（契約書き戻しプラグイン + Code Connect 50/50 ノード + `figma:diff` ゲート）              |                     ✅                     |
-| **本番パッケージング**（自己完結 dmg：NestJS サイドカー + サーバーランタイム依存同梱 + `verify-pack` CI ゲート）            |      ✅ · 🚧 EVS VMP 署名（外部要因）      |
+| **本番パッケージング**（自己完結 dmg：NestJS サイドカー + サーバーランタイム依存同梱 + `verify-pack` CI ゲート）            |        ✅ · EVS VMP 署名は予定なし         |
 
 **日常利用の機能は揃っています。** プロダクトを定義づける中核機能（統合検索、
 照合エンジン、ライブラリ、DeepSeek レコメンド、♥ 一括付与）はエンドツーエンド
 で動作し、デスクトップ統合レイヤー（メディアキー、グローバルホットキー、自動
-アップデート）も着地しました。残るのは 1 つの外部ブロッカー（Spotify Premium
-フル尺のための Apple Developer + castLabs EVS 署名）と、
-`specs/acceptance-backlog.md` および [NEXT-ITERATION.md](./NEXT-ITERATION.md)
-で追跡している手動受け入れ項目です。
+アップデート）も着地しました。Spotify Premium の
+フル尺再生は既知の制限で、今後も対応しません。手動確認の項目は
+`specs/acceptance-backlog.md` で追跡しています。
 
 ---
 
@@ -374,10 +367,9 @@ npm run test:ci         # CI が実行する全内容：スイート + すべて
 - **Spotify** —— 「登录」をクリック、OAuth PKCE フロー。いいね読み取り +
   ♥ 書き戻し（`PUT /v1/me/tracks`）は Premium 不要。フル尺再生も castLabs
   Electron fork 上の Web Playback SDK でエンドツーエンド接続済み（Premium
-  必須）—— 現状は**本番 Widevine license サーバー（HTTP 500）でブロック**：
-  fork の無料ビルドは dev VMP 署名で、Spotify 本番サーバーが拒否します。
-  修正 = **Apple Developer Account（$99/年）+ castLabs EVS（無料）VMP 署名**、
-  [NEXT-ITERATION.md §0](./NEXT-ITERATION.md) 参照。
+  必須）ですが、**現在は動作しません**：fork の無料ビルドは dev VMP 署名で、
+  Spotify の本番 license サーバーが拒否します（HTTP 500）。Spotify を接続する
+  前に[個人利用と免責事項](#個人利用と免責事項)をお読みください。
 
 ---
 
@@ -441,15 +433,14 @@ cd packages/electron && CSC_IDENTITY_AUTO_DISCOVERY=false npm run pack
 
 **残りの項目**
 
-1. **Apple Developer + castLabs EVS 署名** —— 唯一のハードブロッカー。
-   Spotify Premium フル尺（現状 Widevine license 500）と macOS の
-   code-sign / notarize を解禁します。外部の有料事項であり、エンジニアリング
-   作業ではありません。
+1. **UI の再設計** —— 進行中。再生・照合・レコメンドのロジックは残します。
 2. **手動受け入れバックログ** —— `specs/acceptance-backlog.md` で
    `@manual` / `@blocked` / `@deferred` に分類して追跡。
-3. **`--text-dim` の決定 + ビジュアル書き戻し** —— Figma 0.55（WCAG AA）対
-   コード 0.4。ビジュアルトークンの書き戻しはこの判断待ち
-   （NEXT-ITERATION.md 参照）。
+
+**予定なし**
+
+- Spotify Premium のフル尺再生と、それに必要な署名作業
+- 新しいプラットフォーム、特定プラットフォーム向けの新機能
 
 **最近出荷済み**（かつてこのリストにあり、現在は master にマージ済み）
 
@@ -471,6 +462,27 @@ cd packages/electron && CSC_IDENTITY_AUTO_DISCOVERY=false npm run pack
 
 ---
 
+## 個人利用と免責事項
+
+Maestro は、自分のマシンと自分のアカウントで、個人が非商用で使うことを想定して
+います。各サービスの規約と現地の法律は、利用者自身の責任で守ってください。
+
+- **提携関係なし。** 独立したプロジェクトであり、NetEase Cloud Music、QQ Music、
+  Spotify、Deezer、DeepSeek と提携しておらず、承認も受けていません。名称、ロゴ、
+  コンテンツは各所有者に帰属します。
+- **非公式インターフェース。** NetEase Cloud Music と QQ Music には、非公開の Web
+  インターフェースでアクセスします。いつでも動かなくなる可能性があり、利用が規約
+  違反になったり、アカウントに影響が出たりするおそれがあります。
+- **Spotify。** 自分で登録した client ID を設定するまで無効です。Spotify の
+  [Developer Policy](https://developer.spotify.com/policy)（2027 年 1 月 7 日発効版）
+  は、他サービスのストリームやコンテンツとの統合も、Spotify コンテンツを AI
+  モデルに取り込むことも認めていません。Maestro の統合ライブラリ、クロスプラット
+  フォーム再生、DeepSeek レコメンドは、その両方に該当します。ポリシーを守る場合は
+  Spotify を接続しないでください。
+- **無保証。** 本ソフトウェアは現状のまま提供されます。
+
+---
+
 ## プライバシーとセキュリティ
 
 これは**ローカルファーストの個人用ツール**です。プラットフォームの cookie
@@ -484,4 +496,6 @@ DeepSeek API キー、統合ライブラリは、あなた自身のマシン上�
 
 ## ライセンス
 
-MIT
+[MIT](./LICENSE)。対象は本リポジトリ自身のコードのみで、各サービスのコンテンツ、
+名称、ロゴは含みません。移植したコードは
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) に記載しています。

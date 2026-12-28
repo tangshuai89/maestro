@@ -8,11 +8,10 @@ name: Coverage Report (仓库健康度)
 #     自相矛盾的数字（实测：某个测试文件跑不起来时，reco.service.ts 的覆盖率
 #     从 80.27% 塌成 32.88%，看着像天大的覆盖洞，其实只是那次测试没跑成）。
 #
-# 所以：PR 的门禁在 test.yml（快，8 分钟），覆盖率在这里**每日定时**跑一次，
-# 顺便守住 ≥60% 这条底线 —— 和 token-drift.yml 同一个模式（schedule + 手动）。
+# 所以：≥60% 底线由 test.yml 在每次 push 到 master 时守（和测试同一次执行）。
+# 本 workflow 只留手动触发，用来单独重跑一份完整报告。
+# 2026-12-28 去掉每日定时：代码没变时，它每天在同一个提交上重复跑。
 on:
-  schedule:
-    - cron: '30 1 * * *' # 每天 01:30 UTC = 09:30 Asia/Shanghai
   workflow_dispatch:
 
 jobs:

@@ -315,7 +315,7 @@ file_variables scope 的 token 复验；原型连线为平台限制需 UI 手动
 - **三级判定**：FAIL（真漂移）/ WARN（遮蔽、代码独有，不阻断）/ OK。豁免要写进
   `scripts/token-drift-allowlist.json` 且**必须带 reason**。
 - **CI**：离线腿接进 `npm run test:ci`（每次 push/PR，无 secret）；实时腿在
-  `.github/workflows/token-drift.yml`（每日 09:00 SGT + 手动），无 `FIGMA_TOKEN` 时跳过而非失败。
+  `.github/workflows/token-drift.yml`（仅手动触发，2026-12-28 起不再定时），无 `FIGMA_TOKEN` 时跳过而非失败。
 - **实时拉取不用等 PAT**：本次通过 Figma MCP `use_figma` 只读段（OAuth）直接取到 52 个变量 +
   渲染后的 SCSS；该段已固化为 `scripts/figma-tokens-dump-seg.js`，并配 mock 冒烟
   `figma-v4-smoke-tokens-seg.mjs`（断言渲染结果与仓库生成物逐字节一致）。
