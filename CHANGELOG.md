@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **补上 MIT `LICENSE` 和第三方署名**（2026-12-28）
+
+  README 和 `package.json` 早已写明 MIT，这次补齐协议文件。`THIRD_PARTY_NOTICES.md`
+  列出移植或拷贝进仓库的代码：`qq-crypto.ts` 的来源，以及 shadcn/ui 组件。
+
 - **弹窗视觉基线 + 对比度门禁**（2026-12-04）
 
   7 个 shadcn 弹窗各有基线了，且在浏览器里做 WCAG AA 对比度扫描——11 月那批

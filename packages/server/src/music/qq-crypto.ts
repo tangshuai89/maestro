@@ -10,7 +10,10 @@ import { createHash, createCipheriv, randomBytes } from 'crypto';
  *
  * ⚠️ 这些 key / zzcSign 索引是从 QQ 音乐 web 客户端逆向来的（同 GetVkey 一样
  * 属于社区逆向，无官方文档），QQ 改版时可能失效——失效表现为写接口报错，
- * 到时主要看这里的常量。参考实现：tlyanyu/multiPlatformMusicApi。
+ * 到时主要看这里的常量。
+ *
+ * 移植自 tlyanyu/multiPlatformMusicApi 的 platforms/qqmusic/util/crypto.js（MIT），
+ * 署名见仓库根目录 THIRD_PARTY_NOTICES.md。
  */
 
 // ag-1 请求加密 key（AES-128-GCM，16B）

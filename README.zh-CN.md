@@ -457,4 +457,5 @@ Spotify refresh token）、会话、你的 DeepSeek API Key、以及统一库，
 
 ## 许可证
 
-MIT
+[MIT](./LICENSE)。只覆盖本仓库自己的代码，不包括各平台的内容、名称和标志。移植的
+第三方代码见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。

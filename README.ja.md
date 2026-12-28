@@ -496,4 +496,6 @@ DeepSeek API キー、統合ライブラリは、あなた自身のマシン上�
 
 ## ライセンス
 
-MIT
+[MIT](./LICENSE)。対象は本リポジトリ自身のコードのみで、各サービスのコンテンツ、
+名称、ロゴは含みません。移植したコードは
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) に記載しています。

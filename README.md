@@ -497,4 +497,6 @@ none. Treat `.storage/` like a password file.
 
 ## License
 
-MIT
+[MIT](./LICENSE). It covers this repository's own code, not the streaming services'
+content, names or logos. Ported code is listed in
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
