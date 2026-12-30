@@ -40,3 +40,6 @@ scripts/figma-collect-plugin/code.js
 # 会报「插件产物与规格不同步」。⇒ 生成物一律不格式化；
 # 要改逻辑请改 scripts/figma-node-plugin/plugin.src.js 后重新生成。
 scripts/figma-node-plugin/code.js
+# 设计管线生成物（design:build:css 的输出）——必须与生成器输出**逐字节**一致，
+# 否则 `npm run design:check` 会报「与源不一致」。prettier 重排 JSON/TS 直接改挂。
+design/generated/

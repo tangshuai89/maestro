@@ -1,0 +1,1636 @@
+{
+  "version": 1,
+  "tokens": [
+    {
+      "id": "color.page",
+      "type": "color",
+      "cssVars": [
+        "--page"
+      ],
+      "figmaVariable": "Maestro/color/page",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "color.ink",
+      "type": "color",
+      "cssVars": [
+        "--ink"
+      ],
+      "figmaVariable": "Maestro/color/ink",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "color.ink2",
+      "type": "color",
+      "cssVars": [
+        "--ink2"
+      ],
+      "figmaVariable": "Maestro/color/ink2",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "color.rule",
+      "type": "color",
+      "cssVars": [
+        "--rule"
+      ],
+      "figmaVariable": "Maestro/color/rule",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "color.accent",
+      "type": "color",
+      "cssVars": [
+        "--accent"
+      ],
+      "figmaVariable": "Maestro/color/accent",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "color.accent-text",
+      "type": "color",
+      "cssVars": [
+        "--accent-text"
+      ],
+      "figmaVariable": "Maestro/color/accent-text",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "color.on-accent",
+      "type": "color",
+      "cssVars": [
+        "--on-accent"
+      ],
+      "figmaVariable": "Maestro/color/on-accent",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "font.serif",
+      "type": "fontFamily",
+      "cssVars": [
+        "--serif"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": null
+    },
+    {
+      "id": "font.serif-ja",
+      "type": "fontFamily",
+      "cssVars": [
+        "--serif-ja"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": null
+    },
+    {
+      "id": "font.sans-ko",
+      "type": "fontFamily",
+      "cssVars": [
+        "--sans-ko"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": null
+    },
+    {
+      "id": "font.sans",
+      "type": "fontFamily",
+      "cssVars": [
+        "--sans"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": null
+    },
+    {
+      "id": "font.wordmark",
+      "type": "fontFamily",
+      "cssVars": [
+        "--wordmark"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": null
+    },
+    {
+      "id": "type.note",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-note",
+        "--lh-note"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/note"
+    },
+    {
+      "id": "type.ui",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-ui",
+        "--lh-ui"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/ui"
+    },
+    {
+      "id": "type.row",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-row",
+        "--lh-row"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/row"
+    },
+    {
+      "id": "type.sub",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-sub",
+        "--lh-sub"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/sub"
+    },
+    {
+      "id": "type.lead",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-lead",
+        "--lh-lead"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/lead"
+    },
+    {
+      "id": "type.big",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-big",
+        "--lh-big"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/big"
+    },
+    {
+      "id": "type.page",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-page",
+        "--lh-page"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/page"
+    },
+    {
+      "id": "type.lyric",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-lyric",
+        "--lh-lyric"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/lyric"
+    },
+    {
+      "id": "type.now",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-now",
+        "--lh-now"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/now"
+    },
+    {
+      "id": "type.title",
+      "type": "textStyle",
+      "cssVars": [
+        "--fs-title",
+        "--lh-title"
+      ],
+      "figmaVariable": null,
+      "figmaTextStyle": "Maestro/Type/title"
+    },
+    {
+      "id": "space.1",
+      "type": "dimension",
+      "cssVars": [
+        "--space-1"
+      ],
+      "figmaVariable": "Maestro/space/1",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.2",
+      "type": "dimension",
+      "cssVars": [
+        "--space-2"
+      ],
+      "figmaVariable": "Maestro/space/2",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.3",
+      "type": "dimension",
+      "cssVars": [
+        "--space-3"
+      ],
+      "figmaVariable": "Maestro/space/3",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.4",
+      "type": "dimension",
+      "cssVars": [
+        "--space-4"
+      ],
+      "figmaVariable": "Maestro/space/4",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.5",
+      "type": "dimension",
+      "cssVars": [
+        "--space-5"
+      ],
+      "figmaVariable": "Maestro/space/5",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.6",
+      "type": "dimension",
+      "cssVars": [
+        "--space-6"
+      ],
+      "figmaVariable": "Maestro/space/6",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.7",
+      "type": "dimension",
+      "cssVars": [
+        "--space-7"
+      ],
+      "figmaVariable": "Maestro/space/7",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.8",
+      "type": "dimension",
+      "cssVars": [
+        "--space-8"
+      ],
+      "figmaVariable": "Maestro/space/8",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.10",
+      "type": "dimension",
+      "cssVars": [
+        "--space-10"
+      ],
+      "figmaVariable": "Maestro/space/10",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.12",
+      "type": "dimension",
+      "cssVars": [
+        "--space-12"
+      ],
+      "figmaVariable": "Maestro/space/12",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.14",
+      "type": "dimension",
+      "cssVars": [
+        "--space-14"
+      ],
+      "figmaVariable": "Maestro/space/14",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.gap-left",
+      "type": "dimension",
+      "cssVars": [
+        "--space-gap-left"
+      ],
+      "figmaVariable": "Maestro/space/gap-left",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.gap-right",
+      "type": "dimension",
+      "cssVars": [
+        "--space-gap-right"
+      ],
+      "figmaVariable": "Maestro/space/gap-right",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "space.pad",
+      "type": "dimension",
+      "cssVars": [
+        "--space-pad"
+      ],
+      "figmaVariable": "Maestro/space/pad",
+      "figmaTextStyle": null
+    },
+    {
+      "id": "radius.focus",
+      "type": "dimension",
+      "cssVars": [
+        "--radius-focus"
+      ],
+      "figmaVariable": "Maestro/radius/focus",
+      "figmaTextStyle": null
+    }
+  ],
+  "components": [
+    {
+      "id": "now-page",
+      "title": "左页",
+      "code": "packages/renderer/src/ds/layout/NowPage.tsx",
+      "figma": "NowPage",
+      "variants": {
+        "layout": [
+          "open",
+          "sheet"
+        ]
+      }
+    },
+    {
+      "id": "nav",
+      "title": "导航",
+      "code": "packages/renderer/src/ds/layout/Nav.tsx",
+      "figma": "Nav",
+      "variants": {}
+    },
+    {
+      "id": "sheet",
+      "title": "盖上来的纸",
+      "code": "packages/renderer/src/ds/layout/Sheet.tsx",
+      "figma": "Sheet",
+      "variants": {}
+    },
+    {
+      "id": "sheet-head",
+      "title": "页头",
+      "code": "packages/renderer/src/ds/layout/SheetHead.tsx",
+      "figma": "SheetHead",
+      "variants": {
+        "kind": [
+          "title",
+          "input"
+        ]
+      }
+    },
+    {
+      "id": "bar",
+      "title": "底栏",
+      "code": "packages/renderer/src/ds/player/Bar.tsx",
+      "figma": "Bar",
+      "variants": {}
+    },
+    {
+      "id": "seek",
+      "title": "进度线",
+      "code": "packages/renderer/src/ds/player/Seek.tsx",
+      "figma": "Seek",
+      "variants": {}
+    },
+    {
+      "id": "cover",
+      "title": "封面",
+      "code": "packages/renderer/src/ds/player/Cover.tsx",
+      "figma": "Cover",
+      "variants": {
+        "source": [
+          "art",
+          "sleeve"
+        ]
+      }
+    },
+    {
+      "id": "song-title",
+      "title": "歌名",
+      "code": "packages/renderer/src/ds/player/SongTitle.tsx",
+      "figma": "SongTitle",
+      "variants": {}
+    },
+    {
+      "id": "caption",
+      "title": "封面下面那句话",
+      "code": "packages/renderer/src/ds/player/Caption.tsx",
+      "figma": "Caption",
+      "variants": {
+        "state": [
+          "playing",
+          "trial",
+          "loading",
+          "failed"
+        ]
+      }
+    },
+    {
+      "id": "play-button",
+      "title": "播放键",
+      "code": "packages/renderer/src/ds/player/PlayButton.tsx",
+      "figma": "PlayButton",
+      "variants": {
+        "state": [
+          "play",
+          "pause",
+          "loading"
+        ]
+      }
+    },
+    {
+      "id": "volume",
+      "title": "音量",
+      "code": "packages/renderer/src/ds/player/Volume.tsx",
+      "figma": "Volume",
+      "variants": {
+        "size": [
+          "bar",
+          "long"
+        ]
+      }
+    },
+    {
+      "id": "next-up",
+      "title": "接下来",
+      "code": "packages/renderer/src/ds/player/NextUp.tsx",
+      "figma": "NextUp",
+      "variants": {
+        "source": [
+          "queue",
+          "reco",
+          "radio"
+        ]
+      }
+    },
+    {
+      "id": "lyrics",
+      "title": "歌词",
+      "code": "packages/renderer/src/ds/lyrics/Lyrics.tsx",
+      "figma": "Lyrics",
+      "variants": {
+        "state": [
+          "synced",
+          "unsynced",
+          "none",
+          "loading",
+          "dimmed"
+        ]
+      }
+    },
+    {
+      "id": "lyric-line",
+      "title": "一句歌词",
+      "code": "packages/renderer/src/ds/lyrics/LyricLine.tsx",
+      "figma": "LyricLine",
+      "variants": {
+        "tone": [
+          "normal",
+          "current",
+          "hover"
+        ]
+      }
+    },
+    {
+      "id": "button",
+      "title": "按钮",
+      "code": "packages/renderer/src/ds/ui/Button.tsx",
+      "figma": "Button",
+      "variants": {
+        "tone": [
+          "solid",
+          "link",
+          "text",
+          "icon"
+        ]
+      }
+    },
+    {
+      "id": "heart",
+      "title": "红心",
+      "code": "packages/renderer/src/ds/ui/Heart.tsx",
+      "figma": "Heart",
+      "variants": {
+        "on": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "tabs",
+      "title": "一排选项",
+      "code": "packages/renderer/src/ds/ui/Tabs.tsx",
+      "figma": "Tabs",
+      "variants": {
+        "tone": [
+          "plain",
+          "under"
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "title": "输入框",
+      "code": "packages/renderer/src/ds/ui/Field.tsx",
+      "figma": "Field",
+      "variants": {
+        "size": [
+          "normal",
+          "small"
+        ]
+      }
+    },
+    {
+      "id": "menu",
+      "title": "小菜单",
+      "code": "packages/renderer/src/ds/ui/Menu.tsx",
+      "figma": "Menu",
+      "variants": {}
+    },
+    {
+      "id": "notice",
+      "title": "一句提醒",
+      "code": "packages/renderer/src/ds/ui/Notice.tsx",
+      "figma": "Notice",
+      "variants": {}
+    },
+    {
+      "id": "empty",
+      "title": "没有内容",
+      "code": "packages/renderer/src/ds/ui/Empty.tsx",
+      "figma": "Empty",
+      "variants": {
+        "state": [
+          "empty",
+          "waiting"
+        ]
+      }
+    },
+    {
+      "id": "track-row",
+      "title": "列表行",
+      "code": "packages/renderer/src/ds/list/TrackRow.tsx",
+      "figma": "TrackRow",
+      "variants": {
+        "state": [
+          "default",
+          "hover",
+          "playing",
+          "stopped",
+          "dead",
+          "loading"
+        ]
+      }
+    },
+    {
+      "id": "track-versions",
+      "title": "一首歌的几个版本",
+      "code": "packages/renderer/src/ds/list/TrackVersions.tsx",
+      "figma": "TrackVersions",
+      "variants": {}
+    },
+    {
+      "id": "cover-band",
+      "title": "一排封面",
+      "code": "packages/renderer/src/ds/list/CoverBand.tsx",
+      "figma": "CoverBand",
+      "variants": {}
+    },
+    {
+      "id": "playlist-row",
+      "title": "歌单行",
+      "code": "packages/renderer/src/ds/list/PlaylistRow.tsx",
+      "figma": "PlaylistRow",
+      "variants": {
+        "state": [
+          "default",
+          "new"
+        ]
+      }
+    },
+    {
+      "id": "start-row",
+      "title": "开始的办法",
+      "code": "packages/renderer/src/ds/list/StartRow.tsx",
+      "figma": "StartRow",
+      "variants": {}
+    },
+    {
+      "id": "radio-row",
+      "title": "电台行",
+      "code": "packages/renderer/src/ds/list/RadioRow.tsx",
+      "figma": "RadioRow",
+      "variants": {
+        "on": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "album-tile",
+      "title": "专辑",
+      "code": "packages/renderer/src/ds/list/AlbumTile.tsx",
+      "figma": "AlbumTile",
+      "variants": {
+        "size": [
+          "small",
+          "big"
+        ]
+      }
+    },
+    {
+      "id": "spread",
+      "title": "整块上色的一段",
+      "code": "packages/renderer/src/ds/list/Spread.tsx",
+      "figma": "Spread",
+      "variants": {
+        "kind": [
+          "album",
+          "lead"
+        ]
+      }
+    },
+    {
+      "id": "settings-nav",
+      "title": "设置分类",
+      "code": "packages/renderer/src/ds/settings/SettingsNav.tsx",
+      "figma": "SettingsNav",
+      "variants": {}
+    },
+    {
+      "id": "settings-row",
+      "title": "设置行",
+      "code": "packages/renderer/src/ds/settings/SettingsRow.tsx",
+      "figma": "SettingsRow",
+      "variants": {
+        "size": [
+          "normal",
+          "big"
+        ],
+        "state": [
+          "default",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "id": "equalizer",
+      "title": "均衡器",
+      "code": "packages/renderer/src/ds/settings/Equalizer.tsx",
+      "figma": "Equalizer",
+      "variants": {}
+    },
+    {
+      "id": "mini-window",
+      "title": "迷你窗口",
+      "code": "packages/renderer/src/ds/windows/MiniWindow.tsx",
+      "figma": "MiniWindow",
+      "variants": {
+        "layout": [
+          "wide",
+          "tall"
+        ]
+      }
+    },
+    {
+      "id": "desktop-lyrics",
+      "title": "桌面歌词",
+      "code": "packages/renderer/src/ds/windows/DesktopLyrics.tsx",
+      "figma": "DesktopLyrics",
+      "variants": {
+        "tone": [
+          "light",
+          "dark",
+          "cyan",
+          "amber"
+        ],
+        "panel": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "lyric-poster",
+      "title": "歌词图片",
+      "code": "packages/renderer/src/ds/windows/LyricPoster.tsx",
+      "figma": "LyricPoster",
+      "variants": {
+        "range": [
+          "line",
+          "whole"
+        ]
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "player",
+      "group": "播放页",
+      "title": "有队列",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=&song=3&theme=light",
+      "figmaFrame": "player · Light · 1440×900"
+    },
+    {
+      "id": "player-reason",
+      "group": "播放页",
+      "title": "队列来自推荐，下一首带理由",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=reason&song=8&theme=light",
+      "figmaFrame": "player-reason · Light · 1440×900"
+    },
+    {
+      "id": "player-radio",
+      "group": "播放页",
+      "title": "没有队列，听电台",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=radio&song=2&theme=light",
+      "figmaFrame": "player-radio · Light · 1440×900"
+    },
+    {
+      "id": "player-night",
+      "group": "播放页",
+      "title": "系统是深色时",
+      "theme": "dark",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=&song=0&theme=dark",
+      "figmaFrame": "player-night · Dark · 1440×900"
+    },
+    {
+      "id": "player-nocover",
+      "group": "播放页",
+      "title": "没有封面",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=nocover&song=1&theme=light",
+      "figmaFrame": "player-nocover · Light · 1440×900"
+    },
+    {
+      "id": "player-nolyrics",
+      "group": "播放页",
+      "title": "没有歌词",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=nolyrics&song=7&theme=light",
+      "figmaFrame": "player-nolyrics · Light · 1440×900"
+    },
+    {
+      "id": "player-unsynced",
+      "group": "播放页",
+      "title": "歌词不跟着歌走",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=unsynced&song=5&theme=light",
+      "figmaFrame": "player-unsynced · Light · 1440×900"
+    },
+    {
+      "id": "player-trial",
+      "group": "播放页",
+      "title": "只有 30 秒试听",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=trial&song=6&theme=light",
+      "figmaFrame": "player-trial · Light · 1440×900"
+    },
+    {
+      "id": "player-loading",
+      "group": "播放页",
+      "title": "加载中",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=loading&song=4&theme=light",
+      "figmaFrame": "player-loading · Light · 1440×900"
+    },
+    {
+      "id": "player-failed",
+      "group": "播放页",
+      "title": "放不了",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=failed&song=2&theme=light",
+      "figmaFrame": "player-failed · Light · 1440×900"
+    },
+    {
+      "id": "player-quality",
+      "group": "播放页",
+      "title": "换音质",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=quality&song=2&theme=light",
+      "figmaFrame": "player-quality · Light · 1440×900"
+    },
+    {
+      "id": "player-line",
+      "group": "播放页",
+      "title": "鼠标移到一句歌词上",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=player&sub=line&song=3&theme=light",
+      "figmaFrame": "player-line · Light · 1440×900"
+    },
+    {
+      "id": "poster",
+      "group": "播放页",
+      "title": "歌词存成图片",
+      "theme": "light",
+      "size": [
+        1440,
+        1010
+      ],
+      "mock": "mock/poster.html#view=&sub=&song=3&theme=light",
+      "figmaFrame": "poster · Light · 1440×1010"
+    },
+    {
+      "id": "idle",
+      "group": "播放页",
+      "title": "没有在放的歌",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=idle&sub=&song=0&theme=light",
+      "figmaFrame": "idle · Light · 1440×900"
+    },
+    {
+      "id": "library",
+      "group": "红心库",
+      "title": "全部",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=&song=3&theme=light",
+      "figmaFrame": "library · Light · 1440×900"
+    },
+    {
+      "id": "library-night",
+      "group": "红心库",
+      "title": "系统是深色时",
+      "theme": "dark",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=&song=2&theme=dark",
+      "figmaFrame": "library-night · Dark · 1440×900"
+    },
+    {
+      "id": "library-versions",
+      "group": "红心库",
+      "title": "展开一首歌的几个版本",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=versions&song=0&theme=light",
+      "figmaFrame": "library-versions · Light · 1440×900"
+    },
+    {
+      "id": "library-add",
+      "group": "红心库",
+      "title": "加进歌单",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=add&song=6&theme=light",
+      "figmaFrame": "library-add · Light · 1440×900"
+    },
+    {
+      "id": "library-importing",
+      "group": "红心库",
+      "title": "正在导入",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=importing&song=3&theme=light",
+      "figmaFrame": "library-importing · Light · 1440×900"
+    },
+    {
+      "id": "library-partial",
+      "group": "红心库",
+      "title": "有一个平台没导进来",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=partial&song=3&theme=light",
+      "figmaFrame": "library-partial · Light · 1440×900"
+    },
+    {
+      "id": "library-empty",
+      "group": "红心库",
+      "title": "还没有歌",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=empty&song=8&theme=light",
+      "figmaFrame": "library-empty · Light · 1440×900"
+    },
+    {
+      "id": "library-failed",
+      "group": "红心库",
+      "title": "翻别的页时，歌放不了",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=library&sub=failed&song=2&theme=light",
+      "figmaFrame": "library-failed · Light · 1440×900"
+    },
+    {
+      "id": "playlists",
+      "group": "歌单",
+      "title": "全部歌单",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=playlists&sub=&song=3&theme=light",
+      "figmaFrame": "playlists · Light · 1440×900"
+    },
+    {
+      "id": "playlist",
+      "group": "歌单",
+      "title": "一张歌单",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=playlists&sub=one&song=3&theme=light",
+      "figmaFrame": "playlist · Light · 1440×900"
+    },
+    {
+      "id": "playlist-new",
+      "group": "歌单",
+      "title": "新建一张",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=playlists&sub=new&song=6&theme=light",
+      "figmaFrame": "playlist-new · Light · 1440×900"
+    },
+    {
+      "id": "playlist-delete",
+      "group": "歌单",
+      "title": "删之前先问一句",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=playlists&sub=delete&song=3&theme=light",
+      "figmaFrame": "playlist-delete · Light · 1440×900"
+    },
+    {
+      "id": "playlist-import",
+      "group": "歌单",
+      "title": "从平台导入",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=playlists&sub=import&song=7&theme=light",
+      "figmaFrame": "playlist-import · Light · 1440×900"
+    },
+    {
+      "id": "playlist-import-read",
+      "group": "歌单",
+      "title": "读到了一张歌单",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=playlists&sub=read&song=7&theme=light",
+      "figmaFrame": "playlist-import-read · Light · 1440×900"
+    },
+    {
+      "id": "search",
+      "group": "搜索",
+      "title": "歌曲",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=search&sub=&song=1&theme=light",
+      "figmaFrame": "search · Light · 1440×900"
+    },
+    {
+      "id": "search-albums",
+      "group": "搜索",
+      "title": "专辑，展开一张",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=search&sub=albums&song=2&theme=light",
+      "figmaFrame": "search-albums · Light · 1440×900"
+    },
+    {
+      "id": "search-idle",
+      "group": "搜索",
+      "title": "还没输入",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=search&sub=idle&song=6&theme=light",
+      "figmaFrame": "search-idle · Light · 1440×900"
+    },
+    {
+      "id": "search-busy",
+      "group": "搜索",
+      "title": "正在搜",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=search&sub=busy&song=1&theme=light",
+      "figmaFrame": "search-busy · Light · 1440×900"
+    },
+    {
+      "id": "search-partial",
+      "group": "搜索",
+      "title": "有一个平台没搜到",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=search&sub=partial&song=1&theme=light",
+      "figmaFrame": "search-partial · Light · 1440×900"
+    },
+    {
+      "id": "search-none",
+      "group": "搜索",
+      "title": "没有结果",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=search&sub=none&song=4&theme=light",
+      "figmaFrame": "search-none · Light · 1440×900"
+    },
+    {
+      "id": "reco",
+      "group": "推荐",
+      "title": "说一句想听什么",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=reco&sub=&song=3&theme=light",
+      "figmaFrame": "reco · Light · 1440×900"
+    },
+    {
+      "id": "reco-running",
+      "group": "推荐",
+      "title": "正在挑",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=reco&sub=running&song=3&theme=light",
+      "figmaFrame": "reco-running · Light · 1440×900"
+    },
+    {
+      "id": "reco-result",
+      "group": "推荐",
+      "title": "挑好了",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=reco&sub=result&song=3&theme=light",
+      "figmaFrame": "reco-result · Light · 1440×900"
+    },
+    {
+      "id": "reco-nokey",
+      "group": "推荐",
+      "title": "还没填 key",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=reco&sub=nokey&song=1&theme=light",
+      "figmaFrame": "reco-nokey · Light · 1440×900"
+    },
+    {
+      "id": "queue",
+      "group": "队列",
+      "title": "接下来",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=queue&sub=&song=2&theme=light",
+      "figmaFrame": "queue · Light · 1440×900"
+    },
+    {
+      "id": "queue-radio",
+      "group": "队列",
+      "title": "没有队列",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=queue&sub=radio&song=6&theme=light",
+      "figmaFrame": "queue-radio · Light · 1440×900"
+    },
+    {
+      "id": "queue-history",
+      "group": "队列",
+      "title": "放过的",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=queue&sub=history&song=0&theme=light",
+      "figmaFrame": "queue-history · Light · 1440×900"
+    },
+    {
+      "id": "set-accounts",
+      "group": "设置",
+      "title": "平台账号",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=&song=7&theme=light",
+      "figmaFrame": "set-accounts · Light · 1440×900"
+    },
+    {
+      "id": "set-login",
+      "group": "设置",
+      "title": "正在登录",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=accounts-wait&song=7&theme=light",
+      "figmaFrame": "set-login · Light · 1440×900"
+    },
+    {
+      "id": "set-login-failed",
+      "group": "设置",
+      "title": "登录没成功",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=accounts-fail&song=7&theme=light",
+      "figmaFrame": "set-login-failed · Light · 1440×900"
+    },
+    {
+      "id": "set-spotify-id",
+      "group": "设置",
+      "title": "第一次登录 Spotify",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=accounts-id&song=7&theme=light",
+      "figmaFrame": "set-spotify-id · Light · 1440×900"
+    },
+    {
+      "id": "set-order",
+      "group": "设置",
+      "title": "播放顺序",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=order&song=7&theme=light",
+      "figmaFrame": "set-order · Light · 1440×900"
+    },
+    {
+      "id": "set-sound",
+      "group": "设置",
+      "title": "声音",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=sound&song=1&theme=light",
+      "figmaFrame": "set-sound · Light · 1440×900"
+    },
+    {
+      "id": "set-sound-night",
+      "group": "设置",
+      "title": "声音，系统是深色时",
+      "theme": "dark",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=sound&song=5&theme=dark",
+      "figmaFrame": "set-sound-night · Dark · 1440×900"
+    },
+    {
+      "id": "set-reco",
+      "group": "设置",
+      "title": "推荐",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=reco&song=7&theme=light",
+      "figmaFrame": "set-reco · Light · 1440×900"
+    },
+    {
+      "id": "set-library",
+      "group": "设置",
+      "title": "红心库",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=library&song=7&theme=light",
+      "figmaFrame": "set-library · Light · 1440×900"
+    },
+    {
+      "id": "set-library-ask",
+      "group": "设置",
+      "title": "清空之前先问一句",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=library-ask&song=7&theme=light",
+      "figmaFrame": "set-library-ask · Light · 1440×900"
+    },
+    {
+      "id": "set-backup",
+      "group": "设置",
+      "title": "备份",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=backup&song=7&theme=light",
+      "figmaFrame": "set-backup · Light · 1440×900"
+    },
+    {
+      "id": "set-backup-done",
+      "group": "设置",
+      "title": "备份导进来了",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=backup-done&song=7&theme=light",
+      "figmaFrame": "set-backup-done · Light · 1440×900"
+    },
+    {
+      "id": "set-keys",
+      "group": "设置",
+      "title": "快捷键",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=keys&song=7&theme=light",
+      "figmaFrame": "set-keys · Light · 1440×900"
+    },
+    {
+      "id": "set-about",
+      "group": "设置",
+      "title": "关于",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=about&song=7&theme=light",
+      "figmaFrame": "set-about · Light · 1440×900"
+    },
+    {
+      "id": "set-update",
+      "group": "设置",
+      "title": "有新版本",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=settings&sub=about-update&song=7&theme=light",
+      "figmaFrame": "set-update · Light · 1440×900"
+    },
+    {
+      "id": "welcome",
+      "group": "第一次打开",
+      "title": "还没登录",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=welcome&sub=&song=0&theme=light",
+      "figmaFrame": "welcome · Light · 1440×900"
+    },
+    {
+      "id": "welcome-ready",
+      "group": "第一次打开",
+      "title": "登录了两个平台",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=welcome&sub=ready&song=0&theme=light",
+      "figmaFrame": "welcome-ready · Light · 1440×900"
+    },
+    {
+      "id": "welcome-spotify",
+      "group": "第一次打开",
+      "title": "第一次登录 Spotify",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=welcome&sub=spotify&song=0&theme=light",
+      "figmaFrame": "welcome-spotify · Light · 1440×900"
+    },
+    {
+      "id": "welcome-night",
+      "group": "第一次打开",
+      "title": "系统是深色时",
+      "theme": "dark",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/index.html#view=welcome&sub=&song=0&theme=dark",
+      "figmaFrame": "welcome-night · Dark · 1440×900"
+    },
+    {
+      "id": "mini",
+      "group": "小窗口",
+      "title": "迷你窗口和桌面歌词",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/windows.html#view=&sub=&song=3&theme=light",
+      "figmaFrame": "mini · Light · 1440×900"
+    },
+    {
+      "id": "mini-2",
+      "group": "小窗口",
+      "title": "换一首歌",
+      "theme": "light",
+      "size": [
+        1440,
+        900
+      ],
+      "mock": "mock/windows.html#view=&sub=&song=2&theme=light",
+      "figmaFrame": "mini-2 · Light · 1440×900"
+    },
+    {
+      "id": "size-960-player",
+      "group": "窗口大小",
+      "title": "960×640 播放页",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=player&sub=&song=1&theme=light",
+      "figmaFrame": "size-960-player · Light · 960×640"
+    },
+    {
+      "id": "size-960-reason",
+      "group": "窗口大小",
+      "title": "960×640 带推荐理由",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=player&sub=reason&song=2&theme=light",
+      "figmaFrame": "size-960-reason · Light · 960×640"
+    },
+    {
+      "id": "size-960-failed",
+      "group": "窗口大小",
+      "title": "960×640 放不了",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=player&sub=failed&song=1&theme=light",
+      "figmaFrame": "size-960-failed · Light · 960×640"
+    },
+    {
+      "id": "size-960-library",
+      "group": "窗口大小",
+      "title": "960×640 红心库",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=library&sub=&song=3&theme=light",
+      "figmaFrame": "size-960-library · Light · 960×640"
+    },
+    {
+      "id": "size-960-library-failed",
+      "group": "窗口大小",
+      "title": "960×640 翻别的页时，歌放不了",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=library&sub=failed&song=2&theme=light",
+      "figmaFrame": "size-960-library-failed · Light · 960×640"
+    },
+    {
+      "id": "size-960-reco",
+      "group": "窗口大小",
+      "title": "960×640 推荐结果",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=reco&sub=result&song=3&theme=light",
+      "figmaFrame": "size-960-reco · Light · 960×640"
+    },
+    {
+      "id": "size-960-albums",
+      "group": "窗口大小",
+      "title": "960×640 专辑",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=search&sub=albums&song=2&theme=light",
+      "figmaFrame": "size-960-albums · Light · 960×640"
+    },
+    {
+      "id": "size-960-sound",
+      "group": "窗口大小",
+      "title": "960×640 声音",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=settings&sub=sound&song=1&theme=light",
+      "figmaFrame": "size-960-sound · Light · 960×640"
+    },
+    {
+      "id": "size-960-welcome",
+      "group": "窗口大小",
+      "title": "960×640 第一次打开",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=welcome&sub=ready&song=0&theme=light",
+      "figmaFrame": "size-960-welcome · Light · 960×640"
+    },
+    {
+      "id": "size-960-spotify",
+      "group": "窗口大小",
+      "title": "960×640 第一次登录 Spotify",
+      "theme": "light",
+      "size": [
+        960,
+        640
+      ],
+      "mock": "mock/index.html#view=welcome&sub=spotify&song=0&theme=light",
+      "figmaFrame": "size-960-spotify · Light · 960×640"
+    },
+    {
+      "id": "size-1200-player",
+      "group": "窗口大小",
+      "title": "1200×800 播放页",
+      "theme": "light",
+      "size": [
+        1200,
+        800
+      ],
+      "mock": "mock/index.html#view=player&sub=&song=0&theme=light",
+      "figmaFrame": "size-1200-player · Light · 1200×800"
+    },
+    {
+      "id": "size-1920-player",
+      "group": "窗口大小",
+      "title": "1920×1200 播放页",
+      "theme": "light",
+      "size": [
+        1920,
+        1200
+      ],
+      "mock": "mock/index.html#view=player&sub=&song=2&theme=light",
+      "figmaFrame": "size-1920-player · Light · 1920×1200"
+    },
+    {
+      "id": "size-1920-reco",
+      "group": "窗口大小",
+      "title": "1920×1200 推荐结果",
+      "theme": "light",
+      "size": [
+        1920,
+        1200
+      ],
+      "mock": "mock/index.html#view=reco&sub=result&song=0&theme=light",
+      "figmaFrame": "size-1920-reco · Light · 1920×1200"
+    }
+  ]
+}

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **新界面的设计源 `design/`**（2026-12-30）
+
+  新界面叫「封面故事」，页面颜色从正在放的封面算出来。令牌、35 个组件、75 张画面和
+  可以直接打开的参考稿都在 `design/`，`design:check` 和 `design:hardcoded` 接进了
+  `test:ci`。应用本身还是旧界面，这次没有改动。
+
 - **补上 MIT `LICENSE` 和第三方署名**（2026-12-28）
 
   README 和 `package.json` 早已写明 MIT，这次补齐协议文件。`THIRD_PARTY_NOTICES.md`

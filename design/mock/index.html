@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Maestro · 封面故事</title>
+    <link rel="stylesheet" href="../generated/tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sheets.css" />
+  </head>
+  <body>
+    <!-- 演示：M 打开全部画面的目录，← → 换歌，1–7 换页，T 换亮暗，空格暂停，Esc 回到播放页。
+     歌名、歌手、专辑都是编的，封面是生成的图案，见 data.js；歌词、理由和各种数字见 sample.js。
+     本机有 .superdesign/tmp/round5/data.js（真实曲库和封面，git 忽略）时，优先用它。 -->
+    <div class="app" id="app" data-layout="open" data-view="player">
+      <aside class="now">
+        <button class="cover" data-go="player" aria-label="回到正在播放">
+          <img alt="" /><span class="lights"><i></i><i></i><i></i></span>
+        </button>
+        <div class="now-title"></div>
+        <div class="caption"><p class="words"></p></div>
+      </aside>
+      <section class="story">
+        <nav class="nav"></nav>
+        <h1></h1>
+        <p class="by"></p>
+        <ol class="lyrics"></ol>
+        <p class="words lyric-note"></p>
+        <div class="next"></div>
+        <div class="blank"></div>
+      </section>
+      <section class="sheet"></section>
+      <footer class="bar">
+        <div class="seek"><i></i></div>
+        <div class="ctl"></div>
+        <div class="act"></div>
+      </footer>
+    </div>
+    <div class="menu" hidden></div>
+    <script src="../../.superdesign/tmp/round5/data.js"></script>
+    <script src="palette.js"></script>
+    <script src="sleeve.js"></script>
+    <script src="data.js"></script>
+    <script src="sample.js"></script>
+    <script src="ui.js"></script>
+    <script src="../generated/screens.js"></script>
+    <script src="sheets.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

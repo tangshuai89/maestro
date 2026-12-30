@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Maestro · 小窗口</title>
+    <link rel="stylesheet" href="../generated/tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="windows.css" />
+  </head>
+  <body>
+    <!-- 演示：← → 换歌，T 换亮暗。灰底代表桌面，小字是说明，都不属于设计稿。 -->
+    <main id="desk">
+      <section class="mini" style="--w: 600px; --h: 104px; --x: 60px; --y: 96px">
+        <p class="tip">迷你窗口，600×104</p>
+      </section>
+      <section class="mini" style="--w: 460px; --h: 96px; --x: 60px; --y: 268px">
+        <p class="tip">缩到最小，460×96</p>
+      </section>
+      <section class="mini tall" style="--w: 480px; --h: 300px; --x: 60px; --y: 432px">
+        <p class="tip">往下拉高，就出现歌词，480×300。原来的极简模式并到这里</p>
+      </section>
+      <section class="float" data-tone="light" style="--x: 720px; --y: 96px">
+        <p class="tip">桌面歌词，鼠标移上去才有底色和设置</p>
+      </section>
+      <section class="float bare" data-tone="light" style="--x: 720px; --y: 432px">
+        <p class="tip">平时只有字。四种配色：亮、暗、青、琥珀</p>
+      </section>
+      <section class="float bare" data-tone="dark" style="--x: 720px; --y: 532px"></section>
+      <section class="float bare" data-tone="cyan" style="--x: 720px; --y: 632px"></section>
+      <section class="float bare" data-tone="amber" style="--x: 720px; --y: 732px"></section>
+    </main>
+    <script src="../../.superdesign/tmp/round5/data.js"></script>
+    <script src="palette.js"></script>
+    <script src="sleeve.js"></script>
+    <script src="data.js"></script>
+    <script src="sample.js"></script>
+    <script src="ui.js"></script>
+    <script src="windows.js"></script>
+  </body>
+</html>
