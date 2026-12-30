@@ -1,0 +1,697 @@
+/* 封面故事，参考稿
+ * 一个想法贯穿全部界面：
+ *   1. 颜色来自封面。每首歌自带一套页面颜色，由 palette.js 从封面算出。
+ *   2. 左页永远是正在放的歌，封面贴边、不裁切。
+ *   3. 其他内容都是从右边盖上来的一张纸，合上就回到这首歌。
+ * 这个文件管骨架、播放页和底部控制；盖上来的各页在 sheets.css。
+ * 颜色、字体、字号和页边距都来自 ../generated/tokens.css，这里不写数。
+ */
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: var(--radius-focus);
+}
+button[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+input {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 0;
+  caret-color: var(--accent);
+}
+input::placeholder {
+  color: var(--ink2);
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+
+/* ---------- 骨架 ---------- */
+
+.app {
+  --bar: 84px;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--bar);
+  background: var(--page);
+  color: var(--ink);
+  font: 400 var(--fs-ui) / 1.5 var(--sans);
+  transition:
+    --page 0.7s,
+    --ink 0.7s,
+    --ink2 0.7s,
+    --rule 0.7s,
+    --accent 0.7s,
+    --accent-text 0.7s;
+}
+/* 上限 680：封面原图大多 640–800 像素，再放大就糊 */
+.app[data-layout='open'] {
+  --left: min(43vw, calc(100vh - 214px), 680px);
+}
+.app[data-layout='sheet'] {
+  --left: clamp(232px, 21vw, 304px);
+  --space-gap-right: var(--space-pad);
+}
+
+/* ---------- 左页：正在放的歌 ---------- */
+
+.now {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.cover {
+  display: block;
+  width: var(--left);
+  height: var(--left);
+  flex: none;
+  position: relative;
+  overflow: hidden;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lights {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  display: flex;
+  gap: 8px;
+}
+.lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
+}
+.lights i:nth-child(2) {
+  background: #febc2e;
+}
+.lights i:nth-child(3) {
+  background: #28c840;
+}
+
+.now-title {
+  display: none;
+}
+.caption {
+  margin: auto 0;
+  padding: 16px var(--space-gap-left);
+}
+.caption .pop {
+  left: 0;
+  right: auto;
+  top: auto;
+  bottom: 28px;
+  width: 176px;
+}
+
+/* 说明文字：把状态写成一句话，能点的词带下划线 */
+.words {
+  font: 400 var(--fs-ui) / 1.8 var(--sans);
+  color: var(--ink2);
+  text-wrap: balance;
+}
+/* 中文说明只在标点和空格处换行，不把一个词拆到两行；一段太长放不下时才从中间断 */
+.words,
+.from,
+.notice,
+.sense,
+.why,
+.set-rows small {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.words .s {
+  display: inline-block;
+}
+.words strong {
+  display: block;
+  font: 900 var(--fs-sub) / 1.4 var(--serif);
+  color: var(--accent-text);
+  margin-bottom: 2px;
+}
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.link:hover {
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
+.txt {
+  white-space: nowrap;
+  color: var(--ink2);
+}
+.txt:hover,
+.txt[aria-current] {
+  color: var(--ink);
+}
+.txt[aria-current] {
+  box-shadow: 0 2px 0 var(--accent);
+}
+/* 实心按钮：一页最多一个 */
+.solid {
+  flex: none;
+  height: 40px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--page);
+  font: 600 var(--fs-ui) / 1 var(--sans);
+  white-space: nowrap;
+}
+.solid:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.words .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+/* ---------- 右页：歌名与歌词 ---------- */
+
+.story {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 var(--space-gap-right);
+}
+
+.nav {
+  height: 60px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  font-size: var(--fs-ui);
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.nav .brand {
+  font: 400 var(--fs-ui) / 1 var(--wordmark);
+  letter-spacing: 0.22em;
+  margin-right: auto;
+  color: var(--ink2);
+}
+.nav button:hover {
+  color: var(--ink);
+}
+.nav button[aria-current='page'] {
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--accent);
+  padding-bottom: 4px;
+  margin-bottom: -4px;
+}
+.nav b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+  color: var(--ink2);
+}
+
+h1 {
+  margin-top: clamp(12px, 4.4vh, 48px);
+  font: 900 var(--fs-title) / var(--lh-title) var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1:lang(ja) {
+  font-family: var(--serif-ja);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+h1:lang(ko) {
+  font-family: var(--sans-ko);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.clamp2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.by {
+  margin-top: clamp(8px, 1.4vh, 16px);
+  font: 600 var(--fs-lyric) / 1.4 var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyrics {
+  margin-top: clamp(12px, 2.4vh, 28px);
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.55vh, 20px);
+  font: 400 var(--fs-lyric) / 1.38 var(--serif);
+  color: var(--ink2);
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+}
+.lyrics:lang(ja) {
+  font-family: var(--serif-ja);
+}
+.lyrics li {
+  flex: none;
+  position: relative;
+}
+/* 鼠标移到哪一句，哪一句右边出现能做的事 */
+.lyrics .do {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  gap: 20px;
+  padding-left: 56px;
+  background: linear-gradient(90deg, transparent, var(--page) 44px);
+  font: 400 var(--fs-ui) / 1 var(--sans);
+  color: var(--ink);
+}
+.lyrics li.hot,
+.lyrics li:hover {
+  color: var(--ink);
+}
+.lyrics li.hot .do,
+.lyrics li:hover .do {
+  display: flex;
+}
+.lyrics li.on {
+  font-weight: 900;
+  font-size: var(--fs-now);
+  line-height: 1.25;
+  color: var(--ink);
+  padding: 4px 0;
+}
+.lyrics:lang(ja) li.on {
+  font-weight: 600;
+}
+.lyrics li.on::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-gap-right) * -0.36);
+  top: 0.32em;
+  bottom: 0.28em;
+  width: 3px;
+  background: var(--accent);
+}
+/* 没有时间标记：从头排下来，自己翻 */
+.lyrics.plain {
+  justify-content: flex-start;
+  color: var(--ink);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+}
+.lyrics.none {
+  justify-content: flex-end;
+  padding-bottom: 8px;
+  -webkit-mask-image: none;
+  font-size: var(--fs-lead);
+}
+.lyrics.wait {
+  -webkit-mask-image: none;
+}
+.lyrics.wait li {
+  height: 1.38em;
+  background: linear-gradient(var(--rule), var(--rule)) no-repeat 0 60% / 100% 2px;
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+.lyrics.wait li:nth-child(even) {
+  animation-delay: 0.3s;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.lyric-note {
+  flex: none;
+}
+.lyric-note button + button {
+  margin-left: 16px;
+}
+.lyric-note button:first-of-type {
+  margin-left: 2px;
+}
+
+.next {
+  flex: none;
+  margin-top: 12px;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0 16px;
+  display: grid;
+  gap: 4px;
+}
+.next:empty {
+  display: none;
+}
+.next div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink2);
+}
+.next p {
+  font: 600 var(--fs-ui) / 1.7 var(--serif);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.next p b {
+  font-weight: 600;
+}
+.next p b:lang(ja) {
+  font-family: var(--serif-ja);
+}
+.next p span {
+  font: 400 var(--fs-note) / 1 var(--sans);
+  color: var(--ink2);
+  margin: 0 20px 0 8px;
+}
+.next p.plain,
+.next .why p {
+  font: 400 var(--fs-ui) / 1.7 var(--sans);
+}
+.next .why {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+.next .why p {
+  white-space: normal;
+  text-wrap: pretty;
+}
+.next .verbs {
+  font: 400 var(--fs-ui) / 1.7 var(--sans);
+}
+.next .verbs {
+  display: block;
+}
+.next .verbs button {
+  margin-right: 20px;
+}
+
+/* ---------- 没有歌的两页 ---------- */
+
+.blank {
+  display: none;
+}
+.app[data-view='idle'] :is(.lyrics, .lyric-note, .next, .by),
+.app[data-view='welcome'] :is(.lyrics, .lyric-note, .next, .by) {
+  display: none;
+}
+.app[data-view='idle'] .blank,
+.app[data-view='welcome'] .blank {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 0;
+  min-height: 0;
+  padding-bottom: clamp(8px, 3vh, 40px);
+}
+.app[data-view='idle'] .act > :is(.heart, .heart + .txt) {
+  visibility: hidden;
+}
+.app[data-view='welcome'] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.app[data-view='welcome'] .bar {
+  display: none;
+}
+.app[data-view='idle'] .seek i {
+  width: 0;
+}
+.app[data-view='welcome'] .blank .set-rows {
+  margin: clamp(8px, 2vh, 20px) 0;
+}
+/* 紧跟着标题往下排；小窗口里装不下时，这一页自己滚 */
+.app[data-view='welcome'] .blank {
+  justify-content: flex-start;
+  padding-top: clamp(4px, 2.4vh, 28px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ok {
+  color: var(--accent-text);
+}
+
+/* ---------- 底部控制 ---------- */
+
+.bar {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr);
+  position: relative;
+  align-items: center;
+}
+.seek {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 3px;
+  background: var(--rule);
+}
+.seek i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: var(--accent);
+}
+.seek i::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -4.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.app:is([data-sub='loading'], [data-sub='failed']) .seek i {
+  width: 0;
+}
+.app:is([data-view='idle'], [data-sub='loading'], [data-sub='failed']) .seek i::after {
+  display: none;
+}
+.ctl {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.9vw, 16px);
+  padding-left: var(--space-gap-left);
+  padding-right: 12px;
+}
+.app[data-layout='open'] .ctl {
+  gap: 20px;
+}
+.ic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.ic svg {
+  width: 20px;
+  height: 20px;
+}
+/* 图标比字窄，往左收一点，才和上面的文字对齐 */
+.ctl > .ic:first-child,
+.act > .ic:first-child {
+  margin-left: -8px;
+}
+.play {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+}
+.play svg {
+  width: 20px;
+  height: 20px;
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.time {
+  margin-left: auto;
+  color: var(--ink2);
+  font-size: var(--fs-note);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.act {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--space-gap-right);
+  min-width: 0;
+}
+.act .heart {
+  color: var(--accent-text);
+}
+.act .sp {
+  margin-left: auto;
+}
+.vol {
+  width: clamp(56px, 6.4vw, 96px);
+  height: 3px;
+  background: var(--rule);
+  position: relative;
+  margin-right: 12px;
+  flex: none;
+}
+.vol i {
+  position: absolute;
+  inset: 0 34% 0 0;
+  background: var(--ink);
+}
+
+/* ---------- 演示目录（不属于设计稿） ---------- */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: auto;
+  background: #1b1b1bf2;
+  color: #ddd;
+  font: 400 var(--fs-ui) / 1.8 var(--sans);
+  padding: 40px 56px;
+}
+.menu:not([hidden]) {
+  display: block;
+}
+.menu p {
+  font-size: var(--fs-row);
+  margin-bottom: 20px;
+}
+.menu p span {
+  font-size: var(--fs-note);
+  color: #999;
+}
+.menu section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  border-top: 1px solid #333;
+  padding: 8px 0;
+}
+.menu h6 {
+  all: unset;
+  width: 90px;
+  color: #999;
+}
+.menu :is(a, button) {
+  color: #fff;
+  text-decoration: none;
+}
+.menu :is(a, button):hover {
+  color: #ffb38a;
+}
+
+@media (max-width: 1040px) {
+  .nav .brand {
+    display: none;
+  }
+  .nav {
+    justify-content: flex-start;
+  }
+  .app[data-view='welcome'] .nav .brand {
+    display: block;
+  }
+}
+@media (max-height: 720px) {
+  .app {
+    --bar: 76px;
+  }
+  .nav {
+    height: 52px;
+  }
+  .words .opt {
+    display: none;
+  }
+  .next {
+    padding: 8px 0 12px;
+  }
+  .next div:nth-last-child(1):not(:first-child) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app {
+    transition: none;
+  }
+  .spin,
+  .lyrics.wait li {
+    animation: none;
+  }
+}

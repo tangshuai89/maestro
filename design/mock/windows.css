@@ -1,0 +1,348 @@
+/* 主窗口以外的画面：迷你窗口、桌面歌词、存成图片的歌词。颜色规则和主窗口一样，从封面算。 */
+
+body {
+  background: linear-gradient(160deg, #8d9aa0, #6d7880 55%, #59636b);
+  font: 400 var(--fs-ui) / 1.5 var(--sans);
+}
+#desk {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+}
+#desk > section {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+.tip {
+  position: absolute;
+  left: 0;
+  top: -32px;
+  color: #fff;
+  font: 400 var(--fs-ui) / 1.5 var(--sans);
+  white-space: nowrap;
+}
+
+/* ---------- 迷你窗口 ---------- */
+
+.mini {
+  width: var(--w);
+  height: var(--h);
+  display: grid;
+  grid-template-columns: var(--h) minmax(0, 1fr);
+  background: var(--page);
+  color: var(--ink);
+}
+.mini .face {
+  width: var(--h);
+  height: var(--h);
+}
+.mini .face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mini .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 16px;
+}
+.mini .who {
+  min-width: 0;
+}
+.mini strong {
+  display: block;
+  font: 900 var(--fs-row) / 1.35 var(--serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini strong:lang(ja) {
+  font-family: var(--serif-ja);
+  font-weight: 600;
+}
+.mini strong:lang(ko) {
+  font-family: var(--sans-ko);
+  font-weight: 600;
+}
+.mini small {
+  display: block;
+  font-size: var(--fs-note);
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini .keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mini .ic {
+  width: 32px;
+  height: 32px;
+}
+.mini .ic svg {
+  width: 20px;
+  height: 20px;
+}
+.mini .play {
+  width: 40px;
+  height: 40px;
+  margin: 0 4px;
+}
+.mini .play svg {
+  width: 16px;
+  height: 16px;
+}
+.mini .heart {
+  color: var(--accent-text);
+  margin-left: 4px;
+}
+.mini .grow {
+  color: var(--ink2);
+}
+.mini .seek {
+  top: auto;
+  bottom: 0;
+}
+.mini .seek i::after {
+  display: none;
+}
+.mini .word {
+  display: none;
+}
+
+/* 拉高以后：上面是歌，中间是歌词，下面是控制 */
+.mini.tall {
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-rows: 96px minmax(0, 1fr) 68px;
+}
+.mini.tall .face {
+  width: 96px;
+  height: 96px;
+}
+.mini.tall .row {
+  display: contents;
+}
+.mini.tall .who {
+  align-self: center;
+  padding: 0 16px;
+}
+.mini.tall .word {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 20px;
+  font: 400 var(--fs-ui) / 1.7 var(--serif);
+  color: var(--ink2);
+}
+.mini.tall .word:lang(ja) {
+  font-family: var(--serif-ja);
+}
+.mini.tall .word b {
+  font-weight: 900;
+  font-size: var(--fs-sub);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.mini.tall .word:lang(ja) b {
+  font-weight: 600;
+}
+.mini.tall .keys {
+  grid-column: 1 / -1;
+  padding: 0 16px;
+}
+.mini.tall .heart {
+  margin-left: auto;
+}
+
+/* ---------- 桌面歌词 ---------- */
+
+.float {
+  width: 660px;
+  padding: 20px 28px 16px;
+  text-align: center;
+  font-family: var(--serif);
+}
+.float:not(.bare) {
+  background: rgb(12 14 16 / 0.72);
+}
+.float .song {
+  font: 400 var(--fs-ui) / 1.4 var(--sans);
+  opacity: 0.75;
+}
+.float .cur {
+  position: relative;
+  display: inline-block;
+  margin-top: 4px;
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.float .cur:lang(ja) {
+  font-family: var(--serif-ja);
+  font-weight: 600;
+}
+/* 唱到哪里，颜色就铺到哪里 */
+.float .cur i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 62%;
+  overflow: hidden;
+  font-style: normal;
+  color: var(--now);
+}
+.float .nxt {
+  margin-top: 2px;
+  font-size: var(--fs-row);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.float .nxt:lang(ja) {
+  font-family: var(--serif-ja);
+}
+.float[data-tone='light'] {
+  color: #fff;
+  --now: #ffd9a8;
+}
+.float[data-tone='dark'] {
+  color: #14171a;
+  --now: #8d1c12;
+}
+.float[data-tone='cyan'] {
+  color: #d9fbff;
+  --now: #4fe3f2;
+}
+.float[data-tone='amber'] {
+  color: #fff0d6;
+  --now: #ffb02e;
+}
+.float:not([data-tone='dark']) :is(.cur, .nxt) {
+  -webkit-text-stroke: 3px rgb(0 0 0 / 0.38);
+  paint-order: stroke fill;
+}
+.float:not([data-tone='dark']) .cur i {
+  -webkit-text-stroke: 0;
+}
+.float.bare {
+  padding: 0 28px;
+}
+.float.bare .cur {
+  font-size: 28px;
+}
+.float.bare :is(.nxt, .song) {
+  display: none;
+}
+
+.panel {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font: 400 var(--fs-ui) / 1.5 var(--sans);
+}
+.panel span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgb(255 255 255 / 0.76);
+}
+.panel button:hover,
+.panel [aria-pressed='true'] {
+  color: #fff;
+}
+.panel [aria-pressed='true']:not(.dot) {
+  box-shadow: 0 2px 0 #ffd9a8;
+}
+.panel .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.panel .dot[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px rgb(12 14 16),
+    0 0 0 3.5px #fff;
+}
+
+/* ---------- 存成图片的歌词 ---------- */
+
+/* 按 400 宽排版，导出时放大到 1080 */
+.poster {
+  width: 400px;
+  background: var(--page);
+  color: var(--ink);
+}
+.poster img {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+.paper {
+  padding: 24px 28px 20px;
+}
+.poster h2 {
+  margin: 0;
+  font: 900 28px / 1.25 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.poster h2:lang(ja),
+.poster li.on:lang(ja) {
+  font-family: var(--serif-ja);
+  font-weight: 600;
+}
+.poster h2:lang(ko) {
+  font-family: var(--sans-ko);
+  font-weight: 600;
+}
+.poster .by {
+  margin-top: 2px;
+  font: 600 var(--fs-ui) / 1.5 var(--serif);
+  color: var(--ink2);
+}
+.poster ol {
+  margin: 20px 0;
+  font: 400 var(--fs-ui) / 2 var(--serif);
+  color: var(--ink2);
+}
+.poster ol:lang(ja) {
+  font-family: var(--serif-ja);
+}
+.poster.whole ol {
+  color: var(--ink);
+}
+.poster li.on {
+  position: relative;
+  margin: 8px 0;
+  font-weight: 900;
+  font-size: var(--fs-sub);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.poster li.on::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  background: var(--accent);
+}
+.sign {
+  font: 400 var(--fs-note) / 1 var(--wordmark);
+  letter-spacing: 0.22em;
+  color: var(--ink2);
+}

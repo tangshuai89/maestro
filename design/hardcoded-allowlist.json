@@ -1,0 +1,15 @@
+{
+  "_comment": "重写期遗留文件白名单；只许删不许加。旧文件被替换后同步移除对应条目。",
+  "legacy": [
+    "src/styles/",
+    "src/components/modals/",
+    "src/components/views/",
+    "src/components/search/",
+    "src/components/source-select/",
+    "src/hooks/useReco.ts",
+    "src/lib/coverColor.ts",
+    "src/lib/placeholderCover.ts",
+    "src/lib/lyricsShare.ts",
+    "src/lib/debug.ts"
+  ]
+}
